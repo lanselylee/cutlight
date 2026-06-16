@@ -1,0 +1,92 @@
+{
+  "name": "blogger-opening-slide",
+  "type": "opening_effect",
+  "version": 1,
+  "source_report": "/Users/xiaomengli/ai-video-editor-mvp/reports/blogger-opening-slide-motion.json",
+  "summary": "The motion involves a 3D perspective camera move across a photo grid UI, followed by a hard cut to a static fullscreen lock-screen UI. The photo grid layer experiences a sweeping motion along two axes (mainly vertical, slightly diagonal), with a continuous 3D skew, while overlaid UI elements remain mostly fixed relative to the grid. The final three frames suddenly shift the scene to a flat lock screen with minor scale/movement.",
+  "canvas": {
+    "width": 720,
+    "height": 960,
+    "aspect": "720:960"
+  },
+  "duration": 2.6,
+  "timeline": [
+    {
+      "id": "photo_grid_scene",
+      "type": "photo_grid_3d",
+      "start": 0.0,
+      "end": 2.6,
+      "motion": {
+        "kind": "3D perspective move plus hard cut",
+        "direction": "Diagonal sweep (primarily vertical, with leftward/rightward drift)",
+        "easing": "Ease-in/out for camera move; hard cut transition.",
+        "start_transform": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -600.0,
+          "rotationX": 35.0,
+          "perspective": true
+        },
+        "end_transform": {
+          "y": 850.0,
+          "z": 0.0
+        },
+        "raw_start_transform": "Grid at skewed perspective, z=-600px, y=0, x=0, rotationX=35deg",
+        "raw_end_transform": "Grid shifted upward (~y=+850px), moved further in depth (z=0), maintain 35deg rotationX; end with opacity 0 to hard cut."
+      },
+      "layers": [
+        {
+          "id": "photo_grid",
+          "type": "generated_grid",
+          "rows": 5,
+          "columns": 4,
+          "gap": 14
+        },
+        {
+          "id": "grid_ui",
+          "type": "ui_overlay",
+          "items": [
+            "Bottom app bar",
+            "Grid labels/numbers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock_screen_scene",
+      "type": "lock_screen_overlay",
+      "start": 2.6,
+      "end": 3.0,
+      "transition": "hard_cut",
+      "layers": [
+        {
+          "id": "lock_background",
+          "type": "image_or_video_background",
+          "motion": "subtle_scale_or_position_shift"
+        },
+        {
+          "id": "lock_ui",
+          "type": "ui_overlay",
+          "items": [
+            "Lock screen large clock/date",
+            "Music widget"
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_plan": [
+    "Recreate a photo grid in a 3D space or simulate with perspective/trapezoid distorts.",
+    "Animate camera or grid transform: upward and slight sideways, with persistent viewing angle.",
+    "Ensure overlay UI (app bar, watermark, grid numbers) stays in sync with grid.",
+    "At ~2.6-2.8s, abruptly cut to a flat lock screen image with clock/date/widgets.",
+    "If desired, animate the lock screen's background image with subtle scaling or opacity.",
+    "Ensure lock screen UI overlays (clock, date, music widget) remain static over the new background."
+  ],
+  "limitations": [
+    "Exact camera trajectory and 3D perspective angles require some visual approximation.",
+    "Some overlays (watermarks, player widget) may need frame-by-frame recreation for authenticity.",
+    "Transition timing from grid to lock screen is abrupt (no smooth transition); matching this requires a timed hard cut.",
+    "The subtle lock screen image shift near the end is only slightly perceptible, recommend optional implementation."
+  ]
+}

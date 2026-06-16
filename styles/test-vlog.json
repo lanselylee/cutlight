@@ -1,0 +1,40 @@
+{
+  "name": "test-vlog",
+  "category": "vlog",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/samples/reference.mp4",
+  "description": "Learned from reference.mp4.",
+  "opening": {
+    "type": "typewriter_text",
+    "text": "spend the day with me",
+    "duration": 2.4,
+    "font_size": 54
+  },
+  "cutting": {
+    "average_shot_duration": 4.0,
+    "beat_sync": true,
+    "max_output_duration": 5.0,
+    "keep_first_scene": true
+  },
+  "transition": {
+    "type": "fade",
+    "duration": 0.18
+  },
+  "color_filter": "eq=contrast=1.04:saturation=1.08:brightness=0.02",
+  "output_aspect": "9:16",
+  "learned_metrics": {
+    "reference": {
+      "duration": 8.0,
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": "720:1280",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac"
+    },
+    "scene_cut_count": 0,
+    "scene_cuts_seconds": [],
+    "estimated_shot_durations": [
+      8.0
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+.env
+.env.save
+.DS_Store
+__pycache__/
+tmp/
+exports/
+*.rough.mp4
+opening-title.png

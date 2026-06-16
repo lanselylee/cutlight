@@ -1,0 +1,48 @@
+{
+  "name": "aicute-test",
+  "assets_dir": "/Users/xiaomengli/Desktop/AICUTE",
+  "order_mode": "filename",
+  "asset_count": 4,
+  "assets": [
+    {
+      "slot": 1,
+      "path": "/Users/xiaomengli/Desktop/AICUTE/01_opening.MP4",
+      "filename": "01_opening.MP4",
+      "duration": 7.205396,
+      "width": 1320,
+      "height": 2868,
+      "aspect_ratio": "1320:2868",
+      "has_audio": true
+    },
+    {
+      "slot": 2,
+      "path": "/Users/xiaomengli/Desktop/AICUTE/02_hostipal.MOV",
+      "filename": "02_hostipal.MOV",
+      "duration": 4.366667,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 3,
+      "path": "/Users/xiaomengli/Desktop/AICUTE/03.MOV",
+      "filename": "03.MOV",
+      "duration": 2.065,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 4,
+      "path": "/Users/xiaomengli/Desktop/AICUTE/04_working.MOV",
+      "filename": "04_working.MOV",
+      "duration": 42.91,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    }
+  ]
+}

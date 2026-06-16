@@ -1,0 +1,48 @@
+{
+  "name": "key-test",
+  "category": "vlog",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/samples/reference.mp4",
+  "description": "Vertical vlog style with vibrant visuals, steady pacing and a friendly, inviting opener. Emphasizes color and energy, suitable for daily life or 'day in the life' content. Simple transitions and boosted vibrancy ensure a lively viewing experience.",
+  "opening": {
+    "type": "text_overlay",
+    "text": "spend the day with me",
+    "duration": 2.2,
+    "font_size": 54
+  },
+  "cutting": {
+    "average_shot_duration": 4.0,
+    "beat_sync": false,
+    "max_output_duration": 30.0,
+    "keep_first_scene": true
+  },
+  "transition": {
+    "type": "cut",
+    "duration": 0.0
+  },
+  "color_filter": "eq=contrast=1.12:saturation=1.15:brightness=0.01",
+  "output_aspect": "9:16",
+  "learned_metrics": {
+    "reference": {
+      "duration": 8.0,
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": "720:1280",
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac"
+    },
+    "scene_cut_count": 0,
+    "scene_cuts_seconds": [],
+    "estimated_shot_durations": [
+      8.0
+    ],
+    "ai_enabled": true,
+    "ai_model": "gpt-4.1",
+    "ai_notes": [
+      "Only a single scene detected; use longer shots for this style.",
+      "Opt for bright, high-contrast, saturated colors to keep visuals poppy.",
+      "Opening overlay should be large and centered for mobile viewing.",
+      "No transitions needed between shots for this fast, energetic template."
+    ]
+  }
+}
