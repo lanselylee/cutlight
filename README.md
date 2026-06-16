@@ -168,6 +168,15 @@ python3 -m ai_video_editor.cli extract-template \
 /Users/xiaomengli/ai-video-editor-mvp/templates/blogger-vlog-template/template.json
 ```
 
+根据 `template.json` 的 slots、text layers、audio layers 渲染：
+
+```bash
+python3 -m ai_video_editor.cli render-structured-template \
+  --template templates/blogger-vlog-template/template.json \
+  --manifest manifests/aicute-test.json \
+  --output exports/aicute-structured-template-v4.mp4
+```
+
 ## What It Learns Today
 
 现在的本地 MVP 会学习：

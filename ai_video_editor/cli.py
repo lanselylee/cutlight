@@ -18,6 +18,7 @@ from .core import (
     load_dotenv,
     render_recipe_preview,
     render_ordered_assets,
+    render_structured_template,
     render_template_with_assets,
     render_video,
 )
@@ -103,6 +104,13 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("--motion-report", required=True, type=Path, help="Motion inspection JSON path.")
     extract.add_argument("--recipe", required=True, type=Path, help="Opening effect recipe JSON path.")
 
+    structured = subparsers.add_parser("render-structured-template", help="Render using template.json slots, text layers, and audio layers.")
+    structured.add_argument("--template", required=True, type=Path, help="Structured template.json path.")
+    structured.add_argument("--manifest", required=True, type=Path, help="Asset manifest JSON path.")
+    structured.add_argument("--output", required=True, type=Path, help="Output MP4 path.")
+    structured.add_argument("--no-template-audio", action="store_true", help="Do not use template audio layer.")
+    structured.add_argument("--no-template-text", action="store_true", help="Do not render template text layers.")
+
     subparsers.add_parser("styles", help="List saved styles.")
     return parser
 
@@ -178,6 +186,17 @@ def main() -> int:
                 args.inspection_report,
                 args.motion_report,
                 args.recipe,
+            )
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0
+
+        if args.command == "render-structured-template":
+            result = render_structured_template(
+                args.template,
+                args.manifest,
+                args.output,
+                use_template_audio=not args.no_template_audio,
+                use_template_text=not args.no_template_text,
             )
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0

@@ -899,6 +899,149 @@ def render_template_with_assets(
     }
 
 
+def render_structured_template(
+    template_file: Path,
+    manifest_file: Path,
+    output_video: Path,
+    use_template_audio: bool = True,
+    use_template_text: bool = True,
+) -> dict[str, Any]:
+    require_binary("ffmpeg")
+    template_file = template_file.expanduser().resolve()
+    manifest_file = manifest_file.expanduser().resolve()
+    output_video = output_video.expanduser().resolve()
+    if not template_file.exists():
+        raise VideoEditorError(f"Template file does not exist: {template_file}")
+    if not manifest_file.exists():
+        raise VideoEditorError(f"Manifest file does not exist: {manifest_file}")
+
+    template = json.loads(template_file.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    assets = manifest.get("assets", [])
+    slots = [slot for slot in template.get("slots", []) if slot.get("replaceable", True)]
+    if not assets:
+        raise VideoEditorError("Manifest has no video assets.")
+    if not slots:
+        raise VideoEditorError("Template has no replaceable slots.")
+
+    canvas = template.get("canvas", {})
+    width = int(canvas.get("width", 720))
+    height = int(canvas.get("height", 960))
+    fps = int(template.get("timeline", {}).get("fps", 30))
+    segment_dir = project_dir() / "tmp" / "structured_segments" / f"{template_file.parent.name}-{manifest_file.stem}"
+    segment_dir.mkdir(parents=True, exist_ok=True)
+    for old_segment in segment_dir.glob("segment-*.mp4"):
+        old_segment.unlink()
+
+    segment_paths = []
+    slot_map: list[dict[str, Any]] = []
+    for index, slot in enumerate(slots):
+        asset = assets[min(index, len(assets) - 1)]
+        source = Path(asset["path"])
+        duration = max(0.1, float(slot["end"]) - float(slot["start"]))
+        segment_path = segment_dir / f"segment-{index + 1:03d}-{slot['id']}.mp4"
+        run(
+            [
+                "ffmpeg",
+                "-hide_banner",
+                "-y",
+                "-i",
+                str(source),
+                "-t",
+                str(duration),
+                "-vf",
+                _structured_slot_filter(slot, width, height),
+                "-r",
+                str(fps),
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "21",
+                "-an",
+                str(segment_path),
+            ]
+        )
+        segment_paths.append(segment_path)
+        slot_map.append({"slot_id": slot["id"], "asset": asset["filename"], "start": slot["start"], "end": slot["end"]})
+
+    concat_file = segment_dir / "concat.txt"
+    concat_file.write_text("\n".join(f"file '{_concat_escape(path)}'" for path in segment_paths) + "\n", encoding="utf-8")
+    video_only = output_video.with_suffix(".structured-video-only.mp4")
+    output_video.parent.mkdir(parents=True, exist_ok=True)
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_file),
+            "-c",
+            "copy",
+            "-movflags",
+            "+faststart",
+            str(video_only),
+        ]
+    )
+
+    text_video = output_video.with_suffix(".structured-text-video.mp4")
+    if use_template_text:
+        _apply_structured_text_overlay(video_only, text_video, template, fps=fps)
+        video_only.unlink(missing_ok=True)
+        video_base = text_video
+    else:
+        video_base = video_only
+
+    audio_path = template_file.parent / template.get("assets", {}).get("audio", "")
+    if use_template_audio and audio_path.exists():
+        run(
+            [
+                "ffmpeg",
+                "-hide_banner",
+                "-y",
+                "-i",
+                str(video_base),
+                "-stream_loop",
+                "-1",
+                "-i",
+                str(audio_path),
+                "-map",
+                "0:v:0",
+                "-map",
+                "1:a:0?",
+                "-c:v",
+                "copy",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "160k",
+                "-shortest",
+                "-movflags",
+                "+faststart",
+                str(output_video),
+            ]
+        )
+        video_base.unlink(missing_ok=True)
+        audio_source = str(audio_path)
+    else:
+        video_base.replace(output_video)
+        audio_source = None
+
+    return {
+        "output": str(output_video),
+        "template": str(template_file),
+        "manifest": str(manifest_file),
+        "slot_map": slot_map,
+        "template_audio": audio_source,
+        "template_text": use_template_text,
+    }
+
+
 def dense_timestamps(start_time: float, end_time: float, step: float) -> list[float]:
     timestamps: list[float] = []
     current = start_time
@@ -1441,6 +1584,21 @@ def _template_segment_filter(index: int) -> str:
     )
 
 
+def _structured_slot_filter(slot: dict[str, Any], width: int, height: int) -> str:
+    base = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},setsar=1"
+    if slot.get("id") != "opening_gallery_slide":
+        return base
+    larger_w = int(width * 1.25)
+    larger_h = int(height * 1.25)
+    return (
+        f"scale={larger_w}:{larger_h}:force_original_aspect_ratio=increase,"
+        f"crop={larger_w}:{larger_h},"
+        "rotate=-0.17:ow=rotw(iw):oh=roth(ih):fillcolor=black,"
+        f"scale={int(width * 1.14)}:{int(height * 1.14)}:force_original_aspect_ratio=increase,"
+        f"crop={width}:{height},setsar=1"
+    )
+
+
 def _apply_template_text_overlay(input_video: Path, output_video: Path, fps: int = 30) -> None:
     metadata = probe_video(input_video)
     duration = float(metadata["duration"])
@@ -1469,9 +1627,15 @@ def _apply_template_text_overlay(input_video: Path, output_video: Path, fps: int
             "-i",
             str(overlay_dir / "overlay-%05d.png"),
             "-filter_complex",
-            "[1:v]format=rgba[ov];[0:v][ov]overlay=0:0:format=auto[v]",
+            "[0:v]setpts=PTS-STARTPTS[base];[1:v]format=rgba,setpts=PTS-STARTPTS[ov];[base][ov]overlay=0:0:format=auto[v]",
             "-map",
             "[v]",
+            "-t",
+            str(duration),
+            "-r",
+            str(fps),
+            "-fps_mode",
+            "cfr",
             "-c:v",
             "libx264",
             "-preset",
@@ -1485,6 +1649,131 @@ def _apply_template_text_overlay(input_video: Path, output_video: Path, fps: int
             str(output_video),
         ]
     )
+
+
+def _apply_structured_text_overlay(input_video: Path, output_video: Path, template: dict[str, Any], fps: int = 30) -> None:
+    metadata = probe_video(input_video)
+    duration = float(metadata["duration"])
+    width = int(metadata["width"])
+    height = int(metadata["height"])
+    frame_dir = project_dir() / "tmp" / "structured_burn_frames" / input_video.stem
+    frame_dir.mkdir(parents=True, exist_ok=True)
+    for old_frame in frame_dir.glob("*.png"):
+        old_frame.unlink()
+
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-y",
+            "-i",
+            str(input_video),
+            "-vf",
+            f"fps={fps}",
+            str(frame_dir / "base-%05d.png"),
+        ]
+    )
+
+    text_layers = template.get("text_layers", [])
+    base_frames = sorted(frame_dir.glob("base-*.png"))
+    try:
+        from PIL import Image
+    except ImportError as exc:
+        raise VideoEditorError("Pillow is required for structured text rendering. Install with: python3 -m pip install pillow") from exc
+
+    for index, base_frame_path in enumerate(base_frames):
+        t = index / fps
+        base = Image.open(base_frame_path).convert("RGBA")
+        overlay = _render_structured_text_frame(width, height, t, text_layers)
+        composed = Image.alpha_composite(base, overlay).convert("RGB")
+        composed.save(frame_dir / f"composed-{index + 1:05d}.png")
+
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-y",
+            "-framerate",
+            str(fps),
+            "-i",
+            str(frame_dir / "composed-%05d.png"),
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "21",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(output_video),
+        ]
+    )
+
+
+def _render_structured_text_frame(width: int, height: int, t: float, text_layers: list[dict[str, Any]]):
+    from PIL import Image, ImageDraw
+
+    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    for layer in text_layers:
+        if not (float(layer.get("start", 0)) <= t < float(layer.get("end", 0))):
+            continue
+        style = layer.get("style", {})
+        if style.get("type") == "rounded_music_card":
+            _draw_music_card_layer(draw, width, height, layer.get("text", ""))
+            continue
+        text = str(layer.get("text", ""))
+        font_size = int(style.get("font_size", 42))
+        color = _hex_to_rgba(style.get("color", "#ffffff"))
+        position = style.get("position", {})
+        x = _resolve_position(position.get("x", 0), width, text=text, font_size=font_size)
+        y = _resolve_position(position.get("y", 0), height)
+        if style.get("shadow"):
+            font = _load_font(font_size)
+            draw.text((x + 3, y + 3), text, font=font, fill=(0, 0, 0, 160))
+            draw.text((x, y), text, font=font, fill=color)
+        else:
+            font = _load_font(font_size)
+            draw.text((x, y), text, font=font, fill=color)
+    return image
+
+
+def _draw_music_card_layer(draw, width: int, height: int, text: str) -> None:
+    lines = text.splitlines() or ["luther", "Kendrick Lamar & SZA"]
+    title = lines[0]
+    subtitle = lines[1] if len(lines) > 1 else ""
+    font_medium = _load_font(28)
+    font_small = _load_font(22)
+    draw.rounded_rectangle([70, height - 238, width - 70, height - 116], radius=24, fill=(255, 255, 255, 238))
+    draw.rounded_rectangle([96, height - 212, 166, height - 142], radius=14, fill=(72, 82, 130, 255))
+    draw.text((186, height - 206), title, font=font_medium, fill=(20, 20, 24, 255))
+    draw.text((186, height - 166), subtitle, font=font_small, fill=(92, 92, 98, 255))
+
+
+def _resolve_position(value: Any, size: int, text: str = "", font_size: int = 0) -> int:
+    if isinstance(value, (int, float)):
+        return int(value)
+    if isinstance(value, str):
+        if value == "center":
+            return size // 2 - _estimate_text_width(text, font_size) // 2
+        if value.startswith("right-"):
+            return size - int(float(value.split("-", 1)[1]))
+        if value.startswith("bottom-"):
+            return size - int(float(value.split("-", 1)[1]))
+    return 0
+
+
+def _estimate_text_width(text: str, font_size: int) -> int:
+    return int(len(text) * font_size * 0.55)
+
+
+def _hex_to_rgba(value: str) -> tuple[int, int, int, int]:
+    value = value.lstrip("#")
+    if len(value) != 6:
+        return (255, 255, 255, 255)
+    return (int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16), 255)
 
 
 def _render_template_text_frame(width: int, height: int, t: float):
