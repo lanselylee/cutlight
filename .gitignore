@@ -4,5 +4,6 @@
 __pycache__/
 tmp/
 exports/
+templates/**/audio/
 *.rough.mp4
 opening-title.png

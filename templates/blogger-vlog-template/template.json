@@ -1,0 +1,269 @@
+{
+  "template_id": "blogger-vlog-template",
+  "version": 1,
+  "reference_video": "/Users/xiaomengli/Desktop/v0d00fg10000d4mh95vog65jl60ifdjg.MP4",
+  "canvas": {
+    "width": 720,
+    "height": 960,
+    "aspect_ratio": "720:960"
+  },
+  "timeline": {
+    "duration": 18.922812,
+    "fps": 30
+  },
+  "assets": {
+    "audio": "audio/reference_audio.m4a",
+    "reports": {
+      "inspection": "reports/inspection.json",
+      "motion_opening": "reports/motion_opening.json"
+    },
+    "recipes": {
+      "opening_gallery_slide": "recipes/opening_gallery_slide.json"
+    }
+  },
+  "slots": [
+    {
+      "id": "opening_gallery_slide",
+      "type": "video",
+      "start": 0.0,
+      "end": 3.39,
+      "replaceable": true,
+      "expected_content": "gallery screen recording or generated gallery grid",
+      "fit": "cover"
+    },
+    {
+      "id": "lock_screen_background",
+      "type": "image_or_video",
+      "start": 3.39,
+      "end": 3.92,
+      "replaceable": true,
+      "expected_content": "lock screen or still background for time/music card",
+      "fit": "cover"
+    },
+    {
+      "id": "main_scene_01",
+      "type": "video",
+      "start": 3.92,
+      "end": 5.62,
+      "replaceable": true,
+      "expected_content": "selfie, body detail, or lifestyle clip",
+      "fit": "cover"
+    },
+    {
+      "id": "lyric_scene_01",
+      "type": "video",
+      "start": 5.62,
+      "end": 8.56,
+      "replaceable": true,
+      "expected_content": "clip that can carry Baby / You lyric overlay",
+      "fit": "cover"
+    },
+    {
+      "id": "lyric_scene_02",
+      "type": "video",
+      "start": 8.56,
+      "end": 12.48,
+      "replaceable": true,
+      "expected_content": "clip that can carry When I'm lyric overlay",
+      "fit": "cover"
+    }
+  ],
+  "text_layers": [
+    {
+      "id": "lock_time",
+      "text": "02:31",
+      "start": 3.39,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "style": {
+        "font_size": 86,
+        "color": "#ffffff",
+        "position": {
+          "x": "center",
+          "y": 88
+        }
+      },
+      "animation": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "lock_date",
+      "text": "Dec 1 Mon",
+      "start": 3.39,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "style": {
+        "font_size": 28,
+        "color": "#ffffff",
+        "position": {
+          "x": "center",
+          "y": 190
+        }
+      },
+      "animation": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "music_card",
+      "text": "luther\nKendrick Lamar & SZA",
+      "start": 3.39,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "style": {
+        "type": "rounded_music_card",
+        "position": {
+          "x": 70,
+          "y": "bottom-238"
+        }
+      },
+      "animation": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "lyric_baby",
+      "text": "Baby",
+      "start": 5.62,
+      "end": 8.56,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "style": {
+        "font_size": 54,
+        "color": "#ffdc36",
+        "position": {
+          "x": 96,
+          "y": 120
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "pop_in"
+      }
+    },
+    {
+      "id": "lyric_you",
+      "text": "You",
+      "start": 5.62,
+      "end": 8.56,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "style": {
+        "font_size": 54,
+        "color": "#ffffff",
+        "position": {
+          "x": "right-220",
+          "y": 188
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "pop_in"
+      }
+    },
+    {
+      "id": "lyric_when_im",
+      "text": "When I'm",
+      "start": 8.56,
+      "end": 12.48,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "style": {
+        "font_size": 54,
+        "color": "#ffdc36",
+        "position": {
+          "x": 92,
+          "y": 132
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "pop_in"
+      }
+    }
+  ],
+  "audio_layers": [
+    {
+      "id": "reference_audio",
+      "type": "music_or_original_audio",
+      "source": "audio/reference_audio.m4a",
+      "start": 0.0,
+      "end": 18.92,
+      "replaceable": false
+    }
+  ],
+  "effects": [
+    {
+      "id": "opening_3d_gallery_slide",
+      "type": "perspective_slide",
+      "target_slot": "opening_gallery_slide",
+      "start": 0.0,
+      "end": 3.39,
+      "recipe": "recipes/opening_gallery_slide.json",
+      "params": {
+        "kind": "3D perspective move plus hard cut",
+        "direction": "Diagonal sweep (primarily vertical, with leftward/rightward drift)",
+        "easing": "Ease-in/out for camera move; hard cut transition.",
+        "start_transform": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -600.0,
+          "rotationX": 35.0,
+          "perspective": true
+        },
+        "end_transform": {
+          "y": 850.0,
+          "z": 0.0
+        },
+        "raw_start_transform": "Grid at skewed perspective, z=-600px, y=0, x=0, rotationX=35deg",
+        "raw_end_transform": "Grid shifted upward (~y=+850px), moved further in depth (z=0), maintain 35deg rotationX; end with opacity 0 to hard cut."
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "at": 3.39,
+      "type": "hard_cut"
+    },
+    {
+      "at": 3.92,
+      "type": "hard_cut"
+    },
+    {
+      "at": 5.09,
+      "type": "hard_cut"
+    },
+    {
+      "at": 5.62,
+      "type": "hard_cut"
+    },
+    {
+      "at": 6.49,
+      "type": "hard_cut"
+    },
+    {
+      "at": 8.56,
+      "type": "hard_cut"
+    },
+    {
+      "at": 9.03,
+      "type": "hard_cut"
+    },
+    {
+      "at": 10.74,
+      "type": "hard_cut"
+    },
+    {
+      "at": 12.48,
+      "type": "hard_cut"
+    }
+  ],
+  "source_analysis": {
+    "inspection_summary": "The video opens with a sliding-effect screen recording of a photo gallery, followed by several hard scene cuts into other clips, including overlayed text, sticker/graphic overlays, and title card elements. Transitions are primarily hard cuts, with material overlays and text animations in later sections. There is a consistent use of text overlays and some composited elements (stickers/caption cards) throughout the video.",
+    "motion_summary": "The motion involves a 3D perspective camera move across a photo grid UI, followed by a hard cut to a static fullscreen lock-screen UI. The photo grid layer experiences a sweeping motion along two axes (mainly vertical, slightly diagonal), with a continuous 3D skew, while overlaid UI elements remain mostly fixed relative to the grid. The final three frames suddenly shift the scene to a flat lock screen with minor scale/movement."
+  }
+}

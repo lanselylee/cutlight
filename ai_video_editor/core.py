@@ -96,6 +96,12 @@ def manifests_dir() -> Path:
     return path
 
 
+def templates_dir() -> Path:
+    path = project_dir() / "templates"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 def style_path(name: str) -> Path:
     safe_name = re.sub(r"[^a-zA-Z0-9_-]+", "-", name.strip()).strip("-").lower()
     if not safe_name:
@@ -122,6 +128,13 @@ def manifest_path(name: str) -> Path:
     if not safe_name:
         raise VideoEditorError("Manifest name cannot be empty.")
     return manifests_dir() / f"{safe_name}.json"
+
+
+def template_dir(name: str) -> Path:
+    safe_name = re.sub(r"[^a-zA-Z0-9_-]+", "-", name.strip()).strip("-").lower()
+    if not safe_name:
+        raise VideoEditorError("Template name cannot be empty.")
+    return templates_dir() / safe_name
 
 
 def require_binary(binary: str) -> None:
@@ -466,6 +479,117 @@ def create_opening_recipe_from_report(name: str, report_file: Path) -> dict[str,
     path = recipe_path(name)
     path.write_text(json.dumps(recipe, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {"recipe_path": str(path), "recipe": recipe}
+
+
+def extract_template(
+    name: str,
+    reference_video: Path,
+    inspection_report: Path,
+    motion_report: Path,
+    recipe_file: Path,
+) -> dict[str, Any]:
+    reference_video = reference_video.expanduser().resolve()
+    inspection_report = inspection_report.expanduser().resolve()
+    motion_report = motion_report.expanduser().resolve()
+    recipe_file = recipe_file.expanduser().resolve()
+    for path in (reference_video, inspection_report, motion_report, recipe_file):
+        if not path.exists():
+            raise VideoEditorError(f"Required template source does not exist: {path}")
+
+    metadata = probe_video(reference_video)
+    inspection_data = json.loads(inspection_report.read_text(encoding="utf-8"))
+    motion_data = json.loads(motion_report.read_text(encoding="utf-8"))
+    recipe = json.loads(recipe_file.read_text(encoding="utf-8"))
+    template_root = template_dir(name)
+    audio_dir = template_root / "audio"
+    reports_out = template_root / "reports"
+    recipes_out = template_root / "recipes"
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    reports_out.mkdir(parents=True, exist_ok=True)
+    recipes_out.mkdir(parents=True, exist_ok=True)
+
+    audio_path = audio_dir / "reference_audio.m4a"
+    run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-y",
+            "-i",
+            str(reference_video),
+            "-vn",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            str(audio_path),
+        ]
+    )
+    shutil.copy2(inspection_report, reports_out / "inspection.json")
+    shutil.copy2(motion_report, reports_out / "motion_opening.json")
+    shutil.copy2(recipe_file, recipes_out / "opening_gallery_slide.json")
+
+    scene_cuts = inspection_data.get("scene_cuts", [])
+    hard_cut = float(scene_cuts[0]) if scene_cuts else 3.39
+    slots = _template_slots(scene_cuts, metadata["duration"])
+    template = {
+        "template_id": name,
+        "version": 1,
+        "reference_video": str(reference_video),
+        "canvas": {
+            "width": metadata["width"],
+            "height": metadata["height"],
+            "aspect_ratio": metadata["aspect_ratio"],
+        },
+        "timeline": {
+            "duration": metadata["duration"],
+            "fps": 30,
+        },
+        "assets": {
+            "audio": "audio/reference_audio.m4a",
+            "reports": {
+                "inspection": "reports/inspection.json",
+                "motion_opening": "reports/motion_opening.json",
+            },
+            "recipes": {
+                "opening_gallery_slide": "recipes/opening_gallery_slide.json",
+            },
+        },
+        "slots": slots,
+        "text_layers": _template_text_layers(slots),
+        "audio_layers": [
+            {
+                "id": "reference_audio",
+                "type": "music_or_original_audio",
+                "source": "audio/reference_audio.m4a",
+                "start": 0.0,
+                "end": round(metadata["duration"], 2),
+                "replaceable": False,
+            }
+        ],
+        "effects": [
+            {
+                "id": "opening_3d_gallery_slide",
+                "type": "perspective_slide",
+                "target_slot": "opening_gallery_slide",
+                "start": 0.0,
+                "end": round(hard_cut, 2),
+                "recipe": "recipes/opening_gallery_slide.json",
+                "params": recipe.get("timeline", [{}])[0].get("motion", {}),
+            }
+        ],
+        "transitions": _template_transitions(scene_cuts),
+        "source_analysis": {
+            "inspection_summary": inspection_data.get("inspection", {}).get("summary", ""),
+            "motion_summary": motion_data.get("inspection", {}).get("summary", ""),
+        },
+    }
+    template_path = template_root / "template.json"
+    template_path.write_text(json.dumps(template, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {
+        "template_dir": str(template_root),
+        "template_path": str(template_path),
+        "template": template,
+    }
 
 
 def render_recipe_preview(recipe_file: Path, output_video: Path, fps: int = 24) -> dict[str, Any]:
@@ -1406,6 +1530,134 @@ def _reference_video_from_recipe(recipe: dict[str, Any]) -> Path | None:
         return None
     reference_video = report.get("reference_video")
     return Path(reference_video).expanduser() if reference_video else None
+
+
+def _template_slots(scene_cuts: list[float], duration: float) -> list[dict[str, Any]]:
+    boundaries = [0.0] + [float(cut) for cut in scene_cuts[:6]] + [duration]
+    slots = [
+        {
+            "id": "opening_gallery_slide",
+            "type": "video",
+            "start": 0.0,
+            "end": round(boundaries[1] if len(boundaries) > 1 else 3.39, 2),
+            "replaceable": True,
+            "expected_content": "gallery screen recording or generated gallery grid",
+            "fit": "cover",
+        },
+        {
+            "id": "lock_screen_background",
+            "type": "image_or_video",
+            "start": round(boundaries[1] if len(boundaries) > 1 else 3.39, 2),
+            "end": round(boundaries[2] if len(boundaries) > 2 else 5.09, 2),
+            "replaceable": True,
+            "expected_content": "lock screen or still background for time/music card",
+            "fit": "cover",
+        },
+        {
+            "id": "main_scene_01",
+            "type": "video",
+            "start": round(boundaries[2] if len(boundaries) > 2 else 5.09, 2),
+            "end": round(boundaries[4] if len(boundaries) > 4 else 6.49, 2),
+            "replaceable": True,
+            "expected_content": "selfie, body detail, or lifestyle clip",
+            "fit": "cover",
+        },
+        {
+            "id": "lyric_scene_01",
+            "type": "video",
+            "start": round(boundaries[4] if len(boundaries) > 4 else 6.49, 2),
+            "end": round(boundaries[6] if len(boundaries) > 6 else 9.03, 2),
+            "replaceable": True,
+            "expected_content": "clip that can carry Baby / You lyric overlay",
+            "fit": "cover",
+        },
+        {
+            "id": "lyric_scene_02",
+            "type": "video",
+            "start": round(boundaries[6] if len(boundaries) > 6 else 9.03, 2),
+            "end": round(min(duration, 12.48), 2),
+            "replaceable": True,
+            "expected_content": "clip that can carry When I'm lyric overlay",
+            "fit": "cover",
+        },
+    ]
+    return [slot for slot in slots if slot["end"] > slot["start"]]
+
+
+def _template_text_layers(slots: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    slot_map = {slot["id"]: slot for slot in (slots or [])}
+    lock_start = float(slot_map.get("lock_screen_background", {}).get("start", 2.7))
+    lock_end = float(slot_map.get("lock_screen_background", {}).get("end", 3.39))
+    lyric_01_start = float(slot_map.get("lyric_scene_01", {}).get("start", 6.49))
+    lyric_01_end = float(slot_map.get("lyric_scene_01", {}).get("end", 8.56))
+    lyric_02_start = float(slot_map.get("lyric_scene_02", {}).get("start", 9.03))
+    lyric_02_end = float(slot_map.get("lyric_scene_02", {}).get("end", 12.48))
+    return [
+        {
+            "id": "lock_time",
+            "text": "02:31",
+            "start": round(lock_start, 2),
+            "end": round(lock_end, 2),
+            "target_slot": "lock_screen_background",
+            "replaceable": True,
+            "style": {"font_size": 86, "color": "#ffffff", "position": {"x": "center", "y": 88}},
+            "animation": {"type": "static"},
+        },
+        {
+            "id": "lock_date",
+            "text": "Dec 1 Mon",
+            "start": round(lock_start, 2),
+            "end": round(lock_end, 2),
+            "target_slot": "lock_screen_background",
+            "replaceable": True,
+            "style": {"font_size": 28, "color": "#ffffff", "position": {"x": "center", "y": 190}},
+            "animation": {"type": "static"},
+        },
+        {
+            "id": "music_card",
+            "text": "luther\nKendrick Lamar & SZA",
+            "start": round(lock_start, 2),
+            "end": round(lock_end, 2),
+            "target_slot": "lock_screen_background",
+            "replaceable": True,
+            "style": {"type": "rounded_music_card", "position": {"x": 70, "y": "bottom-238"}},
+            "animation": {"type": "static"},
+        },
+        {
+            "id": "lyric_baby",
+            "text": "Baby",
+            "start": round(lyric_01_start, 2),
+            "end": round(lyric_01_end, 2),
+            "target_slot": "lyric_scene_01",
+            "replaceable": True,
+            "style": {"font_size": 54, "color": "#ffdc36", "position": {"x": 96, "y": 120}, "shadow": True},
+            "animation": {"type": "pop_in"},
+        },
+        {
+            "id": "lyric_you",
+            "text": "You",
+            "start": round(lyric_01_start, 2),
+            "end": round(lyric_01_end, 2),
+            "target_slot": "lyric_scene_01",
+            "replaceable": True,
+            "style": {"font_size": 54, "color": "#ffffff", "position": {"x": "right-220", "y": 188}, "shadow": True},
+            "animation": {"type": "pop_in"},
+        },
+        {
+            "id": "lyric_when_im",
+            "text": "When I'm",
+            "start": round(lyric_02_start, 2),
+            "end": round(lyric_02_end, 2),
+            "target_slot": "lyric_scene_02",
+            "replaceable": True,
+            "style": {"font_size": 54, "color": "#ffdc36", "position": {"x": 92, "y": 132}, "shadow": True},
+            "animation": {"type": "pop_in"},
+        },
+    ]
+
+
+def _template_transitions(scene_cuts: list[float]) -> list[dict[str, Any]]:
+    return [{"at": round(float(cut), 2), "type": "hard_cut"} for cut in scene_cuts]
 
 
 def _merge_cutting(ai_cutting: dict[str, Any], fallback_average_shot: float, fallback_max_duration: float) -> dict[str, Any]:

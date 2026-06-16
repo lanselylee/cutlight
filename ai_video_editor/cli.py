@@ -12,6 +12,7 @@ from .core import (
     create_asset_manifest,
     inspect_motion_segment,
     inspect_reference_video,
+    extract_template,
     learn_style,
     list_styles,
     load_dotenv,
@@ -95,6 +96,13 @@ def build_parser() -> argparse.ArgumentParser:
     template.add_argument("--no-template-audio", action="store_true", help="Do not use the reference template audio.")
     template.add_argument("--no-template-text", action="store_true", help="Do not render detected template text overlays.")
 
+    extract = subparsers.add_parser("extract-template", help="Build a structured template directory from reports and recipes.")
+    extract.add_argument("--name", required=True, help="Template name.")
+    extract.add_argument("--reference", required=True, type=Path, help="Reference video path.")
+    extract.add_argument("--inspection-report", required=True, type=Path, help="General inspection JSON path.")
+    extract.add_argument("--motion-report", required=True, type=Path, help="Motion inspection JSON path.")
+    extract.add_argument("--recipe", required=True, type=Path, help="Opening effect recipe JSON path.")
+
     subparsers.add_parser("styles", help="List saved styles.")
     return parser
 
@@ -159,6 +167,17 @@ def main() -> int:
                 args.max_clip_duration,
                 use_template_audio=not args.no_template_audio,
                 use_template_text=not args.no_template_text,
+            )
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0
+
+        if args.command == "extract-template":
+            result = extract_template(
+                args.name,
+                args.reference,
+                args.inspection_report,
+                args.motion_report,
+                args.recipe,
             )
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0

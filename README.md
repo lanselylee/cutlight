@@ -151,6 +151,23 @@ python3 -m ai_video_editor.cli render-template \
   --max-clip-duration 3
 ```
 
+从已有分析报告和 recipe 生成结构化模板目录：
+
+```bash
+python3 -m ai_video_editor.cli extract-template \
+  --name blogger-vlog-template \
+  --reference /Users/xiaomengli/Desktop/v0d00fg10000d4mh95vog65jl60ifdjg.MP4 \
+  --inspection-report reports/blogger-vlog-effect-test.json \
+  --motion-report reports/blogger-opening-slide-motion.json \
+  --recipe recipes/blogger-opening-slide.json
+```
+
+模板会保存到：
+
+```text
+/Users/xiaomengli/ai-video-editor-mvp/templates/blogger-vlog-template/template.json
+```
+
 ## What It Learns Today
 
 现在的本地 MVP 会学习：
