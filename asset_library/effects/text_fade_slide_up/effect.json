@@ -1,0 +1,14 @@
+{
+  "id": "text_fade_slide_up",
+  "type": "effect",
+  "category": "text",
+  "description": "Text fades in while sliding upward slightly.",
+  "renderer": "pillow_text",
+  "parameters": {
+    "animation": {
+      "type": "fade_slide_up",
+      "duration": 0.24
+    }
+  },
+  "match_hints": ["smooth text entrance", "lockscreen text", "slide up fade"]
+}

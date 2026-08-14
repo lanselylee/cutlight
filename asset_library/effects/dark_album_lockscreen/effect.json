@@ -1,0 +1,15 @@
+{
+  "id": "dark_album_lockscreen",
+  "type": "effect",
+  "category": "background",
+  "description": "Generated dark album-style lockscreen background for music-card intros.",
+  "renderer": "pillow_material",
+  "parameters": {
+    "material_type": "dark_album_background",
+    "component": "dark_album_background",
+    "animation": {
+      "type": "static"
+    }
+  },
+  "match_hints": ["ios lockscreen", "music card background", "dark album art"]
+}

@@ -210,6 +210,31 @@ MOTION_SCHEMA: dict[str, Any] = {
 }
 
 
+def transition_schema(taxonomy_ids: list[str]) -> dict[str, Any]:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {
+            "transitions": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": {
+                        "at": {"type": "number"},
+                        "type": {"type": "string", "enum": taxonomy_ids},
+                        "confidence": {"type": "number"},
+                        "direction": {"type": "string"},
+                        "duration_estimate": {"type": "number"},
+                    },
+                    "required": ["at", "type", "confidence", "direction", "duration_estimate"],
+                },
+            }
+        },
+        "required": ["transitions"],
+    }
+
+
 def analyze_style_with_openai(
     *,
     name: str,
@@ -413,6 +438,88 @@ def inspect_motion_with_openai(
         return json.loads(response.output_text)
     except json.JSONDecodeError as exc:
         raise VideoEditorError(f"OpenAI returned invalid JSON: {response.output_text}") from exc
+
+
+def classify_transitions_with_openai(
+    *,
+    metadata: dict[str, Any],
+    groups: list[dict[str, Any]],
+    taxonomy: list[dict[str, Any]],
+    model: str,
+) -> dict[str, Any]:
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        raise VideoEditorError("OPENAI_API_KEY is missing. Put it in .env or export it before classifying transitions.")
+
+    try:
+        from openai import OpenAI, OpenAIError, RateLimitError
+    except ImportError as exc:
+        raise VideoEditorError("OpenAI SDK is not installed. Install with: python3 -m pip install openai") from exc
+
+    client = OpenAI(api_key=api_key)
+    content: list[dict[str, Any]] = [{"type": "input_text", "text": _transition_prompt(metadata, groups, taxonomy)}]
+    for group in groups:
+        offsets = [round(t - group["at"], 2) for t in group["frame_timestamps"]]
+        content.append({"type": "input_text", "text": f"Cut at {group['at']}s. Frames below at relative offsets {offsets}s:"})
+        for frame_path in group["frame_paths"]:
+            content.append({"type": "input_image", "image_url": _image_data_url(frame_path), "detail": "low"})
+
+    try:
+        response = client.responses.create(
+            model=model,
+            input=[{"role": "user", "content": content}],
+            text={
+                "format": {
+                    "type": "json_schema",
+                    "name": "video_transition_classification",
+                    "schema": transition_schema([item["id"] for item in taxonomy]),
+                    "strict": True,
+                }
+            },
+        )
+    except RateLimitError as exc:
+        if "insufficient_quota" in str(exc):
+            raise VideoEditorError(
+                "OpenAI rejected the request because this API account has no available quota. "
+                "Check billing/credits on platform.openai.com."
+            ) from exc
+        raise VideoEditorError(f"OpenAI rate limit error: {exc}") from exc
+    except OpenAIError as exc:
+        raise VideoEditorError(f"OpenAI API error: {exc}") from exc
+
+    try:
+        return json.loads(response.output_text)
+    except json.JSONDecodeError as exc:
+        raise VideoEditorError(f"OpenAI returned invalid JSON: {response.output_text}") from exc
+
+
+def _transition_prompt(metadata: dict[str, Any], groups: list[dict[str, Any]], taxonomy: list[dict[str, Any]]) -> str:
+    taxonomy_lines = "\n".join(f"- {item['id']}: {item['detect_hint']}" for item in taxonomy)
+    return f"""
+You are a video editing analyst classifying the exact transition effect used at each cut point
+in a reference short-form video, so it can be reproduced automatically.
+
+For each cut listed below, you are given a short burst of frames sampled right before and after
+the cut (chronological order, offsets in seconds relative to the cut time). Decide which single
+transition type from this fixed list best matches what you see:
+
+{taxonomy_lines}
+
+If frames just change instantly with no blending, wipe, slide, or blur artifact visible, classify
+it as hard_cut — that is the common/default case. Only choose a fancier type when you can actually
+see its signature (e.g. a moving edge for a wipe, both frames blended for a dissolve).
+
+Return exactly one classification per cut, in the same order as the cuts are given, with the same
+"at" timestamp you were given for that cut. "direction" should describe any directional quality in
+a few words (e.g. "left to right", "center outward", "none"). "duration_estimate" is your best guess
+of the transition's visible duration in seconds (use something small like 0.04 for hard_cut).
+
+Video metadata:
+{json.dumps(metadata, ensure_ascii=False, indent=2)}
+
+Number of cuts to classify: {len(groups)}
+Cut timestamps in seconds: {json.dumps([g['at'] for g in groups], ensure_ascii=False)}
+""".strip()
 
 
 def _prompt(

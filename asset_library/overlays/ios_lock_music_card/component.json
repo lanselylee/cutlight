@@ -1,0 +1,14 @@
+{
+  "id": "ios_lock_music_card",
+  "type": "overlay_component",
+  "category": "lockscreen",
+  "description": "Dark iOS-style music card with album thumbnail, title, and artist text.",
+  "parameters": {
+    "theme": "dark_ios",
+    "corner_radius": 24,
+    "opacity": 0.92,
+    "default_title": "luther",
+    "default_artist": "Kendrick Lamar & SZA"
+  },
+  "replaceable_text": true
+}

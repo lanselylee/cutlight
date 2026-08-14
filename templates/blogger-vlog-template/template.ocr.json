@@ -1,0 +1,1013 @@
+{
+  "template_id": "blogger-vlog-template",
+  "version": 1,
+  "reference_video": "/Users/xiaomengli/Desktop/v0d00fg10000d4mh95vog65jl60ifdjg.MP4",
+  "canvas": {
+    "width": 720,
+    "height": 960,
+    "aspect_ratio": "720:960"
+  },
+  "timeline": {
+    "duration": 18.922812,
+    "fps": 30
+  },
+  "assets": {
+    "audio": "audio/reference_audio.m4a",
+    "reports": {
+      "inspection": "reports/inspection.json",
+      "motion_opening": "reports/motion_opening.json"
+    },
+    "recipes": {
+      "opening_gallery_slide": "recipes/opening_gallery_slide.json"
+    },
+    "library_components": [
+      "perspective_gallery_intro",
+      "douyin_ui_overlay",
+      "dark_album_background",
+      "ios_lock_music_card",
+      "text_pop",
+      "text_static",
+      "text_fade_slide_up",
+      "text_pop_shadow",
+      "gradient_sticker_pop",
+      "dark_album_lockscreen",
+      "text_slide_from_left",
+      "text_slide_from_right",
+      "lower_third_slide",
+      "bottom_reveal_overlay",
+      "flash_transition"
+    ]
+  },
+  "slots": [
+    {
+      "id": "opening_gallery_slide",
+      "type": "video",
+      "start": 0.0,
+      "end": 3.39,
+      "replaceable": true,
+      "expected_content": "gallery screen recording or generated gallery grid",
+      "fit": "cover"
+    },
+    {
+      "id": "lock_screen_background",
+      "type": "image_or_video",
+      "start": 3.39,
+      "end": 3.92,
+      "replaceable": true,
+      "expected_content": "lock screen or still background for time/music card",
+      "fit": "cover"
+    },
+    {
+      "id": "main_scene_01",
+      "type": "video",
+      "start": 3.92,
+      "end": 5.62,
+      "replaceable": true,
+      "expected_content": "selfie, body detail, or lifestyle clip",
+      "fit": "cover"
+    },
+    {
+      "id": "lyric_scene_01",
+      "type": "video",
+      "start": 5.62,
+      "end": 8.56,
+      "replaceable": true,
+      "expected_content": "clip that can carry Baby / You lyric overlay",
+      "fit": "cover"
+    },
+    {
+      "id": "lyric_scene_02",
+      "type": "video",
+      "start": 8.56,
+      "end": 12.48,
+      "replaceable": true,
+      "expected_content": "clip that can carry When I'm lyric overlay",
+      "fit": "cover"
+    }
+  ],
+  "text_layers": [
+    {
+      "id": "douyin_brand",
+      "text": "抖音",
+      "start": 0.0,
+      "end": 3.39,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": false,
+      "style": {
+        "font_size": 30,
+        "color": "#ffffff",
+        "position": {
+          "x": 16,
+          "y": 44
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "id": "douyin_account",
+      "text": "抖音号: 35705215096",
+      "start": 0.0,
+      "end": 3.39,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": false,
+      "style": {
+        "font_size": 22,
+        "color": "#ffffff",
+        "position": {
+          "x": 12,
+          "y": 92
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "id": "lock_time",
+      "text": "02:31",
+      "start": 3.39,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "style": {
+        "font_size": 150,
+        "color": "#f1f1f4",
+        "position": {
+          "x": "center",
+          "y": 62
+        }
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.24
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "id": "lock_date",
+      "text": "12月1日周一",
+      "start": 3.39,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "style": {
+        "font_size": 32,
+        "color": "#e9e9ee",
+        "position": {
+          "x": "center",
+          "y": 36
+        }
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.24
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "id": "music_card",
+      "text": "luther\nKendrick Lamar & SZA",
+      "start": 3.39,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "style": {
+        "type": "rounded_music_card",
+        "theme": "dark_ios",
+        "position": {
+          "x": 24,
+          "y": "bottom-238"
+        }
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.28
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "id": "lyric_baby",
+      "text": "Baby",
+      "start": 5.62,
+      "end": 8.56,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "style": {
+        "font_size": 54,
+        "color": "#ffdc36",
+        "position": {
+          "x": 96,
+          "y": 120
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.22
+      },
+      "effect_ref": "text_pop_shadow"
+    },
+    {
+      "id": "lyric_you",
+      "text": "You",
+      "start": 5.62,
+      "end": 8.56,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "style": {
+        "font_size": 54,
+        "color": "#ffffff",
+        "position": {
+          "x": "right-220",
+          "y": 188
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.22
+      },
+      "effect_ref": "text_pop_shadow"
+    },
+    {
+      "id": "lyric_when_im",
+      "text": "When I'm",
+      "start": 8.56,
+      "end": 12.48,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "style": {
+        "font_size": 54,
+        "color": "#ffdc36",
+        "position": {
+          "x": 92,
+          "y": 132
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.22
+      },
+      "effect_ref": "text_pop_shadow"
+    },
+    {
+      "id": "ocr_import_01",
+      "text": "12 月 1 日 周一",
+      "start": 2.62,
+      "end": 3.15,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_static",
+      "style": {
+        "font_size": 55,
+        "color": "#ffffff",
+        "position": {
+          "x": 264,
+          "y": 34
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "static"
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/blogger-vlog-template-filtered-text.json",
+        "confidence": 94.43
+      }
+    },
+    {
+      "id": "ocr_import_02",
+      "text": "luther",
+      "start": 2.62,
+      "end": 3.15,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_static",
+      "style": {
+        "font_size": 23,
+        "color": "#ffffff",
+        "position": {
+          "x": 157,
+          "y": 864
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "static"
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/blogger-vlog-template-filtered-text.json",
+        "confidence": 96.85
+      }
+    },
+    {
+      "id": "ocr_import_03",
+      "text": "PEOPLE",
+      "start": 3.84,
+      "end": 4.37,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_static",
+      "style": {
+        "font_size": 18,
+        "color": "#ffffff",
+        "position": {
+          "x": 469,
+          "y": 757
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "static"
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/blogger-vlog-template-filtered-text.json",
+        "confidence": 95.87
+      }
+    }
+  ],
+  "audio_layers": [
+    {
+      "id": "reference_audio",
+      "type": "music_or_original_audio",
+      "source": "audio/reference_audio.m4a",
+      "start": 0.0,
+      "end": 18.92,
+      "replaceable": false
+    }
+  ],
+  "effects": [
+    {
+      "id": "opening_3d_gallery_slide",
+      "type": "perspective_slide",
+      "target_slot": "opening_gallery_slide",
+      "start": 0.0,
+      "end": 3.39,
+      "recipe": "recipes/opening_gallery_slide.json",
+      "params": {
+        "kind": "3D perspective move plus hard cut",
+        "direction": "Diagonal sweep (primarily vertical, with leftward/rightward drift)",
+        "easing": "Ease-in/out for camera move; hard cut transition.",
+        "start_transform": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -600.0,
+          "rotationX": 35.0,
+          "perspective": true
+        },
+        "end_transform": {
+          "y": 850.0,
+          "z": 0.0
+        },
+        "raw_start_transform": "Grid at skewed perspective, z=-600px, y=0, x=0, rotationX=35deg",
+        "raw_end_transform": "Grid shifted upward (~y=+850px), moved further in depth (z=0), maintain 35deg rotationX; end with opacity 0 to hard cut."
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "at": 3.39,
+      "type": "hard_cut"
+    },
+    {
+      "at": 3.92,
+      "type": "hard_cut"
+    },
+    {
+      "at": 5.09,
+      "type": "hard_cut"
+    },
+    {
+      "at": 5.62,
+      "type": "hard_cut"
+    },
+    {
+      "at": 6.49,
+      "type": "hard_cut"
+    },
+    {
+      "at": 8.56,
+      "type": "hard_cut"
+    },
+    {
+      "at": 9.03,
+      "type": "hard_cut"
+    },
+    {
+      "at": 10.74,
+      "type": "hard_cut"
+    },
+    {
+      "at": 12.48,
+      "type": "hard_cut"
+    }
+  ],
+  "source_analysis": {
+    "inspection_summary": "The video opens with a sliding-effect screen recording of a photo gallery, followed by several hard scene cuts into other clips, including overlayed text, sticker/graphic overlays, and title card elements. Transitions are primarily hard cuts, with material overlays and text animations in later sections. There is a consistent use of text overlays and some composited elements (stickers/caption cards) throughout the video.",
+    "motion_summary": "The motion involves a 3D perspective camera move across a photo grid UI, followed by a hard cut to a static fullscreen lock-screen UI. The photo grid layer experiences a sweeping motion along two axes (mainly vertical, slightly diagonal), with a continuous 3D skew, while overlaid UI elements remain mostly fixed relative to the grid. The final three frames suddenly shift the scene to a flat lock screen with minor scale/movement."
+  },
+  "audio_events": [
+    {
+      "type": "audio_peak",
+      "at": 5.58,
+      "strength": 0.839
+    },
+    {
+      "type": "audio_peak",
+      "at": 6.48,
+      "strength": 0.466
+    },
+    {
+      "type": "audio_peak",
+      "at": 6.9,
+      "strength": 0.861
+    },
+    {
+      "type": "audio_peak",
+      "at": 7.32,
+      "strength": 0.959
+    },
+    {
+      "type": "audio_peak",
+      "at": 7.56,
+      "strength": 0.639
+    },
+    {
+      "type": "audio_peak",
+      "at": 7.8,
+      "strength": 0.839
+    },
+    {
+      "type": "audio_peak",
+      "at": 8.34,
+      "strength": 0.519
+    },
+    {
+      "type": "audio_peak",
+      "at": 9.06,
+      "strength": 0.829
+    },
+    {
+      "type": "audio_peak",
+      "at": 9.42,
+      "strength": 0.465
+    },
+    {
+      "type": "audio_peak",
+      "at": 10.02,
+      "strength": 0.531
+    },
+    {
+      "type": "audio_peak",
+      "at": 10.38,
+      "strength": 1.0
+    },
+    {
+      "type": "audio_peak",
+      "at": 10.8,
+      "strength": 0.802
+    },
+    {
+      "type": "audio_peak",
+      "at": 11.22,
+      "strength": 0.746
+    },
+    {
+      "type": "audio_peak",
+      "at": 11.76,
+      "strength": 0.544
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.12,
+      "strength": 0.542
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.3,
+      "strength": 0.468
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.54,
+      "strength": 0.839
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.72,
+      "strength": 0.513
+    },
+    {
+      "type": "audio_peak",
+      "at": 13.08,
+      "strength": 0.463
+    },
+    {
+      "type": "audio_peak",
+      "at": 13.62,
+      "strength": 0.48
+    },
+    {
+      "type": "audio_peak",
+      "at": 13.86,
+      "strength": 0.776
+    },
+    {
+      "type": "audio_peak",
+      "at": 14.28,
+      "strength": 0.734
+    },
+    {
+      "type": "audio_peak",
+      "at": 14.76,
+      "strength": 0.728
+    },
+    {
+      "type": "audio_peak",
+      "at": 15.0,
+      "strength": 0.46
+    },
+    {
+      "type": "audio_peak",
+      "at": 15.3,
+      "strength": 0.529
+    }
+  ],
+  "material_layers": [
+    {
+      "id": "dark_album_lockscreen_background",
+      "type": "dark_album_background",
+      "component": "dark_album_background",
+      "start": 3.39,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": false,
+      "style": {
+        "base_color": "#111419",
+        "album_card_size": 560,
+        "grain": true,
+        "opacity": 0.98
+      },
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "dark_album_lockscreen"
+    },
+    {
+      "id": "scene_beat_sticker",
+      "type": "gradient_circle",
+      "start": 5.34,
+      "end": 5.62,
+      "target_slot": "main_scene_01",
+      "replaceable": true,
+      "style": {
+        "x": "center",
+        "y": 390,
+        "diameter": 210,
+        "colors": [
+          "#8b5cf6",
+          "#fb7185"
+        ]
+      },
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.18
+      },
+      "effect_ref": "gradient_sticker_pop"
+    },
+    {
+      "id": "main_lower_third",
+      "type": "rounded_label",
+      "start": 4.0,
+      "end": 5.1,
+      "target_slot": "main_scene_01",
+      "replaceable": true,
+      "text": "daily reset",
+      "style": {
+        "x": "center",
+        "y": "bottom-190",
+        "width": 360,
+        "height": 76,
+        "font_size": 30
+      },
+      "animation": {
+        "type": "slide_from_bottom",
+        "duration": 0.34,
+        "distance": 120
+      },
+      "effect_ref": "lower_third_slide"
+    },
+    {
+      "id": "lyric_bottom_reveal",
+      "type": "bottom_reveal",
+      "start": 8.18,
+      "end": 9.14,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "style": {
+        "color": "#0f172a",
+        "height": 390,
+        "opacity": 0.78
+      },
+      "animation": {
+        "type": "bottom_reveal",
+        "duration": 0.52
+      },
+      "effect_ref": "bottom_reveal_overlay"
+    },
+    {
+      "id": "beat_flash_transition",
+      "type": "flash_overlay",
+      "start": 5.62,
+      "end": 5.78,
+      "target_slot": "lyric_scene_01",
+      "replaceable": false,
+      "style": {
+        "color": "#ffffff",
+        "opacity": 0.72
+      },
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      },
+      "effect_ref": "flash_transition"
+    },
+    {
+      "id": "auto_flash_transition_07",
+      "type": "flash_overlay",
+      "start": 8.99,
+      "end": 9.15,
+      "target_slot": "lyric_scene_02",
+      "replaceable": false,
+      "effect_ref": "flash_transition",
+      "style": {
+        "color": "#ffffff",
+        "opacity": 0.42
+      },
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      }
+    },
+    {
+      "id": "auto_flash_transition_08",
+      "type": "flash_overlay",
+      "start": 10.7,
+      "end": 10.86,
+      "target_slot": "lyric_scene_02",
+      "replaceable": false,
+      "effect_ref": "flash_transition",
+      "style": {
+        "color": "#ffffff",
+        "opacity": 0.42
+      },
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      }
+    },
+    {
+      "id": "auto_flash_transition_09",
+      "type": "flash_overlay",
+      "start": 12.44,
+      "end": 12.6,
+      "target_slot": "lyric_scene_02",
+      "replaceable": false,
+      "effect_ref": "flash_transition",
+      "style": {
+        "color": "#ffffff",
+        "opacity": 0.42
+      },
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      }
+    }
+  ],
+  "timeline_events": [
+    {
+      "type": "text_appear",
+      "at": 0.0,
+      "layer_id": "douyin_brand",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "type": "text_appear",
+      "at": 0.0,
+      "layer_id": "douyin_account",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "type": "text_appear",
+      "at": 2.62,
+      "layer_id": "ocr_import_01",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "type": "text_appear",
+      "at": 2.62,
+      "layer_id": "ocr_import_02",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "type": "hard_cut",
+      "at": 3.39,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 3.39,
+      "layer_id": "lock_time",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.24
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 3.39,
+      "layer_id": "lock_date",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.24
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 3.39,
+      "layer_id": "music_card",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.28
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "material_appear",
+      "at": 3.39,
+      "layer_id": "dark_album_lockscreen_background",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "dark_album_lockscreen"
+    },
+    {
+      "type": "text_appear",
+      "at": 3.84,
+      "layer_id": "ocr_import_03",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "type": "hard_cut",
+      "at": 3.92,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "material_appear",
+      "at": 4.0,
+      "layer_id": "main_lower_third",
+      "animation": {
+        "type": "slide_from_bottom",
+        "duration": 0.34,
+        "distance": 120
+      },
+      "effect_ref": "lower_third_slide"
+    },
+    {
+      "type": "hard_cut",
+      "at": 5.09,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "material_appear",
+      "at": 5.34,
+      "layer_id": "scene_beat_sticker",
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.18
+      },
+      "effect_ref": "gradient_sticker_pop"
+    },
+    {
+      "type": "hard_cut",
+      "at": 5.62,
+      "snapped_to_audio_peak": 5.58,
+      "audio_strength": 0.839
+    },
+    {
+      "type": "text_appear",
+      "at": 5.62,
+      "layer_id": "lyric_baby",
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.22
+      },
+      "effect_ref": "text_pop_shadow"
+    },
+    {
+      "type": "text_appear",
+      "at": 5.62,
+      "layer_id": "lyric_you",
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.22
+      },
+      "effect_ref": "text_pop_shadow"
+    },
+    {
+      "type": "material_appear",
+      "at": 5.62,
+      "layer_id": "beat_flash_transition",
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      },
+      "effect_ref": "flash_transition"
+    },
+    {
+      "type": "hard_cut",
+      "at": 6.49,
+      "snapped_to_audio_peak": 6.48,
+      "audio_strength": 0.466
+    },
+    {
+      "type": "material_appear",
+      "at": 8.18,
+      "layer_id": "lyric_bottom_reveal",
+      "animation": {
+        "type": "bottom_reveal",
+        "duration": 0.52
+      },
+      "effect_ref": "bottom_reveal_overlay"
+    },
+    {
+      "type": "hard_cut",
+      "at": 8.56,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 8.56,
+      "layer_id": "lyric_when_im",
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.22
+      },
+      "effect_ref": "text_pop_shadow"
+    },
+    {
+      "type": "material_appear",
+      "at": 8.99,
+      "layer_id": "auto_flash_transition_07",
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      },
+      "effect_ref": "flash_transition"
+    },
+    {
+      "type": "hard_cut",
+      "at": 9.03,
+      "snapped_to_audio_peak": 9.06,
+      "audio_strength": 0.829
+    },
+    {
+      "type": "material_appear",
+      "at": 10.7,
+      "layer_id": "auto_flash_transition_08",
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      },
+      "effect_ref": "flash_transition"
+    },
+    {
+      "type": "hard_cut",
+      "at": 10.74,
+      "snapped_to_audio_peak": 10.8,
+      "audio_strength": 0.802
+    },
+    {
+      "type": "material_appear",
+      "at": 12.44,
+      "layer_id": "auto_flash_transition_09",
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      },
+      "effect_ref": "flash_transition"
+    },
+    {
+      "type": "hard_cut",
+      "at": 12.48,
+      "snapped_to_audio_peak": 12.54,
+      "audio_strength": 0.839
+    }
+  ],
+  "required_assets": [
+    {
+      "id": "replacement_for_opening_gallery_slide",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "opening_gallery_slide",
+      "required": true,
+      "can_ai_generate": true,
+      "notes": "gallery screen recording or generated gallery grid"
+    },
+    {
+      "id": "replacement_for_lock_screen_background",
+      "kind": "image_or_video",
+      "source": "replacement_manifest",
+      "slot_id": "lock_screen_background",
+      "required": true,
+      "can_ai_generate": true,
+      "notes": "lock screen or still background for time/music card"
+    },
+    {
+      "id": "replacement_for_main_scene_01",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "main_scene_01",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "selfie, body detail, or lifestyle clip"
+    },
+    {
+      "id": "replacement_for_lyric_scene_01",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "lyric_scene_01",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "clip that can carry Baby / You lyric overlay"
+    },
+    {
+      "id": "replacement_for_lyric_scene_02",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "lyric_scene_02",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "clip that can carry When I'm lyric overlay"
+    },
+    {
+      "id": "perspective_gallery_intro",
+      "kind": "effect_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in component for the opening gallery perspective motion."
+    },
+    {
+      "id": "douyin_ui_overlay",
+      "kind": "overlay_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in fixed UI overlay matched to the reference opening."
+    },
+    {
+      "id": "dark_album_background",
+      "kind": "generated_background",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": true,
+      "generation_prompt": "vertical dark iPhone lock screen background, monochrome album cover in center, moody grain texture, no readable text",
+      "notes": "Generated fallback for a lockscreen album background when the reference asset cannot be extracted cleanly."
+    }
+  ]
+}

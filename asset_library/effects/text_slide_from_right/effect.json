@@ -1,0 +1,18 @@
+{
+  "id": "text_slide_from_right",
+  "type": "effect",
+  "category": "text",
+  "description": "Text slides in from the right with a soft opacity fade.",
+  "renderer": "pillow_text",
+  "parameters": {
+    "animation": {
+      "type": "slide_from_right",
+      "duration": 0.32,
+      "distance": 88
+    },
+    "style_defaults": {
+      "shadow": true
+    }
+  },
+  "match_hints": ["right slide caption", "smooth text from right", "lyric side entrance"]
+}

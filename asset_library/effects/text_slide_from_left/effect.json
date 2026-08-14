@@ -1,0 +1,18 @@
+{
+  "id": "text_slide_from_left",
+  "type": "effect",
+  "category": "text",
+  "description": "Text slides in from the left with a soft opacity fade.",
+  "renderer": "pillow_text",
+  "parameters": {
+    "animation": {
+      "type": "slide_from_left",
+      "duration": 0.32,
+      "distance": 88
+    },
+    "style_defaults": {
+      "shadow": true
+    }
+  },
+  "match_hints": ["left slide caption", "smooth text from left", "vlog title swipe"]
+}

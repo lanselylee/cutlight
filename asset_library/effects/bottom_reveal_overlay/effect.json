@@ -1,0 +1,20 @@
+{
+  "id": "bottom_reveal_overlay",
+  "type": "effect",
+  "category": "mask",
+  "description": "A solid or gradient overlay rises from the bottom, useful for wave or foreground reveal effects.",
+  "renderer": "pillow_material",
+  "parameters": {
+    "material_type": "bottom_reveal",
+    "animation": {
+      "type": "bottom_reveal",
+      "duration": 0.52
+    },
+    "style_defaults": {
+      "color": "#111827",
+      "height": 420,
+      "opacity": 0.86
+    }
+  },
+  "match_hints": ["bottom mask reveal", "wave covers text", "foreground rises from bottom"]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "v0d00fg10000d4mh95vog65jl60ifdjg-1786087237-opening-gallery-slide",
+  "type": "opening_effect",
+  "version": 1,
+  "source_report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1786087237-opening-motion.json",
+  "summary": "Tilted photo gallery grid scrolls rapidly upward, transitions to a phone lockscreen UI, which expands a central photo card while clock text resizes to the header.",
+  "canvas": {
+    "width": 3,
+    "height": 4,
+    "aspect": "3:4"
+  },
+  "duration": 3.33,
+  "timeline": [
+    {
+      "id": "photo_grid_scene",
+      "type": "photo_grid_3d",
+      "start": 0.0,
+      "end": 2.2,
+      "motion": {
+        "kind": "3D perspective scroll and UI layout transition",
+        "direction": "upward diagonal / push-in expand",
+        "easing": "ease-out",
+        "start_transform": {},
+        "end_transform": {},
+        "raw_start_transform": "3D Tilt X: 35deg, Y: -15deg, Position Y scrolling",
+        "raw_end_transform": "2D centered frame, Scale: 100%"
+      },
+      "layers": [
+        {
+          "id": "photo_grid",
+          "type": "generated_grid",
+          "rows": 5,
+          "columns": 4,
+          "gap": 14
+        },
+        {
+          "id": "grid_ui",
+          "type": "ui_overlay",
+          "items": [
+            "bottom app bar",
+            "grid labels/numbers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock_screen_scene",
+      "type": "lock_screen_overlay",
+      "start": 2.2,
+      "end": 3.33,
+      "transition": "hard_cut",
+      "layers": [
+        {
+          "id": "lock_background",
+          "type": "image_or_video_background",
+          "motion": "subtle_scale_or_position_shift"
+        },
+        {
+          "id": "lock_ui",
+          "type": "ui_overlay",
+          "items": [
+            "Clock text layer",
+            "Music widget layer"
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_plan": [
+    "Construct 3D grid pre-comp and animate vertical offset with tilt perspective.",
+    "Insert hard cut at 2.2s to initial lockscreen layout.",
+    "Animate card expansion scale while keyframing top clock position and size."
+  ],
+  "limitations": [
+    "Frame rate limits exact velocity curve estimation during fast scroll.",
+    "Photo thumbnail details are partially blurred during scroll."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "description": "Transition type taxonomy. Each entry is either rendered with FFmpeg's native xfade filter (kind=xfade, mapped to an xfade transition preset) or a custom compositing recipe (kind=custom).",
+  "transitions": [
+    {
+      "id": "hard_cut",
+      "label": "Hard cut",
+      "kind": "xfade",
+      "xfade_preset": "fade",
+      "default_duration": 0.04,
+      "detect_hint": "Instant change between shots with no blending, wipe, or motion effect. The default for most fast-paced short-video edits."
+    },
+    {
+      "id": "cross_dissolve",
+      "label": "Cross dissolve",
+      "kind": "xfade",
+      "xfade_preset": "dissolve",
+      "default_duration": 0.3,
+      "detect_hint": "The outgoing shot gradually fades into the incoming shot; both are visible blended together mid-transition."
+    },
+    {
+      "id": "fade_through_black",
+      "label": "Fade through black",
+      "kind": "xfade",
+      "xfade_preset": "fadeblack",
+      "default_duration": 0.35,
+      "detect_hint": "The screen briefly goes to solid black between the two shots."
+    },
+    {
+      "id": "fade_through_white",
+      "label": "Fade through white / flash",
+      "kind": "xfade",
+      "xfade_preset": "fadewhite",
+      "default_duration": 0.2,
+      "detect_hint": "The screen briefly flashes to solid white between the two shots, often used to punctuate a beat."
+    },
+    {
+      "id": "wipe_left",
+      "label": "Wipe left",
+      "kind": "xfade",
+      "xfade_preset": "wipeleft",
+      "default_duration": 0.25,
+      "detect_hint": "A hard vertical edge sweeps from right to left, revealing the new shot behind it."
+    },
+    {
+      "id": "wipe_right",
+      "label": "Wipe right",
+      "kind": "xfade",
+      "xfade_preset": "wiperight",
+      "default_duration": 0.25,
+      "detect_hint": "A hard vertical edge sweeps from left to right, revealing the new shot behind it."
+    },
+    {
+      "id": "wipe_up",
+      "label": "Wipe up",
+      "kind": "xfade",
+      "xfade_preset": "wipeup",
+      "default_duration": 0.25,
+      "detect_hint": "A hard horizontal edge sweeps upward, revealing the new shot."
+    },
+    {
+      "id": "wipe_down",
+      "label": "Wipe down",
+      "kind": "xfade",
+      "xfade_preset": "wipedown",
+      "default_duration": 0.25,
+      "detect_hint": "A hard horizontal edge sweeps downward, revealing the new shot."
+    },
+    {
+      "id": "slide_left",
+      "label": "Slide left",
+      "kind": "xfade",
+      "xfade_preset": "slideleft",
+      "default_duration": 0.3,
+      "detect_hint": "The entire new frame slides in from the right and pushes the old frame off to the left, both fully visible while moving."
+    },
+    {
+      "id": "slide_right",
+      "label": "Slide right",
+      "kind": "xfade",
+      "xfade_preset": "slideright",
+      "default_duration": 0.3,
+      "detect_hint": "The entire new frame slides in from the left and pushes the old frame off to the right."
+    },
+    {
+      "id": "slide_up",
+      "label": "Slide up",
+      "kind": "xfade",
+      "xfade_preset": "slideup",
+      "default_duration": 0.3,
+      "detect_hint": "The entire new frame slides in from the bottom and pushes the old frame up and off-screen."
+    },
+    {
+      "id": "slide_down",
+      "label": "Slide down",
+      "kind": "xfade",
+      "xfade_preset": "slidedown",
+      "default_duration": 0.3,
+      "detect_hint": "The entire new frame slides in from the top and pushes the old frame down and off-screen."
+    },
+    {
+      "id": "circle_open",
+      "label": "Circle open",
+      "kind": "xfade",
+      "xfade_preset": "circleopen",
+      "default_duration": 0.35,
+      "detect_hint": "A circular window grows from the center of the frame, revealing the new shot inside it."
+    },
+    {
+      "id": "circle_close",
+      "label": "Circle close",
+      "kind": "xfade",
+      "xfade_preset": "circleclose",
+      "default_duration": 0.35,
+      "detect_hint": "A circular mask shrinks toward the center, covering the old shot down to a point and revealing the new one."
+    },
+    {
+      "id": "zoom_punch",
+      "label": "Zoom punch",
+      "kind": "xfade",
+      "xfade_preset": "zoomin",
+      "default_duration": 0.25,
+      "detect_hint": "A quick punch-in zoom blur happens right at the cut, common in energetic beat-synced edits."
+    },
+    {
+      "id": "pixelize",
+      "label": "Pixelize dissolve",
+      "kind": "xfade",
+      "xfade_preset": "pixelize",
+      "default_duration": 0.3,
+      "detect_hint": "The image briefly breaks into large blocky pixels while transitioning between shots."
+    },
+    {
+      "id": "radial_wipe",
+      "label": "Radial wipe",
+      "kind": "xfade",
+      "xfade_preset": "radial",
+      "default_duration": 0.3,
+      "detect_hint": "A clock-hand-like radial sweep reveals the new shot rotating around the center."
+    },
+    {
+      "id": "hblur_dissolve",
+      "label": "Horizontal blur dissolve",
+      "kind": "xfade",
+      "xfade_preset": "hblur",
+      "default_duration": 0.25,
+      "detect_hint": "A strong horizontal motion-blur streak smears both shots together during the cut, like a fast horizontal whip."
+    }
+  ]
+}

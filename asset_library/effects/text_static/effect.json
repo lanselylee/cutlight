@@ -1,0 +1,13 @@
+{
+  "id": "text_static",
+  "type": "effect",
+  "category": "text",
+  "description": "A fixed text layer with no entrance animation.",
+  "renderer": "pillow_text",
+  "parameters": {
+    "animation": {
+      "type": "static"
+    }
+  },
+  "match_hints": ["watermark", "fixed label", "static caption"]
+}

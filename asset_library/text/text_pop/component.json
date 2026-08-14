@@ -1,0 +1,12 @@
+{
+  "id": "text_pop",
+  "type": "text_animation_component",
+  "category": "text",
+  "description": "Fast pop-in text animation with slight scale overshoot, opacity fade, and shadow.",
+  "parameters": {
+    "duration": 0.22,
+    "scale_from": 0.88,
+    "scale_to": 1.0,
+    "easing": "ease_out_back"
+  }
+}

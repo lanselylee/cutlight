@@ -1,0 +1,58 @@
+{
+  "id": "perspective_gallery_intro",
+  "type": "effect_component",
+  "category": "opening",
+  "description": "A tilted, dark, perspective gallery wall that starts moving immediately with a short-form app UI overlay.",
+  "inputs": [
+    {
+      "name": "gallery_recording",
+      "type": "video",
+      "required": true,
+      "notes": "Best with a screen recording or generated gallery grid."
+    }
+  ],
+  "effects": [
+    {
+      "effect": "perspective_slide",
+      "parameters": {
+        "background": "black",
+        "vignette": true,
+        "vignette_strength": 0.68,
+        "brightness": 0.76,
+        "contrast": 1.12,
+        "motion_starts_at": 0.0,
+        "motion_curve": "ease_out_cubic",
+        "motion_power": 3.0,
+        "source_scale": 1.22,
+        "source_pan_start": {
+          "x": 0.54,
+          "y": 0.88
+        },
+        "source_pan_end": {
+          "x": 0.42,
+          "y": 0.12
+        },
+        "direction": "diagonal_up",
+        "quad_start": {
+          "top_left": [0.2, 0.34],
+          "top_right": [0.82, 0.12],
+          "bottom_left": [-0.02, 1.18],
+          "bottom_right": [0.74, 0.94]
+        },
+        "quad_end": {
+          "top_left": [-0.04, -0.04],
+          "top_right": [0.9, -0.12],
+          "bottom_left": [-0.24, 0.78],
+          "bottom_right": [0.78, 0.56]
+        },
+        "target_similarity": "reference opening gallery sweep"
+      }
+    }
+  ],
+  "fallbacks": [
+    {
+      "strategy": "generate_gallery_grid",
+      "notes": "If user does not upload a gallery recording, generate a grid from uploaded clips."
+    }
+  ]
+}

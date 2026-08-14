@@ -1,0 +1,89 @@
+{
+  "name": "wipe-test",
+  "reference_video": "/private/tmp/wipe_ref.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 5.5,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": false,
+    "video_codec": "h264",
+    "audio_codec": null
+  },
+  "scene_cuts": [
+    1.766667,
+    2.533333
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    0.79,
+    1.05,
+    1.4,
+    1.57,
+    1.77,
+    1.8,
+    2.3,
+    2.36,
+    2.53,
+    3.0,
+    3.14
+  ],
+  "inspection": {
+    "summary": "The video starts with a series of frames showing the UI of a photo library, followed by a sliding effect to a new set of images, possibly mimicking the swipe or pan gesture in a gallery app. There are clear scene transitions with sliding/panning effects between library pages and a hard cut to a selfie at the end. No text or image overlays beyond native app UI are detected.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0s – 1.77s",
+      "description": "The initial sequence displays a static gallery, with content horizontally panning to reveal more photos, imitating the gallery UI. Around 1.77s, there is a clear switch to a different gallery section, then another fast 'slide' to different images. This provides the feel of a sliding or swiping effect between app pages.",
+      "implementation_guess": "This can be recreated using a horizontal pan (left-right) effect, where the image layer is shifted or animated across the X-axis using CSS (translateX), Canvas, or FFmpeg's overlay+crop+fade combination.",
+      "confidence": 0.95
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0s – 2.53s",
+        "material_type": "Image/UI Overlay",
+        "description": "All text and overlays (such as time, 'Syncing Paused', selection bar, and navigation icons) stem directly from the screenshot or screen-recorded iOS Photos App UI, not from creative edit overlays.",
+        "motion": "No overlay motion detected (static UI).",
+        "implementation_guess": "Replicate by compositing screenshots or screen recordings. Not additional editing overlays.",
+        "confidence": 1.0
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "1.77s – 1.8s",
+        "transition_type": "Sliding/Panning transition",
+        "description": "Gallery shifts horizontally to a new subsection, likely a left-right swipe. Sudden change in content grid with slight parallax.",
+        "implementation_guess": "CSS/Canvas: Animate container translateX; FFmpeg: overlay + x shift animation.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "2.53s",
+        "transition_type": "Hard Cut",
+        "description": "Immediate switch from gallery to a selfie photo.",
+        "implementation_guess": "Simple timeline cut (no effect needed).",
+        "confidence": 1.0
+      }
+    ],
+    "style_rules": [
+      "Mimic mobile app UI/UX for seamless viewing.",
+      "Transitions are motivated by swipe/pan navigation, not stylized effects.",
+      "No added creative text, stickers, or filters beyond what is in the original screenshots/UI."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "To create sliding/panning gallery effect: use FFmpeg overlay filter with an animated X offset, e.g., use 'overlay=x=W*t/duration' to slide the whole gallery horizontally.",
+      "For 'cut' transitions: simply splice the video timeline at the desired frame, replacing with new content.",
+      "To replicate static UI: composite PNG or video screen recordings directly onto the timeline.",
+      "For CSS: use transform: translateX() on a container div; animate via keyframes or JS.",
+      "For Canvas: drawImage() with a varying X offset to simulate sliding."
+    ],
+    "limitations": [
+      "Exact smoothness/speed of sliding cannot be determined from still frames; timing is estimated from samples.",
+      "No overlayed creative materials other than the iOS app UI are present.",
+      "Motion in sliding transition is inferred from sudden changes between gallery grid arrangements and not from visible motion blur.",
+      "Sampled frames may miss sub-frame transition frames."
+    ]
+  }
+}

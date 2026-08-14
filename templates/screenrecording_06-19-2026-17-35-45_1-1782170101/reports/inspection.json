@@ -1,0 +1,213 @@
+{
+  "name": "screenrecording_06-19-2026-17-35-45_1-1782170101",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/screenrecording_06-19-2026-17-35-45_1-1782170101/ScreenRecording_06-19-2026-17-35-45_1.MP4",
+  "metadata": {
+    "duration": 7.117052,
+    "width": 1320,
+    "height": 2868,
+    "aspect_ratio": "1320:2868",
+    "has_audio": true,
+    "video_codec": "hevc",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    1.792,
+    2.508,
+    3.142,
+    3.642
+  ],
+  "inspection": {
+    "summary": "Local template analysis generated from visual transition detection and audio evidence.",
+    "transition_analysis": {
+      "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/screenrecording_06-19-2026-17-35-45_1-1782170101/ScreenRecording_06-19-2026-17-35-45_1.MP4",
+      "duration": 7.117052,
+      "method": {
+        "visual_primary": [
+          "ffmpeg scene score",
+          "sampled frame difference"
+        ],
+        "audio_support": [
+          "audio_onset",
+          "audio_peak"
+        ],
+        "rule": "visual change creates/schedules the cut; audio only increases confidence."
+      },
+      "scene_cut_count": 4,
+      "frame_change_count": 3,
+      "audio_event_count": 33,
+      "transitions": [
+        {
+          "at": 1.792,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 1.74,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 2.508,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 2.4,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 3.142,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 3.0,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 3.642,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 3.6,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 4.667,
+          "confidence": 0.84,
+          "sources": [
+            "frame_change"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 4.56,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 5.0,
+          "confidence": 0.678,
+          "sources": [
+            "frame_change"
+          ],
+          "visual_score": 0.787,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 4.98,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 5.333,
+          "confidence": 0.652,
+          "sources": [
+            "frame_change"
+          ],
+          "visual_score": 0.752,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 5.22,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        }
+      ],
+      "transition_times": [
+        1.792,
+        2.508,
+        3.142,
+        3.642,
+        4.667,
+        5.0,
+        5.333
+      ],
+      "recommended_transitions": [
+        {
+          "at": 1.792,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 1.74,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 2.508,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 2.4,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 3.142,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 3.0,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        },
+        {
+          "at": 3.642,
+          "confidence": 0.84,
+          "sources": [
+            "scene_cut"
+          ],
+          "visual_score": 1.0,
+          "nearest_audio_event": {
+            "type": "audio_peak",
+            "at": 3.6,
+            "strength": 0.0
+          },
+          "cut_rule": "use this visual timestamp; do not snap the cut to audio"
+        }
+      ],
+      "recommended_transition_times": [
+        1.792,
+        2.508,
+        3.142,
+        3.642
+      ]
+    }
+  }
+}

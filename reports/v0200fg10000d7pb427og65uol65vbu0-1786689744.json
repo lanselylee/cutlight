@@ -1,0 +1,145 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1786689744",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1786689744/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    1.6,
+    2.733333,
+    5.7,
+    6.6,
+    8.4,
+    9.166667,
+    10.466667,
+    11.233333,
+    12.3,
+    14.033333,
+    15.433333,
+    16.766667,
+    18.166667,
+    21.05,
+    21.066667,
+    23.4,
+    26.333333,
+    27.766667,
+    29.333333,
+    30.566667,
+    32.166667,
+    33.066667,
+    34.733333,
+    36.866667,
+    39.566667,
+    42.7,
+    44.0,
+    46.333333,
+    47.7,
+    49.5,
+    51.133333,
+    53.866667,
+    54.933333,
+    55.766667,
+    57.966667,
+    60.6,
+    61.966667,
+    64.8
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.6,
+    1.8,
+    2.3,
+    2.73,
+    3.0,
+    5.7,
+    16.77,
+    32.17,
+    48.39
+  ],
+  "inspection": {
+    "summary": "A lively travel vlog intro set in Xiamen featuring dynamic split-screen and framed window compositions, cursive/aesthetic title typography ('March Xiamen tour'), pastel sticker decorations, and rhythmic hard cuts matching short-form vlog editing conventions.",
+    "opening_effect": {
+      "detected": false,
+      "time_window": "0.00s - 1.60s",
+      "description": "The opening sequence does not use a sliding motion effect; instead, it establishes a static 50/50 vertical split-screen juxtaposition (left: cafe exterior, right: beach POV holding seashells) with title typography fading in.",
+      "implementation_guess": "FFmpeg hstack filter or CSS flexbox/grid split container (`width: 50%` per video feed side-by-side) with a crossfade overlay on the title text layer.",
+      "confidence": 0.9
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0.35s - 20.00s",
+        "material_type": "text_overlay",
+        "description": "Aesthetic minimalist title text reading 'March Xiamen tour', combining clean sans-serif tracking for 'March' and 'tour' with an elegant cursive calligraphy font for 'Xiamen' in the center.",
+        "motion": "Gentle fade-in at ~0.35s, remaining anchored across multiple cutaways as a consistent travel intro badge.",
+        "implementation_guess": "Canvas text rendering / FFmpeg `drawtext` with opacity transition from 0 to 1 over 0.3s.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "1.60s - 3.00s",
+        "material_type": "sticker_and_text_overlay",
+        "description": "Playful pastel introductory caption '*welcome to my vlog' accompanied by light teal sandal emojis and a floral sticker placed at the bottom right corner of the centered frame.",
+        "motion": "Appears synchronously on scene cut at 1.60s with static hold during the PiP shot.",
+        "implementation_guess": "PNG sticker asset overlay and rendered font with pastel color palette (`#F6C5D2` / `#A3E5D9`).",
+        "confidence": 0.92
+      },
+      {
+        "time_window": "48.39s - 51.00s",
+        "material_type": "subtitle",
+        "description": "Bottom-aligned conversational Chinese caption '找到了最适合校服鸡的打卡地' in medium-weight white sans-serif with subtle drop shadow.",
+        "motion": "Static display synchronized with the video speech/narration.",
+        "implementation_guess": "FFmpeg `subtitles` filter or web canvas text box at `y: h - 100`.",
+        "confidence": 0.88
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "1.60s",
+        "transition_type": "hard_cut_with_layout_change",
+        "description": "Hard cut transition from the initial dual split-screen layout to a centered Picture-in-Picture (PiP) window layout displaying a car ride clip against a soft ambient background.",
+        "implementation_guess": "Direct video cut switching from `hstack` composite to `overlay` filter placing a scaled inner clip (`scale=800:600`) over a backdrop.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "2.73s",
+        "transition_type": "hard_cut",
+        "description": "Hard cut from the PiP car shot to a top-down beach POV shot of feet and shell collection.",
+        "implementation_guess": "Timeline cut / standard edit splice.",
+        "confidence": 0.96
+      },
+      {
+        "time_window": "5.70s",
+        "transition_type": "hard_cut",
+        "description": "Rhythmic hard cut to indoor cafe portrait shot.",
+        "implementation_guess": "Timeline cut aligned to musical beat marker.",
+        "confidence": 0.95
+      }
+    ],
+    "style_rules": [
+      "Layout variety: Alternating between split-screen, framed window/PiP cards, and full-bleed footage to maintain visual pacing.",
+      "Typography: Mix of minimalist geometric sans-serif with delicate handwritten scripts for a lifestyle travel aesthetic.",
+      "Color palette: Soft warm beach tones, pastel pinks, mint greens, and soft white typography."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "1. Create split-screen hook (0.0s - 1.6s): Crop two 9:16 portrait feeds to 640x720 and combine using `ffmpeg -i left.mp4 -i right.mp4 -filter_complex '[0:v]scale=640:720,crop=640:720[l];[1:v]scale=640:720,crop=640:720[r];[l][r]hstack[v]'`.",
+      "2. Render PiP frame (1.6s - 2.73s): `ffmpeg -i bg.mp4 -i fg.mp4 -filter_complex '[1:v]scale=900:-1[pip];[0:v][pip]overlay=(W-w)/2:(H-h)/2[v]'`.",
+      "3. Composite persistent text badge 'March Xiamen tour' over the upper third using `drawtext` with cursive font styling.",
+      "4. Align short video clips to detected cut timestamps [1.6, 2.73, 5.7, 16.77, ...] with hard cuts on background audio beats."
+    ],
+    "limitations": [
+      "Sampled frames are spaced intermittently; micro-animations such as subtle text wobble or sticker pop-in bounce cannot be completely verified without 60fps frame stepping.",
+      "Exact font name used for 'Xiamen' is inferred by visual glyph match to modern calligraphy scripts."
+    ]
+  }
+}

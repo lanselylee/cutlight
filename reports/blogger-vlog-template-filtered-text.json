@@ -1,0 +1,1110 @@
+{
+  "name": "blogger-vlog-template-filtered",
+  "reference_video": "/Users/xiaomengli/Desktop/v0d00fg10000d4mh95vog65jl60ifdjg.MP4",
+  "metadata": {
+    "duration": 18.922812,
+    "width": 720,
+    "height": 960,
+    "aspect_ratio": "720:960",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "engine": {
+    "name": "tesseract",
+    "available": true,
+    "path": "/opt/homebrew/bin/tesseract",
+    "lang": "eng+chi_sim",
+    "min_confidence": 55.0
+  },
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.8,
+    2.3,
+    2.7,
+    3.0,
+    3.39,
+    3.92,
+    5.41,
+    5.62,
+    8.11,
+    8.56,
+    10.74,
+    10.81,
+    13.52
+  ],
+  "frames": [
+    {
+      "timestamp": 0,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-01-0.00.png",
+      "detections": [
+        {
+          "text": "35705215096",
+          "confidence": 96.68,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 0.35,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-02-0.35.png",
+      "detections": [
+        {
+          "text": "35705215096",
+          "confidence": 96.52,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 0.7,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-03-0.70.png",
+      "detections": [
+        {
+          "text": "J Hes",
+          "confidence": 63.96,
+          "bbox": {
+            "x": 17,
+            "y": 14,
+            "width": 144,
+            "height": 99
+          }
+        },
+        {
+          "text": "35705215096",
+          "confidence": 96.69,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 1.05,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-04-1.05.png",
+      "detections": [
+        {
+          "text": "35705215096",
+          "confidence": 96.55,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 1.4,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-05-1.40.png",
+      "detections": [
+        {
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 81.33,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        },
+        {
+          "text": "ty fs",
+          "confidence": 60.12,
+          "bbox": {
+            "x": 654,
+            "y": 719,
+            "width": 142,
+            "height": 73
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 1.8,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-06-1.80.png",
+      "detections": [
+        {
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 82.72,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        },
+        {
+          "text": "Yay",
+          "confidence": 69.96,
+          "bbox": {
+            "x": 812,
+            "y": 546,
+            "width": 35,
+            "height": 25
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 2.3,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-07-2.30.png",
+      "detections": [
+        {
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 80.61,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 2.7,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-08-2.70.png",
+      "detections": [
+        {
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 82.36,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        },
+        {
+          "text": "12 月 1 日 周一",
+          "confidence": 94.43,
+          "bbox": {
+            "x": 352,
+            "y": 46,
+            "width": 256,
+            "height": 59
+          }
+        },
+        {
+          "text": "luther",
+          "confidence": 96.85,
+          "bbox": {
+            "x": 210,
+            "y": 1152,
+            "width": 89,
+            "height": 25
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 3.0,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-09-3.00.png",
+      "detections": []
+    },
+    {
+      "timestamp": 3.39,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-10-3.39.png",
+      "detections": [
+        {
+          "text": "35705215096",
+          "confidence": 96.83,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 3.92,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-11-3.92.png",
+      "detections": [
+        {
+          "text": "35705215096",
+          "confidence": 94.57,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "text": "ens",
+          "confidence": 60.32,
+          "bbox": {
+            "x": 290,
+            "y": 603,
+            "width": 177,
+            "height": 75
+          }
+        },
+        {
+          "text": "PEOPLE",
+          "confidence": 95.87,
+          "bbox": {
+            "x": 626,
+            "y": 1010,
+            "width": 75,
+            "height": 14
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 5.41,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-12-5.41.png",
+      "detections": []
+    },
+    {
+      "timestamp": 5.62,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-13-5.62.png",
+      "detections": [
+        {
+          "text": "WwW",
+          "confidence": 58.67,
+          "bbox": {
+            "x": 726,
+            "y": 724,
+            "width": 24,
+            "height": 18
+          }
+        },
+        {
+          "text": "FBS: 35705215096",
+          "confidence": 76.45,
+          "bbox": {
+            "x": 689,
+            "y": 1233,
+            "width": 252,
+            "height": 24
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 8.11,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-14-8.11.png",
+      "detections": []
+    },
+    {
+      "timestamp": 8.56,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-15-8.56.png",
+      "detections": [
+        {
+          "text": "35705215096",
+          "confidence": 96.45,
+          "bbox": {
+            "x": 780,
+            "y": 1236,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 10.74,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-16-10.74.png",
+      "detections": [
+        {
+          "text": "> 一 一 一",
+          "confidence": 65.61,
+          "bbox": {
+            "x": 531,
+            "y": 1160,
+            "width": 94,
+            "height": 12
+          }
+        },
+        {
+          "text": "35705215096",
+          "confidence": 96.6,
+          "bbox": {
+            "x": 780,
+            "y": 1236,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 10.81,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-17-10.81.png",
+      "detections": [
+        {
+          "text": "一 一 一 -",
+          "confidence": 71.58,
+          "bbox": {
+            "x": 539,
+            "y": 1155,
+            "width": 86,
+            "height": 28
+          }
+        },
+        {
+          "text": "音 号 : 35705215096",
+          "confidence": 87.84,
+          "bbox": {
+            "x": 739,
+            "y": 1228,
+            "width": 201,
+            "height": 37
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 13.52,
+      "frame": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_scan_frames/blogger-vlog-template-filtered/frame-18-13.52.png",
+      "detections": [
+        {
+          "text": "‘With",
+          "confidence": 77.43,
+          "bbox": {
+            "x": 182,
+            "y": 635,
+            "width": 272,
+            "height": 99
+          }
+        },
+        {
+          "text": "You",
+          "confidence": 94.29,
+          "bbox": {
+            "x": 288,
+            "y": 738,
+            "width": 213,
+            "height": 87
+          }
+        },
+        {
+          "text": "4 OHS",
+          "confidence": 79.55,
+          "bbox": {
+            "x": 730,
+            "y": 1164,
+            "width": 205,
+            "height": 56
+          }
+        }
+      ]
+    }
+  ],
+  "text_layers": [
+    {
+      "id": "ocr_01",
+      "text": "35705215096",
+      "start": 0.0,
+      "end": 11.19,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 18,
+        "color": "#ffffff",
+        "position": {
+          "x": 81,
+          "y": 69
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 0.0,
+          "text": "35705215096",
+          "confidence": 96.68,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "timestamp": 0.35,
+          "text": "35705215096",
+          "confidence": 96.52,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "timestamp": 0.7,
+          "text": "35705215096",
+          "confidence": 96.69,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "timestamp": 1.05,
+          "text": "35705215096",
+          "confidence": 96.55,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "timestamp": 3.39,
+          "text": "35705215096",
+          "confidence": 96.83,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "timestamp": 3.92,
+          "text": "35705215096",
+          "confidence": 94.57,
+          "bbox": {
+            "x": 108,
+            "y": 92,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "timestamp": 8.56,
+          "text": "35705215096",
+          "confidence": 96.45,
+          "bbox": {
+            "x": 780,
+            "y": 1236,
+            "width": 160,
+            "height": 19
+          }
+        },
+        {
+          "timestamp": 10.74,
+          "text": "35705215096",
+          "confidence": 96.6,
+          "bbox": {
+            "x": 780,
+            "y": 1236,
+            "width": 160,
+            "height": 19
+          }
+        }
+      ],
+      "confidence": 96.36
+    },
+    {
+      "id": "ocr_02",
+      "text": "J Hes",
+      "start": 0.62,
+      "end": 1.15,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 92,
+        "color": "#ffffff",
+        "position": {
+          "x": 12,
+          "y": 10
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 0.7,
+          "text": "J Hes",
+          "confidence": 63.96,
+          "bbox": {
+            "x": 17,
+            "y": 14,
+            "width": 144,
+            "height": 99
+          }
+        }
+      ],
+      "confidence": 63.96
+    },
+    {
+      "id": "ocr_04",
+      "text": "ty fs",
+      "start": 1.32,
+      "end": 1.85,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 68,
+        "color": "#ffffff",
+        "position": {
+          "x": 490,
+          "y": 539
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 1.4,
+          "text": "ty fs",
+          "confidence": 60.12,
+          "bbox": {
+            "x": 654,
+            "y": 719,
+            "width": 142,
+            "height": 73
+          }
+        }
+      ],
+      "confidence": 60.12
+    },
+    {
+      "id": "ocr_03",
+      "text": "拌 音 号 : 35705215096",
+      "start": 1.32,
+      "end": 3.15,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 34,
+        "color": "#ffffff",
+        "position": {
+          "x": 12,
+          "y": 63
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 1.4,
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 81.33,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        },
+        {
+          "timestamp": 1.8,
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 82.72,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        },
+        {
+          "timestamp": 2.3,
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 80.61,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        },
+        {
+          "timestamp": 2.7,
+          "text": "拌 音 号 : 35705215096",
+          "confidence": 82.36,
+          "bbox": {
+            "x": 17,
+            "y": 84,
+            "width": 251,
+            "height": 37
+          }
+        }
+      ],
+      "confidence": 81.75
+    },
+    {
+      "id": "ocr_05",
+      "text": "Yay",
+      "start": 1.72,
+      "end": 2.25,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 23,
+        "color": "#ffffff",
+        "position": {
+          "x": 609,
+          "y": 409
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 1.8,
+          "text": "Yay",
+          "confidence": 69.96,
+          "bbox": {
+            "x": 812,
+            "y": 546,
+            "width": 35,
+            "height": 25
+          }
+        }
+      ],
+      "confidence": 69.96
+    },
+    {
+      "id": "ocr_06",
+      "text": "12 月 1 日 周一",
+      "start": 2.62,
+      "end": 3.15,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 55,
+        "color": "#ffffff",
+        "position": {
+          "x": 264,
+          "y": 34
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 2.7,
+          "text": "12 月 1 日 周一",
+          "confidence": 94.43,
+          "bbox": {
+            "x": 352,
+            "y": 46,
+            "width": 256,
+            "height": 59
+          }
+        }
+      ],
+      "confidence": 94.43
+    },
+    {
+      "id": "ocr_07",
+      "text": "luther",
+      "start": 2.62,
+      "end": 3.15,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 23,
+        "color": "#ffffff",
+        "position": {
+          "x": 157,
+          "y": 864
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 2.7,
+          "text": "luther",
+          "confidence": 96.85,
+          "bbox": {
+            "x": 210,
+            "y": 1152,
+            "width": 89,
+            "height": 25
+          }
+        }
+      ],
+      "confidence": 96.85
+    },
+    {
+      "id": "ocr_09",
+      "text": "PEOPLE",
+      "start": 3.84,
+      "end": 4.37,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 18,
+        "color": "#ffffff",
+        "position": {
+          "x": 469,
+          "y": 757
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 3.92,
+          "text": "PEOPLE",
+          "confidence": 95.87,
+          "bbox": {
+            "x": 626,
+            "y": 1010,
+            "width": 75,
+            "height": 14
+          }
+        }
+      ],
+      "confidence": 95.87
+    },
+    {
+      "id": "ocr_08",
+      "text": "ens",
+      "start": 3.84,
+      "end": 4.37,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 70,
+        "color": "#ffffff",
+        "position": {
+          "x": 217,
+          "y": 452
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 3.92,
+          "text": "ens",
+          "confidence": 60.32,
+          "bbox": {
+            "x": 290,
+            "y": 603,
+            "width": 177,
+            "height": 75
+          }
+        }
+      ],
+      "confidence": 60.32
+    },
+    {
+      "id": "ocr_11",
+      "text": "FBS: 35705215096",
+      "start": 5.54,
+      "end": 6.07,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 22,
+        "color": "#ffffff",
+        "position": {
+          "x": 516,
+          "y": 924
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 5.62,
+          "text": "FBS: 35705215096",
+          "confidence": 76.45,
+          "bbox": {
+            "x": 689,
+            "y": 1233,
+            "width": 252,
+            "height": 24
+          }
+        }
+      ],
+      "confidence": 76.45
+    },
+    {
+      "id": "ocr_10",
+      "text": "WwW",
+      "start": 5.54,
+      "end": 6.07,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 18,
+        "color": "#ffffff",
+        "position": {
+          "x": 544,
+          "y": 543
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 5.62,
+          "text": "WwW",
+          "confidence": 58.67,
+          "bbox": {
+            "x": 726,
+            "y": 724,
+            "width": 24,
+            "height": 18
+          }
+        }
+      ],
+      "confidence": 58.67
+    },
+    {
+      "id": "ocr_12",
+      "text": "> 一 一 一",
+      "start": 10.66,
+      "end": 11.19,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 18,
+        "color": "#ffffff",
+        "position": {
+          "x": 398,
+          "y": 870
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 10.74,
+          "text": "> 一 一 一",
+          "confidence": 65.61,
+          "bbox": {
+            "x": 531,
+            "y": 1160,
+            "width": 94,
+            "height": 12
+          }
+        }
+      ],
+      "confidence": 65.61
+    },
+    {
+      "id": "ocr_13",
+      "text": "一 一 一 -",
+      "start": 10.73,
+      "end": 11.26,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 26,
+        "color": "#ffffff",
+        "position": {
+          "x": 404,
+          "y": 866
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 10.81,
+          "text": "一 一 一 -",
+          "confidence": 71.58,
+          "bbox": {
+            "x": 539,
+            "y": 1155,
+            "width": 86,
+            "height": 28
+          }
+        }
+      ],
+      "confidence": 71.58
+    },
+    {
+      "id": "ocr_14",
+      "text": "音 号 : 35705215096",
+      "start": 10.73,
+      "end": 11.26,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 34,
+        "color": "#ffffff",
+        "position": {
+          "x": 554,
+          "y": 921
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 10.81,
+          "text": "音 号 : 35705215096",
+          "confidence": 87.84,
+          "bbox": {
+            "x": 739,
+            "y": 1228,
+            "width": 201,
+            "height": 37
+          }
+        }
+      ],
+      "confidence": 87.84
+    },
+    {
+      "id": "ocr_17",
+      "text": "4 OHS",
+      "start": 13.44,
+      "end": 13.97,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 52,
+        "color": "#ffffff",
+        "position": {
+          "x": 547,
+          "y": 873
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 13.52,
+          "text": "4 OHS",
+          "confidence": 79.55,
+          "bbox": {
+            "x": 730,
+            "y": 1164,
+            "width": 205,
+            "height": 56
+          }
+        }
+      ],
+      "confidence": 79.55
+    },
+    {
+      "id": "ocr_16",
+      "text": "You",
+      "start": 13.44,
+      "end": 13.97,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 81,
+        "color": "#ffffff",
+        "position": {
+          "x": 216,
+          "y": 553
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 13.52,
+          "text": "You",
+          "confidence": 94.29,
+          "bbox": {
+            "x": 288,
+            "y": 738,
+            "width": 213,
+            "height": 87
+          }
+        }
+      ],
+      "confidence": 94.29
+    },
+    {
+      "id": "ocr_15",
+      "text": "‘With",
+      "start": 13.44,
+      "end": 13.97,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 92,
+        "color": "#ffffff",
+        "position": {
+          "x": 136,
+          "y": 476
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 13.52,
+          "text": "‘With",
+          "confidence": 77.43,
+          "bbox": {
+            "x": 182,
+            "y": 635,
+            "width": 272,
+            "height": 99
+          }
+        }
+      ],
+      "confidence": 77.43
+    }
+  ],
+  "notes": [
+    "OCR produced draft replaceable text layers. Font family and entrance animation still need separate matching."
+  ]
+}

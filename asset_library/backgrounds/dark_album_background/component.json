@@ -1,0 +1,15 @@
+{
+  "id": "dark_album_background",
+  "type": "generated_background",
+  "category": "lockscreen",
+  "description": "Dark textured album-lockscreen background used when the reference has a fixed music lockscreen and user footage should not show behind it.",
+  "parameters": {
+    "base_color": "#111419",
+    "grain": true,
+    "album_card": true,
+    "album_card_position": "center",
+    "album_card_size": 560
+  },
+  "can_ai_generate": true,
+  "generation_prompt": "vertical dark iPhone lock screen background, monochrome album cover in center, moody grain texture, no readable text"
+}

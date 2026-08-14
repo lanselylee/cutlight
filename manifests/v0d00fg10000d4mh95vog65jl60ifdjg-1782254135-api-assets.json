@@ -1,0 +1,58 @@
+{
+  "name": "v0d00fg10000d4mh95vog65jl60ifdjg-1782254135-api-assets",
+  "assets_dir": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/v0d00fg10000d4mh95vog65jl60ifdjg-1782254135/1782254219",
+  "order_mode": "filename",
+  "asset_count": 5,
+  "assets": [
+    {
+      "slot": 1,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/v0d00fg10000d4mh95vog65jl60ifdjg-1782254135/1782254219/01_ScreenRecording_06-19-2026-17-35-45_1.MP4",
+      "filename": "01_ScreenRecording_06-19-2026-17-35-45_1.MP4",
+      "duration": 7.117052,
+      "width": 1320,
+      "height": 2868,
+      "aspect_ratio": "1320:2868",
+      "has_audio": true
+    },
+    {
+      "slot": 2,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/v0d00fg10000d4mh95vog65jl60ifdjg-1782254135/1782254219/02_IMG_0693-1.mov",
+      "filename": "02_IMG_0693-1.mov",
+      "duration": 5.265,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 3,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/v0d00fg10000d4mh95vog65jl60ifdjg-1782254135/1782254219/03_IMG_0681.MOV",
+      "filename": "03_IMG_0681.MOV",
+      "duration": 2.501667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 4,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/v0d00fg10000d4mh95vog65jl60ifdjg-1782254135/1782254219/04_IMG_0692.MOV",
+      "filename": "04_IMG_0692.MOV",
+      "duration": 17.366667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 5,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/v0d00fg10000d4mh95vog65jl60ifdjg-1782254135/1782254219/05_IMG_0683.MOV",
+      "filename": "05_IMG_0683.MOV",
+      "duration": 2.7,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    }
+  ]
+}

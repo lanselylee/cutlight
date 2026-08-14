@@ -1,0 +1,82 @@
+{
+  "name": "v0d00fg10000d4mh95vog65jl60ifdjg-1786087237",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/v0d00fg10000d4mh95vog65jl60ifdjg-1786087237/v0d00fg10000d4mh95vog65jl60ifdjg.MP4",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "cuts": [
+    3.39,
+    3.92,
+    5.09,
+    5.62,
+    6.49,
+    8.56,
+    9.03,
+    10.74,
+    12.48
+  ],
+  "transitions": [
+    {
+      "at": 3.39,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 3.92,
+      "type": "hard_cut",
+      "confidence": 0.7,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 5.09,
+      "type": "hard_cut",
+      "confidence": 0.73,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 5.62,
+      "type": "hard_cut",
+      "confidence": 0.71,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 6.49,
+      "type": "hard_cut",
+      "confidence": 0.74,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 8.56,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 9.03,
+      "type": "hard_cut",
+      "confidence": 0.71,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 10.74,
+      "type": "hard_cut",
+      "confidence": 0.73,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 12.48,
+      "type": "hard_cut",
+      "confidence": 0.7,
+      "direction": "none",
+      "duration_estimate": 0.04
+    }
+  ]
+}

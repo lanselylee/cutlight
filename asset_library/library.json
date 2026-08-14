@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "name": "AICUT Built-in Asset Library",
+  "description": "Small built-in component library for reusable editing effects, overlays, masks, and generated fallback assets.",
+  "components": [
+    {
+      "id": "blogger-vlog-template_transition_weng_01",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_01.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_02",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_02.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_03",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_03.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_04",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_04.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_05",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_05.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_06",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_06.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_07",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_07.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_08",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_08.json"
+    },
+    {
+      "id": "blogger-vlog-template_transition_weng_09",
+      "path": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_09.json"
+    },
+    {
+      "id": "bottom_reveal_overlay",
+      "path": "effects/bottom_reveal_overlay/effect.json"
+    },
+    {
+      "id": "dark_album_background",
+      "path": "backgrounds/dark_album_background/component.json"
+    },
+    {
+      "id": "dark_album_lockscreen",
+      "path": "effects/dark_album_lockscreen/effect.json"
+    },
+    {
+      "id": "douyin_ui_overlay",
+      "path": "overlays/douyin_ui_overlay/component.json"
+    },
+    {
+      "id": "flash_transition",
+      "path": "effects/flash_transition/effect.json"
+    },
+    {
+      "id": "gradient_sticker_pop",
+      "path": "effects/gradient_sticker_pop/effect.json"
+    },
+    {
+      "id": "ios_lock_music_card",
+      "path": "overlays/ios_lock_music_card/component.json"
+    },
+    {
+      "id": "lower_third_slide",
+      "path": "effects/lower_third_slide/effect.json"
+    },
+    {
+      "id": "perspective_gallery_intro",
+      "path": "effects/perspective_gallery_intro/component.json"
+    },
+    {
+      "id": "text_fade_slide_up",
+      "path": "effects/text_fade_slide_up/effect.json"
+    },
+    {
+      "id": "text_pop",
+      "path": "text/text_pop/component.json"
+    },
+    {
+      "id": "text_pop_shadow",
+      "path": "effects/text_pop_shadow/effect.json"
+    },
+    {
+      "id": "text_slide_from_left",
+      "path": "effects/text_slide_from_left/effect.json"
+    },
+    {
+      "id": "text_slide_from_right",
+      "path": "effects/text_slide_from_right/effect.json"
+    },
+    {
+      "id": "text_static",
+      "path": "effects/text_static/effect.json"
+    }
+  ]
+}

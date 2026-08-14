@@ -1,0 +1,105 @@
+{
+  "name": "v0d00fg10000d4mh95vog65jl60ifdjg-1786087237-opening",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/v0d00fg10000d4mh95vog65jl60ifdjg-1786087237/v0d00fg10000d4mh95vog65jl60ifdjg.MP4",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "metadata": {
+    "duration": 18.922812,
+    "width": 720,
+    "height": 960,
+    "aspect_ratio": "720:960",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 3.333,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    2.8,
+    3.0,
+    3.2,
+    3.33
+  ],
+  "inspection": {
+    "summary": "Tilted photo gallery grid scrolls rapidly upward, transitions to a phone lockscreen UI, which expands a central photo card while clock text resizes to the header.",
+    "time_range": "0.0s - 3.33s",
+    "dominant_motion": {
+      "motion_type": "3D perspective scroll and UI layout transition",
+      "direction": "upward diagonal / push-in expand",
+      "speed_curve": "fast scroll, abrupt transition, ease-out card expansion",
+      "perspective_or_transform": "3D rotation tilt on grid scroll, followed by 2D scale and translation keyframes",
+      "confidence": 0.9
+    },
+    "segments": [
+      {
+        "time_window": "0.0s - 2.2s",
+        "visual_state": "3D perspective photo grid scrolling rapidly upward",
+        "motion": "Fast upward diagonal scroll across 3D tilted grid plane",
+        "overlays": [
+          "Douyin watermark",
+          "UI sidebar buttons"
+        ],
+        "recreate_notes": "Apply 3D X/Y rotation to grid layer and keyframe vertical position Y.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "2.2s - 2.6s",
+        "visual_state": "Transition to lockscreen UI, central photo card expanding",
+        "motion": "Hard cut to lockscreen followed by scale-up transition on image card",
+        "overlays": [
+          "Lockscreen clock text",
+          "Music player widget"
+        ],
+        "recreate_notes": "Cut layout, interpolate card scale and shift clock position/scale simultaneously.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "2.6s - 3.33s",
+        "visual_state": "Expanded photo card centered with compact header clock",
+        "motion": "Static hold",
+        "overlays": [
+          "Compact clock header"
+        ],
+        "recreate_notes": "Maintain static position of target layout.",
+        "confidence": 0.95
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "3:4",
+      "source_layer": "Photo grid and lockscreen composited layers",
+      "start_transform": "3D Tilt X: 35deg, Y: -15deg, Position Y scrolling",
+      "end_transform": "2D centered frame, Scale: 100%",
+      "recommended_duration": 3.33,
+      "easing": "ease-out",
+      "overlay_layers": [
+        "Watermark UI",
+        "Clock text layer",
+        "Music widget layer"
+      ]
+    },
+    "implementation_plan": [
+      "Construct 3D grid pre-comp and animate vertical offset with tilt perspective.",
+      "Insert hard cut at 2.2s to initial lockscreen layout.",
+      "Animate card expansion scale while keyframing top clock position and size."
+    ],
+    "limitations": [
+      "Frame rate limits exact velocity curve estimation during fast scroll.",
+      "Photo thumbnail details are partially blurred during scroll."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "lower_third_slide",
+  "type": "effect",
+  "category": "text",
+  "description": "A rounded lower-third label slides upward from the bottom edge.",
+  "renderer": "pillow_material",
+  "parameters": {
+    "material_type": "rounded_label",
+    "animation": {
+      "type": "slide_from_bottom",
+      "duration": 0.34,
+      "distance": 120
+    },
+    "style_defaults": {
+      "width": 360,
+      "height": 76,
+      "font_size": 30,
+      "x": "center",
+      "y": "bottom-190"
+    }
+  },
+  "match_hints": ["lower third", "bottom caption card", "rounded title label"]
+}

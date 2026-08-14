@@ -1,0 +1,51 @@
+{
+  "name": "03-1785543436",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/03-1785543436/03.MOV",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "metadata": {
+    "duration": 2.065,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "1920:1080",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [],
+  "sampled_timestamps": [
+    0,
+    0.29,
+    0.35,
+    0.59,
+    0.7,
+    0.89,
+    1.05,
+    1.18,
+    1.4,
+    1.47,
+    1.77,
+    1.8
+  ],
+  "inspection": {
+    "summary": "Single raw continuous video shot of an arm with an IV line, containing no motion graphics, text overlays, sliding opening effects, or scene transitions.",
+    "opening_effect": {
+      "detected": false,
+      "time_window": "0.0s - 0.0s",
+      "description": "No opening sliding effect observed.",
+      "implementation_guess": "None",
+      "confidence": 1.0
+    },
+    "text_and_image_materials": [],
+    "transitions": [],
+    "style_rules": [
+      "Keep raw clip unedited without visual graphic additions."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "Render direct video clip without graphics processing filters."
+    ],
+    "limitations": [
+      "Short sample duration shows static live footage with zero motion graphics or visual effects."
+    ]
+  }
+}

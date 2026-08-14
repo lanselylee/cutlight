@@ -1,0 +1,48 @@
+{
+  "name": "screenrecording_06-19-2026-17-35-45_1-1782170101-api-assets",
+  "assets_dir": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/screenrecording_06-19-2026-17-35-45_1-1782170101/1782182048",
+  "order_mode": "filename",
+  "asset_count": 4,
+  "assets": [
+    {
+      "slot": 1,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/screenrecording_06-19-2026-17-35-45_1-1782170101/1782182048/01_ScreenRecording_06-19-2026-17-35-45_1.MP4",
+      "filename": "01_ScreenRecording_06-19-2026-17-35-45_1.MP4",
+      "duration": 7.117052,
+      "width": 1320,
+      "height": 2868,
+      "aspect_ratio": "1320:2868",
+      "has_audio": true
+    },
+    {
+      "slot": 2,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/screenrecording_06-19-2026-17-35-45_1-1782170101/1782182048/02_IMG_0693-1.mov",
+      "filename": "02_IMG_0693-1.mov",
+      "duration": 5.265,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 3,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/screenrecording_06-19-2026-17-35-45_1-1782170101/1782182048/03_IMG_0693-2.mov",
+      "filename": "03_IMG_0693-2.mov",
+      "duration": 5.265,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 4,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/screenrecording_06-19-2026-17-35-45_1-1782170101/1782182048/04_IMG_0681.MOV",
+      "filename": "04_IMG_0681.MOV",
+      "duration": 2.501667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    }
+  ]
+}

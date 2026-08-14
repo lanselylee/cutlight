@@ -1,0 +1,108 @@
+{
+  "name": "v0d00fg10000d4mh95vog65jl60ifdjg-1786087237",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/v0d00fg10000d4mh95vog65jl60ifdjg-1786087237/v0d00fg10000d4mh95vog65jl60ifdjg.MP4",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "metadata": {
+    "duration": 18.922812,
+    "width": 720,
+    "height": 960,
+    "aspect_ratio": "720:960",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    3.38672,
+    3.920587,
+    5.088422,
+    5.622289,
+    6.489823,
+    8.558559,
+    9.025692,
+    10.744077,
+    12.479146
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.8,
+    2.3,
+    2.7,
+    3.0,
+    3.39,
+    5.09,
+    6.49,
+    9.03,
+    12.48
+  ],
+  "inspection": {
+    "summary": "Short-form video opening with a 3D perspective media grid scrolling down, transitioning into a lockscreen aesthetic and beat-synced video snippets with floating lyric typography and graphic overlays.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0.00s - 2.70s",
+      "description": "3D perspective gallery wall sliding vertically across dark background.",
+      "implementation_guess": "3D matrix rotation transform on a grid layer with continuous Y-axis scroll.",
+      "confidence": 0.95
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "3.39s - 5.09s",
+        "material_type": "Graphic Sticker",
+        "description": "Gradient orange-red circular sun graphic aligned near subject's hands.",
+        "motion": "Static graphic overlay.",
+        "implementation_guess": "Canvas radial-gradient overlay element positioned on video track.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "8.56s - 10.74s",
+        "material_type": "Text Overlay",
+        "description": "Stylized yellow/white kinetic captions 'Baby' and 'You' near subject.",
+        "motion": "Beat-synced pop-in text.",
+        "implementation_guess": "Positioned text elements with scale keyframes.",
+        "confidence": 0.85
+      },
+      {
+        "time_window": "12.48s - 18.92s",
+        "material_type": "Text Overlay",
+        "description": "Kinetic lyric subtitles 'When' and 'I'm' overlaid on ground background.",
+        "motion": "Timed pop-in animation on audio cues.",
+        "implementation_guess": "Absolute positioning of text graphics synced to audio track timestamps.",
+        "confidence": 0.85
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "2.70s - 3.39s",
+        "transition_type": "Hard Cut / UI Zoom",
+        "description": "Transition from 3D grid scroll to smartphone lockscreen display.",
+        "implementation_guess": "Hard edit cut with potential scale punch-in.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "3.39s - 12.48s",
+        "transition_type": "Hard Cuts",
+        "description": "Fast beat-driven hard cuts switching between diverse short video clips.",
+        "implementation_guess": "Standard timeline video edits aligned to music beat markers.",
+        "confidence": 0.95
+      }
+    ],
+    "style_rules": [
+      "3D tilted grid perspective opening with dark aesthetic.",
+      "Lockscreen mock UI intro leading into vertical vlog clips.",
+      "Beat-synced hard cuts with kinetic lyric text and minimal graphic accents."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "Build a grid montage frame and apply perspective transformation with linear Y-axis scrolling motion.",
+      "Assemble vertical lifestyle clips cut strictly at detected scene timestamps.",
+      "Overlay canvas text layers and gradient sticker graphics anchored to specific frame coordinates."
+    ],
+    "limitations": [
+      "Low frame sampling rate makes precise motion blur and sub-frame transition easing hard to verify.",
+      "Audio sync and micro-typography animation timing are estimated from keyframes."
+    ]
+  }
+}

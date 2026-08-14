@@ -1,0 +1,34 @@
+{
+  "name": "reference-1781910704-opening-motion",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704/reference.mp4",
+  "metadata": {
+    "duration": 8.0,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0.0,
+  "end_time": 3.39,
+  "inspection": {
+    "summary": "Local placeholder opening motion analysis.",
+    "dominant_motion": {
+      "motion_type": "perspective gallery slide",
+      "direction": "diagonal upward sweep"
+    },
+    "recreate_parameters": {
+      "recommended_duration": 3.39,
+      "canvas_aspect": "720:1280",
+      "easing": "ease_out_cubic"
+    },
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.39,
+        "type": "opening_gallery_slide"
+      }
+    ]
+  }
+}

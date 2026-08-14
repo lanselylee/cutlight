@@ -1,0 +1,2104 @@
+{
+  "template_id": "v0d00fg10000d4mh95vog65jl60ifdjg-1782583178",
+  "version": 1,
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/v0d00fg10000d4mh95vog65jl60ifdjg.MP4",
+  "canvas": {
+    "width": 720,
+    "height": 960,
+    "aspect_ratio": "720:960"
+  },
+  "timeline": {
+    "duration": 18.922812,
+    "fps": 30
+  },
+  "assets": {
+    "library_components": [
+      "perspective_gallery_intro",
+      "douyin_ui_overlay",
+      "dark_album_background",
+      "ios_lock_music_card",
+      "text_pop",
+      "text_static",
+      "text_fade_slide_up",
+      "text_pop_shadow",
+      "gradient_sticker_pop",
+      "dark_album_lockscreen",
+      "text_slide_from_left",
+      "text_slide_from_right",
+      "lower_third_slide",
+      "bottom_reveal_overlay",
+      "flash_transition"
+    ],
+    "audio": "audio/reference_audio.m4a",
+    "reports": {
+      "inspection": "reports/inspection.json",
+      "motion_opening": "reports/motion_opening.json"
+    },
+    "recipes": {
+      "opening_gallery_slide": "recipes/opening_gallery_slide.json"
+    }
+  },
+  "slots": [
+    {
+      "id": "opening_gallery_slide",
+      "type": "video",
+      "start": 0.0,
+      "end": 3.33,
+      "replaceable": true,
+      "expected_content": "gallery screen recording or generated gallery grid",
+      "fit": "cover"
+    },
+    {
+      "id": "lock_screen_background",
+      "type": "image_or_video",
+      "start": 3.33,
+      "end": 3.92,
+      "replaceable": true,
+      "expected_content": "lock screen or still background for time/music card",
+      "fit": "cover"
+    },
+    {
+      "id": "main_scene_01",
+      "type": "video",
+      "start": 3.92,
+      "end": 5.62,
+      "replaceable": true,
+      "expected_content": "selfie, body detail, or lifestyle clip",
+      "fit": "cover"
+    },
+    {
+      "id": "lyric_scene_01",
+      "type": "video",
+      "start": 5.62,
+      "end": 7.32,
+      "replaceable": true,
+      "expected_content": "clip that can carry Baby / You lyric overlay",
+      "fit": "cover"
+    },
+    {
+      "id": "lyric_scene_02",
+      "type": "video",
+      "start": 7.32,
+      "end": 12.48,
+      "replaceable": true,
+      "expected_content": "clip that can carry When I'm lyric overlay",
+      "fit": "cover"
+    }
+  ],
+  "required_assets": [
+    {
+      "id": "replacement_for_opening_gallery_slide",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "opening_gallery_slide",
+      "required": true,
+      "can_ai_generate": true,
+      "notes": "gallery screen recording or generated gallery grid"
+    },
+    {
+      "id": "replacement_for_lock_screen_background",
+      "kind": "image_or_video",
+      "source": "replacement_manifest",
+      "slot_id": "lock_screen_background",
+      "required": true,
+      "can_ai_generate": true,
+      "notes": "lock screen or still background for time/music card"
+    },
+    {
+      "id": "replacement_for_main_scene_01",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "main_scene_01",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "selfie, body detail, or lifestyle clip"
+    },
+    {
+      "id": "replacement_for_lyric_scene_01",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "lyric_scene_01",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "clip that can carry Baby / You lyric overlay"
+    },
+    {
+      "id": "replacement_for_lyric_scene_02",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "lyric_scene_02",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "clip that can carry When I'm lyric overlay"
+    },
+    {
+      "id": "perspective_gallery_intro",
+      "kind": "effect_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in component for the opening gallery perspective motion."
+    },
+    {
+      "id": "douyin_ui_overlay",
+      "kind": "overlay_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in fixed UI overlay matched to the reference opening."
+    },
+    {
+      "id": "dark_album_background",
+      "kind": "generated_background",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": true,
+      "generation_prompt": "vertical dark iPhone lock screen background, monochrome album cover in center, moody grain texture, no readable text",
+      "notes": "Generated fallback for a lockscreen album background when the reference asset cannot be extracted cleanly."
+    },
+    {
+      "id": "lower_third_slide",
+      "kind": "effect_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in lower-third slide-in title component."
+    },
+    {
+      "id": "bottom_reveal_overlay",
+      "kind": "effect_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in bottom mask/reveal component for wave-like or foreground cover effects."
+    },
+    {
+      "id": "flash_transition",
+      "kind": "effect_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in quick flash overlay for beat cuts."
+    }
+  ],
+  "text_layers": [
+    {
+      "id": "douyin_brand",
+      "text": "抖音",
+      "start": 0.0,
+      "end": 3.39,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": false,
+      "effect_ref": "text_static",
+      "style": {
+        "font_size": 30,
+        "color": "#ffffff",
+        "position": {
+          "x": 16,
+          "y": 44
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "douyin_account",
+      "text": "抖音号: 35705215096",
+      "start": 0.0,
+      "end": 3.39,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": false,
+      "effect_ref": "text_static",
+      "style": {
+        "font_size": 22,
+        "color": "#ffffff",
+        "position": {
+          "x": 12,
+          "y": 92
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "lock_time",
+      "text": "02:31",
+      "start": 3.33,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 150,
+        "color": "#f1f1f4",
+        "position": {
+          "x": "center",
+          "y": 62
+        }
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.38,
+        "distance": 58
+      }
+    },
+    {
+      "id": "lock_date",
+      "text": "12月1日周一",
+      "start": 3.33,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 32,
+        "color": "#e9e9ee",
+        "position": {
+          "x": "center",
+          "y": 36
+        }
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.38,
+        "distance": 42
+      }
+    },
+    {
+      "id": "music_card",
+      "text": "luther\nKendrick Lamar & SZA",
+      "start": 3.33,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "type": "rounded_music_card",
+        "theme": "dark_ios",
+        "position": {
+          "x": 24,
+          "y": "bottom-238"
+        }
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 64
+      }
+    },
+    {
+      "id": "lyric_baby",
+      "text": "Baby",
+      "start": 5.62,
+      "end": 7.32,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "effect_ref": "text_slide_from_left",
+      "style": {
+        "font_size": 54,
+        "color": "#ffdc36",
+        "position": {
+          "x": 96,
+          "y": 120
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "slide_from_left",
+        "duration": 0.42,
+        "distance": 168
+      }
+    },
+    {
+      "id": "lyric_you",
+      "text": "You",
+      "start": 5.62,
+      "end": 7.32,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "effect_ref": "text_slide_from_right",
+      "style": {
+        "font_size": 54,
+        "color": "#ffffff",
+        "position": {
+          "x": "right-220",
+          "y": 188
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "slide_from_right",
+        "duration": 0.42,
+        "distance": 168
+      }
+    },
+    {
+      "id": "lyric_when_im",
+      "text": "When I'm",
+      "start": 7.32,
+      "end": 12.48,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "effect_ref": "text_slide_from_left",
+      "style": {
+        "font_size": 54,
+        "color": "#ffdc36",
+        "position": {
+          "x": 92,
+          "y": 132
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "slide_from_left",
+        "duration": 0.42,
+        "distance": 168
+      }
+    },
+    {
+      "id": "ocr_import_01",
+      "text": "J Hes",
+      "start": 0.62,
+      "end": 1.15,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 92,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.093,
+            "matched_font_size": 109
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-0.70-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.093
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 12,
+          "y": 10
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 63.96
+      }
+    },
+    {
+      "id": "ocr_import_02",
+      "text": "ty fs",
+      "start": 1.32,
+      "end": 1.85,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 68,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-1.40-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.0
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 490,
+          "y": 539
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 60.12
+      }
+    },
+    {
+      "id": "ocr_import_03",
+      "text": "Yay",
+      "start": 1.72,
+      "end": 2.25,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 23,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.109,
+            "matched_font_size": 38
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-1.80-03.png",
+          "match_method": "crop_similarity",
+          "score": 0.109
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 609,
+          "y": 409
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 69.96
+      }
+    },
+    {
+      "id": "ocr_import_04",
+      "text": "12 月 1 日 周一",
+      "start": 2.62,
+      "end": 3.15,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 55,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.185,
+            "matched_font_size": 68
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.023,
+            "matched_font_size": 68
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-2.70-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.185
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 264,
+          "y": 34
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 94.43
+      }
+    },
+    {
+      "id": "ocr_import_05",
+      "text": "luther",
+      "start": 2.62,
+      "end": 3.15,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 23,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.203,
+            "match_method": "crop_similarity",
+            "score": 0.203,
+            "matched_font_size": 38
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.027,
+            "matched_font_size": 38
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-2.70-03.png",
+          "match_method": "crop_similarity",
+          "score": 0.203
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 157,
+          "y": 864
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 96.85
+      }
+    },
+    {
+      "id": "ocr_import_06",
+      "text": "PEOPLE",
+      "start": 3.84,
+      "end": 4.37,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 18,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.272,
+            "match_method": "crop_similarity",
+            "score": 0.272,
+            "matched_font_size": 25
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.24,
+            "match_method": "crop_similarity",
+            "score": 0.24,
+            "matched_font_size": 25
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.181,
+            "matched_font_size": 25
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-3.92-03.png",
+          "match_method": "crop_similarity",
+          "score": 0.272
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 469,
+          "y": 757
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 95.87
+      }
+    },
+    {
+      "id": "ocr_import_07",
+      "text": "ens",
+      "start": 3.84,
+      "end": 4.37,
+      "target_slot": "lock_screen_background",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 70,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.839,
+            "match_method": "crop_similarity",
+            "score": 0.839,
+            "matched_font_size": 61
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.837,
+            "match_method": "crop_similarity",
+            "score": 0.837,
+            "matched_font_size": 61
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.75,
+            "match_method": "crop_similarity",
+            "score": 0.75,
+            "matched_font_size": 61
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-3.92-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.839
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 217,
+          "y": 452
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 60.32
+      }
+    },
+    {
+      "id": "ocr_import_08",
+      "text": "3870",
+      "start": 5.01,
+      "end": 5.54,
+      "target_slot": "main_scene_01",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 32,
+        "font_family": "condensed_impact_title",
+        "font_candidates": [
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.329,
+            "match_method": "crop_similarity",
+            "score": 0.329,
+            "matched_font_size": 49
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.317,
+            "match_method": "crop_similarity",
+            "score": 0.317,
+            "matched_font_size": 49
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.226,
+            "match_method": "crop_similarity",
+            "score": 0.226,
+            "matched_font_size": 43
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-5.09-04.png",
+          "match_method": "crop_similarity",
+          "score": 0.329
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 584,
+          "y": 921
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 70.82
+      }
+    },
+    {
+      "id": "ocr_import_09",
+      "text": "WwW",
+      "start": 5.54,
+      "end": 6.07,
+      "target_slot": "main_scene_01",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 18,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.652,
+            "match_method": "crop_similarity",
+            "score": 0.652,
+            "matched_font_size": 19
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.645,
+            "match_method": "crop_similarity",
+            "score": 0.645,
+            "matched_font_size": 19
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.627,
+            "match_method": "crop_similarity",
+            "score": 0.627,
+            "matched_font_size": 19
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-5.62-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.652
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 544,
+          "y": 543
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 58.67
+      }
+    },
+    {
+      "id": "ocr_import_10",
+      "text": "AP 一 -一",
+      "start": 8.95,
+      "end": 9.48,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 26,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.879,
+            "match_method": "crop_similarity",
+            "score": 0.879,
+            "matched_font_size": 26
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.681,
+            "match_method": "crop_similarity",
+            "score": 0.681,
+            "matched_font_size": 26
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.572,
+            "match_method": "crop_similarity",
+            "score": 0.572,
+            "matched_font_size": 26
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-9.03-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.879
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 560,
+          "y": 673
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 75.99
+      }
+    },
+    {
+      "id": "ocr_import_11",
+      "text": "> 一 一 一",
+      "start": 10.66,
+      "end": 11.19,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 18,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.093,
+            "matched_font_size": 23
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-10.74-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.093
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 398,
+          "y": 870
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 65.61
+      }
+    },
+    {
+      "id": "ocr_import_12",
+      "text": "一 一 一 -",
+      "start": 10.73,
+      "end": 11.26,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 26,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.24,
+            "match_method": "crop_similarity",
+            "score": 0.24,
+            "matched_font_size": 36
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-10.81-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.24
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 404,
+          "y": 866
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 71.58
+      }
+    },
+    {
+      "id": "ocr_import_13",
+      "text": "4 OHS",
+      "start": 13.44,
+      "end": 13.97,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 52,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.085,
+            "matched_font_size": 74
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-13.52-03.png",
+          "match_method": "crop_similarity",
+          "score": 0.085
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 547,
+          "y": 873
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 79.55
+      }
+    },
+    {
+      "id": "ocr_import_14",
+      "text": "‘With",
+      "start": 13.44,
+      "end": 13.97,
+      "target_slot": "lyric_scene_02",
+      "replaceable": true,
+      "enabled": false,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 92,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.286,
+            "match_method": "crop_similarity",
+            "score": 0.286,
+            "matched_font_size": 124
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.144,
+            "matched_font_size": 109
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.074,
+            "matched_font_size": 94
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/text_crops/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178/text-13.52-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.286
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 136,
+          "y": 476
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/ai-video-editor-mvp/reports/v0d00fg10000d4mh95vog65jl60ifdjg-1782583178-text.json",
+        "confidence": 77.43
+      }
+    }
+  ],
+  "material_layers": [
+    {
+      "id": "dark_album_lockscreen_background",
+      "type": "dark_album_background",
+      "component": "dark_album_background",
+      "start": 3.33,
+      "end": 3.92,
+      "target_slot": "lock_screen_background",
+      "replaceable": false,
+      "effect_ref": "dark_album_lockscreen",
+      "style": {
+        "base_color": "#111419",
+        "album_card_size": 560,
+        "grain": true,
+        "opacity": 0.98
+      },
+      "animation": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "main_lower_third",
+      "type": "rounded_label",
+      "start": 4.0,
+      "end": 5.02,
+      "target_slot": "main_scene_01",
+      "replaceable": true,
+      "text": "daily reset",
+      "effect_ref": "lower_third_slide",
+      "style": {
+        "x": "center",
+        "y": "bottom-190",
+        "width": 360,
+        "height": 76,
+        "font_size": 30
+      },
+      "animation": {
+        "type": "slide_from_bottom",
+        "duration": 0.34,
+        "distance": 120
+      }
+    },
+    {
+      "id": "scene_beat_sticker",
+      "type": "gradient_circle",
+      "start": 5.34,
+      "end": 5.62,
+      "target_slot": "main_scene_01",
+      "replaceable": true,
+      "effect_ref": "gradient_sticker_pop",
+      "style": {
+        "x": "center",
+        "y": 390,
+        "diameter": 210,
+        "colors": [
+          "#8b5cf6",
+          "#fb7185"
+        ]
+      },
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.18
+      }
+    },
+    {
+      "id": "lyric_bottom_reveal",
+      "type": "bottom_reveal",
+      "start": 6.94,
+      "end": 7.9,
+      "target_slot": "lyric_scene_01",
+      "replaceable": true,
+      "effect_ref": "bottom_reveal_overlay",
+      "style": {
+        "color": "#0f172a",
+        "height": 390,
+        "opacity": 0.78
+      },
+      "animation": {
+        "type": "bottom_reveal",
+        "duration": 0.52
+      }
+    },
+    {
+      "id": "beat_flash_transition",
+      "type": "flash_overlay",
+      "start": 5.62,
+      "end": 5.78,
+      "target_slot": "lyric_scene_01",
+      "replaceable": false,
+      "effect_ref": "flash_transition",
+      "style": {
+        "color": "#ffffff",
+        "opacity": 0.72
+      },
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      }
+    }
+  ],
+  "audio_layers": [
+    {
+      "id": "reference_audio",
+      "type": "music_or_original_audio",
+      "source": "audio/reference_audio.m4a",
+      "start": 0.0,
+      "end": 18.92,
+      "replaceable": false
+    }
+  ],
+  "audio_events": [
+    {
+      "type": "audio_onset",
+      "at": 0.22,
+      "strength": 0.159,
+      "level": 0.1074
+    },
+    {
+      "type": "audio_onset",
+      "at": 0.74,
+      "strength": 0.124,
+      "level": 0.1039
+    },
+    {
+      "type": "audio_onset",
+      "at": 1.02,
+      "strength": 0.146,
+      "level": 0.1066
+    },
+    {
+      "type": "audio_onset",
+      "at": 1.26,
+      "strength": 0.147,
+      "level": 0.1039
+    },
+    {
+      "type": "audio_onset",
+      "at": 1.66,
+      "strength": 0.107,
+      "level": 0.0798
+    },
+    {
+      "type": "audio_onset",
+      "at": 2.48,
+      "strength": 0.326,
+      "level": 0.2285
+    },
+    {
+      "type": "audio_onset",
+      "at": 2.8,
+      "strength": 0.183,
+      "level": 0.2484
+    },
+    {
+      "type": "audio_onset",
+      "at": 3.0,
+      "strength": 0.15,
+      "level": 0.1871
+    },
+    {
+      "type": "audio_onset",
+      "at": 3.38,
+      "strength": 0.136,
+      "level": 0.0994
+    },
+    {
+      "type": "audio_onset",
+      "at": 3.88,
+      "strength": 0.313,
+      "level": 0.2081
+    },
+    {
+      "type": "audio_onset",
+      "at": 4.52,
+      "strength": 0.285,
+      "level": 0.2415
+    },
+    {
+      "type": "audio_onset",
+      "at": 5.18,
+      "strength": 0.242,
+      "level": 0.2282
+    },
+    {
+      "type": "audio_onset",
+      "at": 5.6,
+      "strength": 1.0,
+      "level": 0.7398
+    },
+    {
+      "type": "audio_peak",
+      "at": 6.48,
+      "strength": 0.466
+    },
+    {
+      "type": "audio_peak",
+      "at": 6.9,
+      "strength": 0.861
+    },
+    {
+      "type": "audio_peak",
+      "at": 7.32,
+      "strength": 0.959
+    },
+    {
+      "type": "audio_onset",
+      "at": 7.52,
+      "strength": 0.213,
+      "level": 0.4407
+    },
+    {
+      "type": "audio_peak",
+      "at": 7.56,
+      "strength": 0.639
+    },
+    {
+      "type": "audio_peak",
+      "at": 7.8,
+      "strength": 0.839
+    },
+    {
+      "type": "audio_onset",
+      "at": 8.14,
+      "strength": 0.211,
+      "level": 0.388
+    },
+    {
+      "type": "audio_peak",
+      "at": 8.34,
+      "strength": 0.519
+    },
+    {
+      "type": "audio_onset",
+      "at": 8.74,
+      "strength": 0.153,
+      "level": 0.3343
+    },
+    {
+      "type": "audio_peak",
+      "at": 9.06,
+      "strength": 0.829
+    },
+    {
+      "type": "audio_peak",
+      "at": 9.42,
+      "strength": 0.465
+    },
+    {
+      "type": "audio_onset",
+      "at": 9.96,
+      "strength": 0.184,
+      "level": 0.3284
+    },
+    {
+      "type": "audio_peak",
+      "at": 10.02,
+      "strength": 0.531
+    },
+    {
+      "type": "audio_peak",
+      "at": 10.38,
+      "strength": 1.0
+    },
+    {
+      "type": "audio_peak",
+      "at": 10.8,
+      "strength": 0.802
+    },
+    {
+      "type": "audio_peak",
+      "at": 11.22,
+      "strength": 0.746
+    },
+    {
+      "type": "audio_onset",
+      "at": 11.26,
+      "strength": 0.623,
+      "level": 0.7211
+    },
+    {
+      "type": "audio_onset",
+      "at": 11.5,
+      "strength": 0.116,
+      "level": 0.3041
+    },
+    {
+      "type": "audio_onset",
+      "at": 11.68,
+      "strength": 0.151,
+      "level": 0.3711
+    },
+    {
+      "type": "audio_peak",
+      "at": 11.76,
+      "strength": 0.544
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.12,
+      "strength": 0.542
+    },
+    {
+      "type": "audio_onset",
+      "at": 12.16,
+      "strength": 0.123,
+      "level": 0.4133
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.3,
+      "strength": 0.468
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.54,
+      "strength": 0.839
+    },
+    {
+      "type": "audio_peak",
+      "at": 12.72,
+      "strength": 0.513
+    },
+    {
+      "type": "audio_peak",
+      "at": 13.08,
+      "strength": 0.463
+    },
+    {
+      "type": "audio_onset",
+      "at": 13.42,
+      "strength": 0.189,
+      "level": 0.308
+    },
+    {
+      "type": "audio_peak",
+      "at": 13.62,
+      "strength": 0.48
+    },
+    {
+      "type": "audio_peak",
+      "at": 13.86,
+      "strength": 0.776
+    },
+    {
+      "type": "audio_onset",
+      "at": 14.06,
+      "strength": 0.108,
+      "level": 0.3073
+    },
+    {
+      "type": "audio_peak",
+      "at": 14.28,
+      "strength": 0.734
+    },
+    {
+      "type": "audio_peak",
+      "at": 14.76,
+      "strength": 0.728
+    },
+    {
+      "type": "audio_peak",
+      "at": 15.0,
+      "strength": 0.46
+    },
+    {
+      "type": "audio_onset",
+      "at": 15.16,
+      "strength": 0.163,
+      "level": 0.3922
+    },
+    {
+      "type": "audio_peak",
+      "at": 15.3,
+      "strength": 0.529
+    },
+    {
+      "type": "audio_onset",
+      "at": 16.98,
+      "strength": 0.181,
+      "level": 0.1336
+    }
+  ],
+  "timeline_events": [
+    {
+      "type": "text_appear",
+      "at": 0.0,
+      "layer_id": "douyin_brand",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "type": "text_appear",
+      "at": 0.0,
+      "layer_id": "douyin_account",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "text_static"
+    },
+    {
+      "type": "text_appear",
+      "at": 0.62,
+      "layer_id": "ocr_import_01",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 1.32,
+      "layer_id": "ocr_import_02",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 1.72,
+      "layer_id": "ocr_import_03",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 2.62,
+      "layer_id": "ocr_import_04",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 2.62,
+      "layer_id": "ocr_import_05",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 3.33,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 3.33,
+      "layer_id": "lock_time",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.38,
+        "distance": 58
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 3.33,
+      "layer_id": "lock_date",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.38,
+        "distance": 42
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 3.33,
+      "layer_id": "music_card",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 64
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "material_appear",
+      "at": 3.33,
+      "layer_id": "dark_album_lockscreen_background",
+      "animation": {
+        "type": "static"
+      },
+      "effect_ref": "dark_album_lockscreen"
+    },
+    {
+      "type": "text_appear",
+      "at": 3.84,
+      "layer_id": "ocr_import_06",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 3.84,
+      "layer_id": "ocr_import_07",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 3.92,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "material_appear",
+      "at": 4.0,
+      "layer_id": "main_lower_third",
+      "animation": {
+        "type": "slide_from_bottom",
+        "duration": 0.34,
+        "distance": 120
+      },
+      "effect_ref": "lower_third_slide"
+    },
+    {
+      "type": "text_appear",
+      "at": 5.01,
+      "layer_id": "ocr_import_08",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 5.09,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "material_appear",
+      "at": 5.34,
+      "layer_id": "scene_beat_sticker",
+      "animation": {
+        "type": "pop_in",
+        "duration": 0.18
+      },
+      "effect_ref": "gradient_sticker_pop"
+    },
+    {
+      "type": "text_appear",
+      "at": 5.54,
+      "layer_id": "ocr_import_09",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 5.62,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 5.62,
+      "layer_id": "lyric_baby",
+      "animation": {
+        "type": "slide_from_left",
+        "duration": 0.42,
+        "distance": 168
+      },
+      "effect_ref": "text_slide_from_left"
+    },
+    {
+      "type": "text_appear",
+      "at": 5.62,
+      "layer_id": "lyric_you",
+      "animation": {
+        "type": "slide_from_right",
+        "duration": 0.42,
+        "distance": 168
+      },
+      "effect_ref": "text_slide_from_right"
+    },
+    {
+      "type": "material_appear",
+      "at": 5.62,
+      "layer_id": "beat_flash_transition",
+      "animation": {
+        "type": "flash",
+        "duration": 0.16
+      },
+      "effect_ref": "flash_transition"
+    },
+    {
+      "type": "hard_cut",
+      "at": 6.49,
+      "snapped_to_audio_peak": 6.48,
+      "audio_strength": 0.466
+    },
+    {
+      "type": "material_appear",
+      "at": 6.94,
+      "layer_id": "lyric_bottom_reveal",
+      "animation": {
+        "type": "bottom_reveal",
+        "duration": 0.52
+      },
+      "effect_ref": "bottom_reveal_overlay"
+    },
+    {
+      "type": "hard_cut",
+      "at": 7.32,
+      "snapped_to_audio_peak": 7.32,
+      "audio_strength": 0.959
+    },
+    {
+      "type": "text_appear",
+      "at": 7.32,
+      "layer_id": "lyric_when_im",
+      "animation": {
+        "type": "slide_from_left",
+        "duration": 0.42,
+        "distance": 168
+      },
+      "effect_ref": "text_slide_from_left"
+    },
+    {
+      "type": "hard_cut",
+      "at": 8.56,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 8.95,
+      "layer_id": "ocr_import_10",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 9.03,
+      "snapped_to_audio_peak": 9.06,
+      "audio_strength": 0.829
+    },
+    {
+      "type": "text_appear",
+      "at": 10.66,
+      "layer_id": "ocr_import_11",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 10.73,
+      "layer_id": "ocr_import_12",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 10.74,
+      "snapped_to_audio_peak": 10.8,
+      "audio_strength": 0.802
+    },
+    {
+      "type": "hard_cut",
+      "at": 12.48,
+      "snapped_to_audio_peak": 12.54,
+      "audio_strength": 0.839
+    },
+    {
+      "type": "hard_cut",
+      "at": 13.38,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 13.44,
+      "layer_id": "ocr_import_13",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 13.44,
+      "layer_id": "ocr_import_14",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    }
+  ],
+  "effects": [
+    {
+      "id": "opening_3d_gallery_slide",
+      "type": "perspective_slide",
+      "target_slot": "opening_gallery_slide",
+      "start": 0.0,
+      "end": 3.33,
+      "recipe": "recipes/opening_gallery_slide.json",
+      "params": {
+        "kind": "perspective gallery slide",
+        "direction": "diagonal upward sweep",
+        "easing": "ease_out_cubic"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "at": 3.33,
+      "type": "hard_cut"
+    },
+    {
+      "at": 3.92,
+      "type": "hard_cut"
+    },
+    {
+      "at": 5.09,
+      "type": "hard_cut"
+    },
+    {
+      "at": 5.62,
+      "type": "hard_cut"
+    },
+    {
+      "at": 6.49,
+      "type": "hard_cut"
+    },
+    {
+      "at": 7.32,
+      "type": "hard_cut"
+    },
+    {
+      "at": 8.56,
+      "type": "hard_cut"
+    },
+    {
+      "at": 9.03,
+      "type": "hard_cut"
+    },
+    {
+      "at": 10.74,
+      "type": "hard_cut"
+    },
+    {
+      "at": 12.48,
+      "type": "hard_cut"
+    },
+    {
+      "at": 13.38,
+      "type": "hard_cut"
+    }
+  ],
+  "source_analysis": {
+    "inspection_summary": "Local template analysis generated from visual transition detection and audio evidence.",
+    "motion_summary": "Local placeholder opening motion analysis."
+  }
+}

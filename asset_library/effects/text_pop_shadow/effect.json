@@ -1,0 +1,17 @@
+{
+  "id": "text_pop_shadow",
+  "type": "effect",
+  "category": "text",
+  "description": "Fast pop-in text with opacity fade, slight scale overshoot, and optional shadow.",
+  "renderer": "pillow_text",
+  "parameters": {
+    "animation": {
+      "type": "pop_in",
+      "duration": 0.22
+    },
+    "style_defaults": {
+      "shadow": true
+    }
+  },
+  "match_hints": ["lyric word pop", "emphasis text", "vlog caption pop"]
+}

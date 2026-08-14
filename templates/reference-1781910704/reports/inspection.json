@@ -1,0 +1,39 @@
+{
+  "name": "reference-1781910704",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704/reference.mp4",
+  "metadata": {
+    "duration": 8.0,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [],
+  "inspection": {
+    "summary": "Local template analysis generated from visual transition detection and audio evidence.",
+    "transition_analysis": {
+      "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704/reference.mp4",
+      "duration": 8.0,
+      "method": {
+        "visual_primary": [
+          "ffmpeg scene score",
+          "sampled frame difference"
+        ],
+        "audio_support": [
+          "audio_onset",
+          "audio_peak"
+        ],
+        "rule": "visual change creates/schedules the cut; audio only increases confidence."
+      },
+      "scene_cut_count": 0,
+      "frame_change_count": 0,
+      "audio_event_count": 0,
+      "transitions": [],
+      "transition_times": [],
+      "recommended_transitions": [],
+      "recommended_transition_times": []
+    }
+  }
+}

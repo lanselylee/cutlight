@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "description": "Font presets for short-form Chinese video templates. Presets map common Jianying/Douyin-style typography categories to locally available or user-imported fonts.",
+  "font_roots": [
+    "asset_library/fonts/user",
+    "/System/Library/Fonts",
+    "/System/Library/Fonts/Supplemental",
+    "/Library/Fonts",
+    "~/Library/Fonts"
+  ],
+  "presets": [
+    {
+      "id": "douyin_bold_sans",
+      "label": "Douyin bold sans",
+      "category": "bold_caption",
+      "notes": "Common bold subtitle/title look used in short-form Chinese videos.",
+      "font_stack": [
+        "/System/Library/Fonts/STHeiti Medium.ttc",
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
+        "/System/Library/Fonts/HelveticaNeue.ttc"
+      ],
+      "style_defaults": {
+        "font_weight": 700,
+        "shadow": true,
+        "stroke_width": 0,
+        "letter_spacing": 0
+      }
+    },
+    {
+      "id": "ios_clean_sans",
+      "label": "iOS clean sans",
+      "category": "system_ui",
+      "notes": "Clean iOS/SF-style UI text for lock-screen and app-screen templates.",
+      "font_stack": [
+        "/System/Library/Fonts/SFNS.ttf",
+        "/System/Library/Fonts/SFCompact.ttf",
+        "/System/Library/Fonts/HelveticaNeue.ttc"
+      ],
+      "style_defaults": {
+        "font_weight": 500,
+        "shadow": false,
+        "stroke_width": 0,
+        "letter_spacing": 0
+      }
+    },
+    {
+      "id": "rounded_soft_sans",
+      "label": "Rounded soft sans",
+      "category": "vlog_caption",
+      "notes": "Soft rounded vlog caption look.",
+      "font_stack": [
+        "/System/Library/Fonts/SFCompact.ttf",
+        "/System/Library/Fonts/Supplemental/Avenir.ttc",
+        "/System/Library/Fonts/HelveticaNeue.ttc"
+      ],
+      "style_defaults": {
+        "font_weight": 600,
+        "shadow": true,
+        "stroke_width": 0,
+        "letter_spacing": 0
+      }
+    },
+    {
+      "id": "condensed_impact_title",
+      "label": "Condensed impact title",
+      "category": "impact_title",
+      "notes": "Narrow bold title style often used for energetic edits.",
+      "font_stack": [
+        "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf",
+        "/System/Library/Fonts/HelveticaNeue.ttc"
+      ],
+      "style_defaults": {
+        "font_weight": 800,
+        "shadow": true,
+        "stroke_width": 0,
+        "letter_spacing": 0
+      }
+    },
+    {
+      "id": "handwritten_vlog",
+      "label": "Handwritten vlog",
+      "category": "handwritten",
+      "notes": "Casual handwritten feeling for stickers and lifestyle overlays.",
+      "font_stack": [
+        "/System/Library/Fonts/Noteworthy.ttc",
+        "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf",
+        "/System/Library/Fonts/Supplemental/ChalkboardSE.ttc"
+      ],
+      "style_defaults": {
+        "font_weight": 600,
+        "shadow": false,
+        "stroke_width": 0,
+        "letter_spacing": 0
+      }
+    }
+  ],
+  "unmatched_policy": {
+    "store_crops": true,
+    "review_status": "needs_user_font_or_new_preset",
+    "notes": "When no preset matches, save the text crop and metadata so a user-imported font or a new preset can be added later."
+  }
+}

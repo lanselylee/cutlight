@@ -1,0 +1,36 @@
+{
+  "name": "v0d00fg10000d4mh95vog65jl60ifdjg-1785538151-opening-gallery-slide",
+  "type": "opening_effect",
+  "version": 1,
+  "source_report": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/analysis/v0d00fg10000d4mh95vog65jl60ifdjg-1785538151/motion_opening.json",
+  "summary": "Local perspective gallery opening recipe.",
+  "canvas": {
+    "width": 720,
+    "height": 960,
+    "aspect_ratio": "720:960"
+  },
+  "duration": 3.33,
+  "timeline": [
+    {
+      "id": "photo_grid_scene",
+      "type": "photo_grid_3d",
+      "start": 0.0,
+      "end": 3.33,
+      "motion": {
+        "kind": "perspective gallery slide",
+        "direction": "diagonal upward sweep",
+        "easing": "ease_out_cubic"
+      },
+      "layers": [
+        {
+          "id": "photo_grid",
+          "type": "generated_grid"
+        }
+      ]
+    }
+  ],
+  "implementation_plan": [],
+  "limitations": [
+    "Opening motion is approximated until keyframe extraction is implemented."
+  ]
+}

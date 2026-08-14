@@ -1,0 +1,19 @@
+{
+  "id": "flash_transition",
+  "type": "effect",
+  "category": "transition",
+  "description": "A quick white flash accent used on hard cuts or beat cuts.",
+  "renderer": "pillow_material",
+  "parameters": {
+    "material_type": "flash_overlay",
+    "animation": {
+      "type": "flash",
+      "duration": 0.16
+    },
+    "style_defaults": {
+      "color": "#ffffff",
+      "opacity": 0.88
+    }
+  },
+  "match_hints": ["flash cut", "white beat flash", "quick bright transition"]
+}

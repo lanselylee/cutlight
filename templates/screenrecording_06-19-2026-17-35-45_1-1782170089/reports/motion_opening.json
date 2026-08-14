@@ -1,0 +1,34 @@
+{
+  "name": "screenrecording_06-19-2026-17-35-45_1-1782170089-opening-motion",
+  "reference_video": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/uploads/screenrecording_06-19-2026-17-35-45_1-1782170089/ScreenRecording_06-19-2026-17-35-45_1.MP4",
+  "metadata": {
+    "duration": 7.117052,
+    "width": 1320,
+    "height": 2868,
+    "aspect_ratio": "1320:2868",
+    "has_audio": true,
+    "video_codec": "hevc",
+    "audio_codec": "aac"
+  },
+  "start_time": 0.0,
+  "end_time": 1.792,
+  "inspection": {
+    "summary": "Local placeholder opening motion analysis.",
+    "dominant_motion": {
+      "motion_type": "perspective gallery slide",
+      "direction": "diagonal upward sweep"
+    },
+    "recreate_parameters": {
+      "recommended_duration": 1.792,
+      "canvas_aspect": "1320:2868",
+      "easing": "ease_out_cubic"
+    },
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 1.792,
+        "type": "opening_gallery_slide"
+      }
+    ]
+  }
+}

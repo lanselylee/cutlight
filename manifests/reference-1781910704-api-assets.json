@@ -1,0 +1,38 @@
+{
+  "name": "reference-1781910704-api-assets",
+  "assets_dir": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/reference-1781910704/1781910717",
+  "order_mode": "filename",
+  "asset_count": 3,
+  "assets": [
+    {
+      "slot": 1,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/reference-1781910704/1781910717/01_asset-1.mp4",
+      "filename": "01_asset-1.mp4",
+      "duration": 8.0,
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": "720:1280",
+      "has_audio": true
+    },
+    {
+      "slot": 2,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/reference-1781910704/1781910717/02_asset-2.mp4",
+      "filename": "02_asset-2.mp4",
+      "duration": 8.0,
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": "720:1280",
+      "has_audio": true
+    },
+    {
+      "slot": 3,
+      "path": "/Users/xiaomengli/ai-video-editor-mvp/tmp/api/assets/reference-1781910704/1781910717/03_asset-3.mp4",
+      "filename": "03_asset-3.mp4",
+      "duration": 8.0,
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": "720:1280",
+      "has_audio": true
+    }
+  ]
+}

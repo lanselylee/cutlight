@@ -1,0 +1,29 @@
+{
+  "id": "blogger-vlog-template_transition_weng_05",
+  "type": "sound_effect",
+  "category": "transition_sfx",
+  "description": "Learned short weng-style transition hit extracted from a reference template cut.",
+  "source_template": "blogger-vlog-template",
+  "audio": "sounds/generated/blogger-vlog-template/blogger-vlog-template_transition_weng_05.m4a",
+  "duration": 0.44,
+  "trigger": {
+    "type": "visual_cut",
+    "template_time": 6.49,
+    "nearest_audio_event": {
+      "type": "audio_peak",
+      "at": 6.48,
+      "strength": 0.466
+    }
+  },
+  "match_hints": [
+    "weng",
+    "whoosh",
+    "transition hit",
+    "screen change",
+    "hard cut accent"
+  ],
+  "reuse_policy": {
+    "align_to": "visual_cut_timestamp",
+    "do_not_shift_video_cut": true
+  }
+}

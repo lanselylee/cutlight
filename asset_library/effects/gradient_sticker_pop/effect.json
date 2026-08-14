@@ -1,0 +1,15 @@
+{
+  "id": "gradient_sticker_pop",
+  "type": "effect",
+  "category": "overlay",
+  "description": "A gradient circular sticker that pops onto the video.",
+  "renderer": "pillow_material",
+  "parameters": {
+    "material_type": "gradient_circle",
+    "animation": {
+      "type": "pop_in",
+      "duration": 0.18
+    }
+  },
+  "match_hints": ["sticker pop", "gradient circle", "graphic overlay"]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "douyin_ui_overlay",
+  "type": "overlay_component",
+  "category": "app_ui",
+  "description": "Fixed top-left Douyin-style watermark/account overlay for matching reference videos.",
+  "layers": [
+    {
+      "type": "text",
+      "text": "抖音",
+      "position": {
+        "x": 16,
+        "y": 44
+      },
+      "font_size": 30,
+      "color": "#ffffff"
+    },
+    {
+      "type": "text",
+      "text": "抖音号: 35705215096",
+      "position": {
+        "x": 12,
+        "y": 92
+      },
+      "font_size": 22,
+      "color": "#ffffff"
+    }
+  ],
+  "replaceable": false
+}
