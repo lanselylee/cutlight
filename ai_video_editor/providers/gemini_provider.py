@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,10 @@ from ai_video_editor.providers.openai_provider import (
     _transition_prompt,
     transition_schema,
 )
+
+_RETRYABLE_CODES = {503}
+_MAX_RETRIES = 4
+_RETRY_BASE_DELAY_SECONDS = 2.0
 
 
 def _gemini_schema(schema: Any) -> Any:
@@ -46,31 +51,45 @@ def _client():
     return genai.Client(api_key=api_key)
 
 
+def _generate_content_with_retry(client, *, model: str, contents: list[Any], config: Any):
+    """Calls generate_content, retrying with exponential backoff on 503 (model
+    overloaded/high demand) — those are transient and usually succeed on retry.
+    429 (quota/rate limit) is not retried since it won't resolve itself."""
+    from google.genai.errors import APIError
+
+    for attempt in range(_MAX_RETRIES + 1):
+        try:
+            return client.models.generate_content(model=model, contents=contents, config=config)
+        except APIError as exc:
+            code = getattr(exc, "code", None)
+            if code == 429:
+                raise VideoEditorError(
+                    "Gemini rejected the request due to rate limiting/quota. "
+                    "Check billing/quota on aistudio.google.com, or run without --ai."
+                ) from exc
+            if code in _RETRYABLE_CODES and attempt < _MAX_RETRIES:
+                time.sleep(_RETRY_BASE_DELAY_SECONDS * (2**attempt))
+                continue
+            raise VideoEditorError(f"Gemini API error: {exc}") from exc
+
+
 def _generate_json(*, model: str, text_prompt: str, frame_paths: list[Path], schema: dict[str, Any]) -> dict[str, Any]:
     from google.genai import types
-    from google.genai.errors import APIError
 
     client = _client()
     parts: list[Any] = [types.Part.from_text(text=text_prompt)]
     for frame_path in frame_paths:
         parts.append(types.Part.from_bytes(data=frame_path.read_bytes(), mime_type="image/jpeg"))
 
-    try:
-        response = client.models.generate_content(
-            model=model,
-            contents=parts,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=_gemini_schema(schema),
-            ),
-        )
-    except APIError as exc:
-        if getattr(exc, "code", None) == 429:
-            raise VideoEditorError(
-                "Gemini rejected the request due to rate limiting/quota. "
-                "Check billing/quota on aistudio.google.com, or run without --ai."
-            ) from exc
-        raise VideoEditorError(f"Gemini API error: {exc}") from exc
+    response = _generate_content_with_retry(
+        client,
+        model=model,
+        contents=parts,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=_gemini_schema(schema),
+        ),
+    )
 
     if not response.text:
         raise VideoEditorError("Gemini returned an empty response.")
@@ -141,7 +160,6 @@ def classify_transitions_with_gemini(
     model: str,
 ) -> dict[str, Any]:
     from google.genai import types
-    from google.genai.errors import APIError
 
     client = _client()
     parts: list[Any] = [types.Part.from_text(text=_transition_prompt(metadata, groups, taxonomy))]
@@ -151,22 +169,15 @@ def classify_transitions_with_gemini(
         for frame_path in group["frame_paths"]:
             parts.append(types.Part.from_bytes(data=frame_path.read_bytes(), mime_type="image/jpeg"))
 
-    try:
-        response = client.models.generate_content(
-            model=model,
-            contents=parts,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=_gemini_schema(transition_schema([item["id"] for item in taxonomy])),
-            ),
-        )
-    except APIError as exc:
-        if getattr(exc, "code", None) == 429:
-            raise VideoEditorError(
-                "Gemini rejected the request due to rate limiting/quota. "
-                "Check billing/quota on aistudio.google.com, or run without --ai."
-            ) from exc
-        raise VideoEditorError(f"Gemini API error: {exc}") from exc
+    response = _generate_content_with_retry(
+        client,
+        model=model,
+        contents=parts,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=_gemini_schema(transition_schema([item["id"] for item in taxonomy])),
+        ),
+    )
 
     if not response.text:
         raise VideoEditorError("Gemini returned an empty response.")

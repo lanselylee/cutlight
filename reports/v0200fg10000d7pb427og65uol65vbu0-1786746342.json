@@ -1,0 +1,146 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1786746342",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1786746342/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    1.6,
+    2.733333,
+    5.7,
+    6.6,
+    8.4,
+    9.166667,
+    10.466667,
+    11.233333,
+    12.3,
+    14.033333,
+    15.433333,
+    16.766667,
+    18.166667,
+    21.05,
+    21.066667,
+    23.4,
+    26.333333,
+    27.766667,
+    29.333333,
+    30.566667,
+    32.166667,
+    33.066667,
+    34.733333,
+    36.866667,
+    39.566667,
+    42.7,
+    44.0,
+    46.333333,
+    47.7,
+    49.5,
+    51.133333,
+    53.866667,
+    54.933333,
+    55.766667,
+    57.966667,
+    60.6,
+    61.966667,
+    64.8
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.6,
+    1.8,
+    2.3,
+    2.73,
+    3.0,
+    5.7,
+    16.77,
+    32.17,
+    48.39
+  ],
+  "inspection": {
+    "summary": "The reference video is an aesthetic travel vlog featuring an intro sequence with split-screen multi-clip layouts, persistent minimalist travel typography ('March Xiamen tour'), decorative stickers (flip-flops, flower), and framed picture-in-picture inserts over hard beat cuts before transitioning into full-frame vlog footage.",
+    "opening_effect": {
+      "detected": false,
+      "time_window": "0.00s - 1.60s",
+      "description": "No moving sliding transition effect is detected; instead, the video opens with a static dual split-screen collage combining two vertical/cropped video frames side-by-side (left: cafe storefront, right: shells in hand at the beach).",
+      "implementation_guess": "FFmpeg hstack filter or CSS flexbox/grid layout rendering two synchronized video streams side by side in a 16:9 canvas.",
+      "confidence": 0.9
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0.35s - 18.17s",
+        "material_type": "Title Overlay",
+        "description": "Minimalist center-horizontal title text combination: 'March' (left, clean sans-serif), 'Xiamen' (center, elegant cursive script), and 'tour' (right, clean sans-serif) in semi-transparent white.",
+        "motion": "Fades in smoothly around 0.35s and remains persistent across multiple scene cuts to maintain thematic continuity.",
+        "implementation_guess": "Static SVG or Canvas text overlay with opacity keyframing (fade-in 0.0s - 0.35s) placed across top video layers.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "1.60s - 3.00s",
+        "material_type": "Subtitle & Sticker Material",
+        "description": "Secondary title text '* welcome to my vlog 🩴' in soft pink/white handwritten font with beach slipper icons, accompanied by a small pink blossom sticker in the lower-right corner.",
+        "motion": "Static overlay appearing with the cut at 1.60s.",
+        "implementation_guess": "PNG sticker asset and styled text rendered via overlay filter or DOM elements positioned absolute at bottom center/right.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "48.39s - 50.00s",
+        "material_type": "Caption / Subtitle",
+        "description": "White simplified Chinese vlog commentary subtitles ('找到了最适合校服鸡的打卡地') positioned at the lower third.",
+        "motion": "Static timed subtitle keyed to speech/action.",
+        "implementation_guess": "FFmpeg drawtext filter or standard SRT/VTT subtitle renderer.",
+        "confidence": 0.95
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "1.40s - 1.60s",
+        "transition_type": "Hard Cut / Layout Switch",
+        "description": "Instant switch from dual split-screen to an inset card frame containing a car window portrait video over a blurred beach background.",
+        "implementation_guess": "Hard cut on timeline. Background blurred via FFmpeg boxblur/gblur filter with an overlaid scaled video window.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "2.30s - 2.73s",
+        "transition_type": "Hard Cut / Layout Switch",
+        "description": "Hard cut from the centered inset frame back to a vertical split-screen perspective (feet on sand on the left, ocean wave on the right).",
+        "implementation_guess": "Timeline cut switching track compositions.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "5.70s, 16.77s, 32.17s",
+        "transition_type": "Hard Cut",
+        "description": "Direct jump cuts between full-frame lifestyle/scenery clips aligned with audio beats while retaining title overlays.",
+        "implementation_guess": "Direct concatenation of video segments with overlaid graphic track persisting across cut boundaries.",
+        "confidence": 0.95
+      }
+    ],
+    "style_rules": [
+      "Warm, low-contrast Japanese/film color grading with gentle pastel tones",
+      "Split-screen and framed PIP collages used during the vlog intro to establish location and mood",
+      "Persistent typography overlay spanning across multiple background scene cuts",
+      "Minimalist aesthetic pairing clean sans-serif dates/tags with romantic handwritten script for place names"
+    ],
+    "ffmpeg_or_editor_steps": [
+      "Create 0-1.6s split screen: ffmpeg -i left.mp4 -i right.mp4 -filter_complex '[0:v]scale=640:720,crop=640:720[l];[1:v]scale=640:720,crop=640:720[r];[l][r]hstack[v]' -map '[v]'",
+      "Create 1.6-2.73s PIP frame: scale car clip to 800:540, overlay onto blurred beach background clip using overlay=(W-w)/2:(H-h)/2",
+      "Render persistent title graphic overlay (March Xiamen tour) using PNG asset overlay or drawtext filter with enable='between(t,0.35,20)' and fade alpha from 0 to 1 over 0.3s",
+      "Assemble chronological cuts along the beat markers at [1.6, 2.73, 5.7, 16.77] using concat filter or timeline tracks"
+    ],
+    "limitations": [
+      "Sparse frame sampling intervals between 5.7s and 48.39s mean micro-transitions (e.g. slight whip pans or flash frames) between intermediate scene cuts cannot be fully ruled out.",
+      "Exact text font names cannot be determined with 100% certainty, though font styles (script vs sans-serif) are distinct."
+    ]
+  }
+}
