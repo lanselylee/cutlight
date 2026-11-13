@@ -139,10 +139,41 @@ export function split(f: Film, d: Durations, id: string, t: number): Film {
 }
 
 /** Remove clips; on the main track the rest closes up and what was attached to them goes too. */
+/** Titles (pages on a `data-aicut="title"` track) mark a place in the story, not a moment of one shot. */
+const isTitle = (f: Film, ti: number, c: Clip) => c.tag === "iframe" && get(f.tracks[ti].attrs, "data-aicut") === "title";
+
+/**
+ * Remove clips; on the main track the rest closes up and what was attached to them goes too — except titles,
+ * which move to the start of the next shot that stays.
+ */
 export function remove(f: Film, d: Durations, ids: string[]): Film {
   const gone = new Set(ids);
-  const start = clips(f.tracks[mainTrack(f)])[0]?.at ?? 0; // the film still starts where it did
-  return reflow(mapClips(f, (c) => (gone.has(c.id) ? null : c)), d, start);
+  const main = clips(f.tracks[mainTrack(f)]);
+  const start = main[0]?.at ?? 0; // the film still starts where it did
+  const survivor = (id: string) => {
+    const i = main.findIndex((m) => m.id === id);
+    return main.slice(i + 1).find((m) => !gone.has(m.id)) ?? [...main.slice(0, i)].reverse().find((m) => !gone.has(m.id));
+  };
+  // titles that lose their shot, and the sounds that start with them (a whoosh on a chapter card)
+  const titles: {parent: string; at: number}[] = [];
+  f.tracks.forEach((t, ti) =>
+    clips(t).forEach((c) => {
+      const a = attachOf(c);
+      if (a && gone.has(a.to) && isTitle(f, ti, c)) titles.push({parent: a.to, at: c.at});
+    }),
+  );
+  const titleOf = (c: Clip, a: Attach) => titles.find((t) => t.parent === a.to && Math.abs(c.at - t.at) <= 0.5);
+  const kept = mapClips(f, (c) => {
+    if (gone.has(c.id)) return null;
+    const a = attachOf(c);
+    const t = a && gone.has(a.to) ? titleOf(c, a) : undefined;
+    if (a && t) {
+      const next = survivor(a.to);
+      return next ? withAttach(c, {to: next.id, offset: c.at - t.at}) : null;
+    }
+    return c;
+  });
+  return reflow(kept, d, start);
 }
 
 /** Move a main clip's start (edge "in") or end (edge "out") to film time t. */

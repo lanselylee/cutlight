@@ -30,7 +30,7 @@ function trackName(f: Film, i: number, main: number): string {
 export function Timeline(p: Props) {
   const main = mainTrack(p.film);
   const scroller = useRef<HTMLDivElement>(null);
-  const [drag, setDrag] = useState<{id: string; edge: "in" | "out"; t: number} | null>(null);
+  const [drag, setDrag] = useState<{id: string; edge: "in" | "out"; t: number; x0: number; moved: boolean} | null>(null);
   const width = Math.max(p.total, 1) * p.pxPerSec + LABEL_W + 200;
 
   const timeAt = (clientX: number) => {
@@ -49,10 +49,12 @@ export function Timeline(p: Props) {
 
   useEffect(() => {
     if (!drag) return;
-    const move = (e: MouseEvent) => setDrag((d) => d && {...d, t: timeAt(e.clientX)});
+    // a press that does not move is a click (select), not a trim
+    const move = (e: MouseEvent) =>
+      setDrag((d) => d && (d.moved || Math.abs(e.clientX - d.x0) > 3 ? {...d, t: timeAt(e.clientX), moved: true} : d));
     const up = () => {
       setDrag((d) => {
-        if (d) p.onTrim(d.id, d.edge, d.t);
+        if (d?.moved) p.onTrim(d.id, d.edge, d.t);
         return null;
       });
     };
@@ -121,15 +123,17 @@ export function Timeline(p: Props) {
                         {c.id}
                       </span>
                       {i === main &&
+                        len * p.pxPerSec >= 24 &&
                         (["in", "out"] as const).map((edge) => (
                           <div
                             key={edge}
                             data-edge={edge}
                             onMouseDown={(e) => {
                               e.stopPropagation();
-                              setDrag({id: c.id, edge, t: edge === "in" ? c.at : c.at + len});
+                              p.onSelect([c.id]);
+                              setDrag({id: c.id, edge, t: edge === "in" ? c.at : c.at + len, x0: e.clientX, moved: false});
                             }}
-                            className="absolute top-0 h-full w-2 cursor-ew-resize hover:bg-white/40"
+                            className="absolute top-0 h-full w-1.5 cursor-ew-resize hover:bg-white/40"
                             style={{[edge === "in" ? "left" : "right"]: 0}}
                           />
                         ))}

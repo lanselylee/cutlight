@@ -20,7 +20,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [proxy, setProxy] = useState<ProxyState | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [playhead, setPlayhead] = useState(0);
-  const [pxPerSec, setPxPerSec] = useState(6);
+  const [pxPerSec, setPxPerSec] = useState(10);
   const [dirty, setDirty] = useState(false);
   const [status, setStatus] = useState("正在打开…");
   const player = useRef<PlayerRef>(null);
@@ -212,6 +212,11 @@ export default function EditorPage({params}: {params: {project: string}}) {
             />
           )}
           <div className="mt-2 flex items-center gap-4 text-sm text-neutral-400">
+            <div className="mr-4 flex items-center gap-1">
+              <ToolButton label="✂ 切开" hint="S：在播放头处切开" onClick={doSplit} />
+              <ToolButton label="🗑 删除" hint="⌫：删除选中的片段，后面自动接上" onClick={doDelete} disabled={!selected.length} />
+              <ToolButton label="🔇 静音" hint="M" onClick={doMute} disabled={!selected.length} />
+            </div>
             <button onClick={() => seek(Math.max(0, playhead - 5))}>◀◀</button>
             <button className="text-lg text-white" onClick={() => player.current?.toggle()}>
               ▶︎❚❚
@@ -220,6 +225,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
             <span className="tabular-nums">
               {fmt(playhead)} / {fmt(total)}
             </span>
+            <div className="ml-4 flex items-center gap-1">
+              <ToolButton label="－" hint="缩小时间线（-）" onClick={() => setPxPerSec((x) => Math.max(1, x / 1.5))} />
+              <ToolButton label="＋" hint="放大时间线（+）" onClick={() => setPxPerSec((x) => Math.min(200, x * 1.5))} />
+            </div>
           </div>
         </div>
         <aside className="w-72 shrink-0 space-y-2 border-l border-neutral-800 p-3 text-xs text-neutral-300">
@@ -266,5 +275,21 @@ export default function EditorPage({params}: {params: {project: string}}) {
         </div>
       )}
     </div>
+  );
+}
+
+function ToolButton({label, hint, onClick, disabled}: {label: string; hint: string; onClick: () => void; disabled?: boolean}) {
+  return (
+    <button
+      title={hint}
+      disabled={disabled}
+      onClick={(e) => {
+        onClick();
+        (e.currentTarget as HTMLButtonElement).blur(); // keep keys going to the editor, not this button
+      }}
+      className="rounded bg-neutral-800 px-2.5 py-1 text-neutral-100 hover:bg-neutral-700 disabled:opacity-40"
+    >
+      {label}
+    </button>
   );
 }

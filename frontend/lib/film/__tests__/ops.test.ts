@@ -58,13 +58,23 @@ describe("delete joins up", () => {
     expect(at(f, "chapter")).toBe(2);
     expect(at(f, "b-sound")).toBe(0);
   });
-  it("removes what was laid on the deleted clip, and its mirror", () => {
+  it("removes what was laid on the deleted clip, and its mirror — but a title moves to the next shot", () => {
     const f = remove(load(), D, ["b"]);
-    expect(findClip(f, "chapter")).toBeUndefined();
+    expect(at(f, "chapter")).toBe(10); // was 2 s into b; now opens c, which took b's place
+    expect(findClip(f, "fx")).toBeUndefined(); // 3 s after the title: a sound of the shot, not of the title
     expect(findClip(f, "fx")).toBeUndefined();
     expect(findClip(f, "b-sound")).toBeUndefined();
     expect(at(f, "c")).toBe(10);
     expect(at(f, "hit")).toBe(14);
+  });
+});
+
+describe("titles keep their own sounds", () => {
+  it("a whoosh that starts with a title moves with it", () => {
+    const html = HTML.replace('<audio id="hit"', '<audio id="whoosh" src="assets/hit.mp3" at="12.05"></audio>\n  <audio id="hit"');
+    const f = remove(linkLayers(parseFilm(html), D), D, ["b"]);
+    expect(at(f, "chapter")).toBe(10);
+    expect(at(f, "whoosh")).toBe(10.05);
   });
 });
 
