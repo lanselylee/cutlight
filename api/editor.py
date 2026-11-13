@@ -1,0 +1,155 @@
+"""AICUT editor API: open, save and serve OpenFilm-format projects (a folder holding film.html).
+
+Runs on its own so it does not touch the template API:  uvicorn api.editor:app --port 8001 --reload
+The Next.js app reaches it same-origin through the /editor-api rewrite (pages in iframes must be same-origin
+so the preview can call their window.film.frame(t)).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import threading
+import time
+from pathlib import Path
+
+from fastapi import APIRouter, Body, FastAPI, HTTPException
+from fastapi.responses import FileResponse, PlainTextResponse
+
+PROJECTS_ROOT = Path(os.environ.get("AICUT_PROJECTS", Path.home() / "Movies" / "OpenFilm" / "Projects"))
+HISTORY_DIR = ".film/aicut-history"
+PROXY_DIR = ".film/aicut-proxy"
+PROXY_HEIGHT = 540
+VIDEO_EXT = {".mov", ".mp4", ".m4v", ".mkv", ".webm"}
+
+router = APIRouter(prefix="/api/editor")
+
+
+def project_dir(name: str) -> Path:
+    root = PROJECTS_ROOT.resolve()
+    p = (root / name).resolve()
+    if p.parent != root or not (p / "film.html").is_file():
+        raise HTTPException(404, f"no project {name!r}")
+    return p
+
+
+def inside(base: Path, rel: str) -> Path:
+    p = (base / rel).resolve()
+    if base.resolve() not in p.parents and p != base.resolve():
+        raise HTTPException(403, "outside the project")
+    return p
+
+
+@router.get("/projects")
+def list_projects() -> list[dict]:
+    out = []
+    if PROJECTS_ROOT.is_dir():
+        for p in sorted(PROJECTS_ROOT.iterdir(), key=lambda p: p.stat().st_mtime, reverse=True):
+            f = p / "film.html"
+            if f.is_file():
+                out.append({"name": p.name, "modified": f.stat().st_mtime})
+    return out
+
+
+@router.get("/{name}/film", response_class=PlainTextResponse)
+def read_film(name: str) -> str:
+    return (project_dir(name) / "film.html").read_text(encoding="utf-8")
+
+
+@router.put("/{name}/film")
+def write_film(name: str, html: str = Body(..., media_type="text/html")) -> dict:
+    """Atomic write; the version it replaces goes to .film/aicut-history/<time>.html."""
+    p = project_dir(name)
+    if "<body" not in html or "</html>" not in html:
+        raise HTTPException(400, "not a film.html")
+    film = p / "film.html"
+    hist = p / HISTORY_DIR
+    hist.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    shutil.copy2(film, hist / f"{stamp}.html")
+    tmp = film.with_suffix(".html.tmp")
+    tmp.write_text(html, encoding="utf-8")
+    os.replace(tmp, film)
+    return {"saved": True, "backup": f"{HISTORY_DIR}/{stamp}.html"}
+
+
+@router.get("/{name}/files/{path:path}")
+def project_file(name: str, path: str) -> FileResponse:
+    """Any file of the project (media, pages, fonts). Starlette answers Range requests, so video seeks."""
+    f = inside(project_dir(name), path)
+    if not f.is_file():
+        raise HTTPException(404, path)
+    return FileResponse(f)
+
+
+@router.post("/{name}/log")
+def append_log(name: str, event: dict = Body(...)) -> dict:
+    """One edit operation, appended to .film/aicut-log.jsonl: the record the habit suggestions learn from."""
+    p = project_dir(name)
+    event = {"time": time.time(), **event}
+    with open(p / ".film" / "aicut-log.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+    return {"ok": True}
+
+
+# ---------------------------------------------------------------- proxies
+
+_jobs: dict[str, dict] = {}
+
+
+def media_in(html: str) -> list[str]:
+    return sorted({m.group(1) for m in re.finditer(r'<video\b[^>]*\bsrc="([^"#]+)', html)})
+
+
+def proxy_path(p: Path, src: str) -> Path:
+    return p / PROXY_DIR / (src.replace("/", "__") + ".mp4")
+
+
+def make_proxy(src: Path, dst: Path) -> None:
+    """Small H.264 with a keyframe every 10 frames: cheap to decode and quick to seek, so cuts do not flash."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_suffix(".part.mp4")
+    cmd = ["ffmpeg", "-v", "error", "-y", "-hwaccel", "videotoolbox", "-i", str(src),
+           "-vf", f"scale=-2:{PROXY_HEIGHT}", "-c:v", "h264_videotoolbox", "-b:v", "3M", "-g", "10",
+           "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(tmp)]
+    subprocess.run(cmd, check=True)
+    os.replace(tmp, dst)
+
+
+@router.get("/{name}/proxies")
+def proxies(name: str) -> dict:
+    p = project_dir(name)
+    srcs = media_in((p / "film.html").read_text(encoding="utf-8"))
+    ready = {s: f"{PROXY_DIR}/{proxy_path(p, s).name}" for s in srcs if proxy_path(p, s).is_file()}
+    return {"ready": ready, "missing": [s for s in srcs if s not in ready], "job": _jobs.get(name)}
+
+
+@router.post("/{name}/proxies")
+def build_proxies(name: str) -> dict:
+    p = project_dir(name)
+    if _jobs.get(name, {}).get("running"):
+        return {"job": _jobs[name]}
+    todo = [s for s in media_in((p / "film.html").read_text(encoding="utf-8")) if not proxy_path(p, s).is_file()]
+    job = {"running": True, "done": 0, "total": len(todo), "current": None, "error": None}
+    _jobs[name] = job
+
+    def run() -> None:
+        try:
+            for s in todo:
+                job["current"] = s
+                make_proxy(inside(p, s), proxy_path(p, s))
+                job["done"] += 1
+        except Exception as e:  # reported to the page, which keeps using the originals
+            job["error"] = str(e)
+        finally:
+            job["running"] = False
+            job["current"] = None
+
+    threading.Thread(target=run, daemon=True).start()
+    return {"job": job}
+
+
+app = FastAPI(title="AICUT editor API")
+app.include_router(router)

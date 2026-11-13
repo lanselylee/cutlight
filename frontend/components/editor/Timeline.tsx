@@ -1,0 +1,150 @@
+"use client";
+import {MouseEvent as RMouseEvent, useEffect, useRef, useState} from "react";
+import {Clip, Durations, Film, clips, get, isMuted, length, mainTrack} from "@/lib/film/model";
+
+type Props = {
+  film: Film;
+  durations: Durations;
+  total: number;
+  pxPerSec: number;
+  playhead: number;
+  selected: string[];
+  onSeek: (t: number) => void;
+  onSelect: (ids: string[]) => void;
+  onTrim: (id: string, edge: "in" | "out", t: number) => void;
+};
+
+const COLORS: Record<string, string> = {video: "#3b82f6", audio: "#10b981", iframe: "#f59e0b", img: "#a855f7"};
+const ROW = 26;
+const MAIN_ROW = 46;
+const LABEL_W = 92;
+
+const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+
+function trackName(f: Film, i: number, main: number): string {
+  if (i === main) return "主轨";
+  const tag = get(f.tracks[i].attrs, "data-aicut") ?? get(f.tracks[i].attrs, "data-fx");
+  return tag ? String(tag) : `轨道 ${i + 1}`;
+}
+
+export function Timeline(p: Props) {
+  const main = mainTrack(p.film);
+  const scroller = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<{id: string; edge: "in" | "out"; t: number} | null>(null);
+  const width = Math.max(p.total, 1) * p.pxPerSec + LABEL_W + 200;
+
+  const timeAt = (clientX: number) => {
+    const el = scroller.current!;
+    const x = clientX - el.getBoundingClientRect().left + el.scrollLeft - LABEL_W;
+    return Math.max(0, x / p.pxPerSec);
+  };
+
+  // keep the playhead in view while playing
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || drag) return;
+    const x = p.playhead * p.pxPerSec + LABEL_W;
+    if (x < el.scrollLeft + LABEL_W || x > el.scrollLeft + el.clientWidth - 40) el.scrollLeft = x - LABEL_W - 80;
+  }, [p.playhead, p.pxPerSec, drag]);
+
+  useEffect(() => {
+    if (!drag) return;
+    const move = (e: MouseEvent) => setDrag((d) => d && {...d, t: timeAt(e.clientX)});
+    const up = () => {
+      setDrag((d) => {
+        if (d) p.onTrim(d.id, d.edge, d.t);
+        return null;
+      });
+    };
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up, {once: true});
+    return () => window.removeEventListener("mousemove", move);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drag?.id, drag?.edge]);
+
+  const clickClip = (e: RMouseEvent, c: Clip) => {
+    e.stopPropagation();
+    if (e.shiftKey || e.metaKey) p.onSelect(p.selected.includes(c.id) ? p.selected.filter((x) => x !== c.id) : [...p.selected, c.id]);
+    else p.onSelect([c.id]);
+    p.onSeek(timeAt(e.clientX));
+  };
+
+  const ticks: number[] = [];
+  const step = p.pxPerSec > 40 ? 1 : p.pxPerSec > 12 ? 5 : p.pxPerSec > 4 ? 10 : 30;
+  for (let t = 0; t <= p.total + step; t += step) ticks.push(t);
+
+  return (
+    <div
+      ref={scroller}
+      className="relative select-none overflow-x-auto overflow-y-hidden bg-neutral-950 text-[11px] text-neutral-300"
+      onMouseDown={(e) => {
+        if (e.button === 0 && !(e.target as HTMLElement).dataset.edge) p.onSeek(timeAt(e.clientX));
+      }}
+    >
+      <div style={{width}} className="relative">
+        {/* ruler */}
+        <div className="sticky top-0 h-6 border-b border-neutral-800" style={{marginLeft: LABEL_W}}>
+          {ticks.map((t) => (
+            <div key={t} className="absolute top-0 h-full border-l border-neutral-700 pl-1 text-neutral-500" style={{left: t * p.pxPerSec}}>
+              {fmt(t)}
+            </div>
+          ))}
+        </div>
+        {p.film.tracks.map((tr, i) => {
+          const h = i === main ? MAIN_ROW : ROW;
+          return (
+            <div key={i} className="relative flex border-b border-neutral-900" style={{height: h}}>
+              <div className="sticky left-0 z-10 flex w-[92px] shrink-0 items-center truncate bg-neutral-950 px-2 text-neutral-500">
+                {trackName(p.film, i, main)}
+              </div>
+              <div className="relative flex-1">
+                {clips(tr).map((c) => {
+                  const len = length(c, p.durations);
+                  const sel = p.selected.includes(c.id);
+                  return (
+                    <div
+                      key={c.id}
+                      title={`${c.id}  ${fmt(c.at)}–${fmt(c.at + len)}  ${c.src}`}
+                      onMouseDown={(e) => clickClip(e, c)}
+                      className={`absolute top-[3px] overflow-hidden rounded-sm px-1 leading-5 text-white ${sel ? "ring-2 ring-white" : ""}`}
+                      style={{
+                        left: c.at * p.pxPerSec,
+                        width: Math.max(2, len * p.pxPerSec - 1),
+                        height: h - 6,
+                        background: COLORS[c.tag],
+                        opacity: isMuted(c) && c.tag !== "iframe" ? 0.55 : 0.9,
+                      }}
+                    >
+                      <span className="whitespace-nowrap">
+                        {c.speed !== 1 ? `${c.speed}× ` : ""}
+                        {isMuted(c) ? "🔇 " : ""}
+                        {c.id}
+                      </span>
+                      {i === main &&
+                        (["in", "out"] as const).map((edge) => (
+                          <div
+                            key={edge}
+                            data-edge={edge}
+                            onMouseDown={(e) => {
+                              e.stopPropagation();
+                              setDrag({id: c.id, edge, t: edge === "in" ? c.at : c.at + len});
+                            }}
+                            className="absolute top-0 h-full w-2 cursor-ew-resize hover:bg-white/40"
+                            style={{[edge === "in" ? "left" : "right"]: 0}}
+                          />
+                        ))}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+        {drag && (
+          <div className="pointer-events-none absolute top-0 h-full w-px bg-yellow-300" style={{left: LABEL_W + drag.t * p.pxPerSec}} />
+        )}
+        <div className="pointer-events-none absolute top-0 z-20 h-full w-px bg-red-500" style={{left: LABEL_W + p.playhead * p.pxPerSec}} />
+      </div>
+    </div>
+  );
+}
