@@ -109,3 +109,13 @@ export async function readLog(project: string): Promise<Record<string, unknown>[
 export async function habits(): Promise<import("./suggest").Habits> {
   return (await ok(await fetch(`${EDITOR_API}/habits`, {cache: "no-store"}))).json();
 }
+
+export type CutMap = {
+  clips: Record<string, {start: number; step: number; p: number[]; why: string[][]}>;
+  model: {rounds: string[]; seconds: number; toward_cut: [string, number][]; toward_keep: [string, number][]} | null;
+  evaluation: {round: string; precision: number; recall: number; auc: number; user_cut_share: number; seconds: number}[];
+};
+
+export async function cutmap(project: string): Promise<CutMap> {
+  return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/cutmap`, {cache: "no-store"}))).json();
+}

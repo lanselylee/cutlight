@@ -19,9 +19,10 @@ from fastapi import APIRouter, Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 
 try:
-    from api import analysis
+    from api import analysis, habit_model
 except ImportError:  # run from inside api/
     import analysis  # type: ignore
+    import habit_model  # type: ignore
 
 PROJECTS_ROOT = Path(os.environ.get("AICUT_PROJECTS", Path.home() / "Movies" / "OpenFilm" / "Projects"))
 HISTORY_DIR = ".film/aicut-history"
@@ -159,6 +160,18 @@ def build_proxies(name: str) -> dict:
 # ---------------------------------------------------------------- analysis (speech + picture) for suggestions
 
 ANALYSIS_DIR = ".film/aicut-analysis"
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
+
+
+def secrets() -> dict:
+    """Keys from AICUT's .env (GEMINI_API_KEY for content labels), passed to the analysis only."""
+    out = {}
+    if ENV_FILE.is_file():
+        for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+            k, sep, v = line.partition("=")
+            if sep and k.strip() == "GEMINI_API_KEY" and v.strip():
+                out[k.strip()] = v.strip().strip('"').strip("'")
+    return out
 _analysis_jobs: dict[str, dict] = {}
 
 
@@ -193,7 +206,7 @@ def build_analysis(name: str) -> dict:
         try:
             for s in todo:
                 job["current"] = s
-                data = analysis.analyse(inside(p, s), proxy_path(p, s))
+                data = analysis.analyse(inside(p, s), proxy_path(p, s), env=secrets())
                 f = analysis_path(p, s)
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -230,6 +243,37 @@ def habits() -> dict:
                 s = stats.setdefault(e.get("rule", "?"), {"accepted": 0, "ignored": 0})
                 s["accepted" if e.get("accepted") else "ignored"] += 1
     return stats
+
+
+@router.get("/{name}/cutmap")
+def cutmap(name: str) -> dict:
+    """For each main clip of the film: how likely the user is to cut each half second, and why; plus what the
+    model learned and how it did on rounds it was not trained on."""
+    import numpy as np
+
+    p = project_dir(name)
+    rs = habit_model.all_rounds(PROJECTS_ROOT)
+    if len(rs) < 1:
+        return {"clips": {}, "model": None, "evaluation": []}
+    m = habit_model.Model().fit(np.vstack([r[1] for r in rs]), np.concatenate([r[2] for r in rs]))
+    feats = habit_model.project_features(p)
+    per: dict[str, list] = {}
+    for c, t, x in habit_model.film_samples((p / "film.html").read_text(encoding="utf-8"), feats):
+        per.setdefault(c.id, [c, []])[1].append(x)
+    clips = {}
+    for cid, (c, xs) in per.items():
+        X = np.array(xs)
+        prob = m.predict(X)
+        clips[cid] = {"start": c.tin, "step": feats[c.src]["step"], "p": np.round(prob, 3).tolist(),
+                      "why": [m.reasons(x) if q >= 0.5 else [] for x, q in zip(X, prob)]}
+    order = np.argsort(-m.w)
+    return {
+        "clips": clips,
+        "model": {"rounds": [n for n, _, _ in rs], "seconds": sum(len(y) for _, _, y in rs) / 2,
+                  "toward_cut": [[habit_model.WHY[habit_model.USED[i]], round(float(m.w[i]), 2)] for i in order if m.w[i] > 0],
+                  "toward_keep": [[habit_model.WHY[habit_model.USED[i]], round(float(m.w[i]), 2)] for i in order[::-1] if m.w[i] < 0]},
+        "evaluation": habit_model.evaluate(rs),
+    }
 
 
 app = FastAPI(title="AICUT editor API")

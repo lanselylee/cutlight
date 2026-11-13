@@ -14,7 +14,21 @@ type Props = {
   onTrim: (id: string, edge: "in" | "out", t: number) => void;
   speech?: (c: Clip) => [number, number][]; // film-time spans where someone talks
   marks?: {from: number; to: number; active: boolean}[]; // suggestions
+  odds?: (c: Clip) => {start: number; step: number; p: number[]} | undefined; // how likely each bit gets cut
 };
+
+/** A red strip whose strength is the chance of a cut, as one CSS gradient (no element per sample). */
+function heat(c: Clip, o: {start: number; step: number; p: number[]}, len: number): string {
+  const stops: string[] = [];
+  const n = Math.max(1, Math.round(len / o.step));
+  for (let k = 0; k < n; k++) {
+    const i = Math.round((c.in + k * o.step * c.speed - o.start) / o.step);
+    const p = o.p[i] ?? 0;
+    const a = p < 0.4 ? 0 : (p - 0.4) / 0.6;
+    stops.push(`rgba(239,68,68,${a.toFixed(2)}) ${((k / n) * 100).toFixed(2)}% ${(((k + 1) / n) * 100).toFixed(2)}%`);
+  }
+  return `linear-gradient(to right, ${stops.join(", ")})`;
+}
 
 const COLORS: Record<string, string> = {video: "#3b82f6", audio: "#10b981", iframe: "#f59e0b", img: "#a855f7"};
 const ROW = 26;
@@ -119,6 +133,13 @@ export function Timeline(p: Props) {
                         opacity: isMuted(c) && c.tag !== "iframe" ? 0.55 : 0.9,
                       }}
                     >
+                      {i === main &&
+                        (() => {
+                          const o = p.odds?.(c);
+                          return o ? (
+                            <div className="pointer-events-none absolute left-0 top-0 h-2 w-full" style={{background: heat(c, o, len)}} />
+                          ) : null;
+                        })()}
                       {i === main &&
                         p.speech?.(c).map(([a, b], k) => (
                           <div

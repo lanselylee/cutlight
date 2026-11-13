@@ -19,7 +19,7 @@ export type Features = {
 
 export type Habits = Record<string, {accepted: number; ignored: number}>;
 
-export type Rule = "static" | "silent" | "midline";
+export type Rule = "learned" | "static" | "silent" | "midline";
 
 export type Action = {label: string; run: (f: Film, d: Durations) => Film};
 
@@ -34,7 +34,7 @@ export type Suggestion = {
   actions: Action[];
 };
 
-export const RULE_NAMES: Record<Rule, string> = {static: "构图长时间不变", silent: "没人说话、一直在走", midline: "切在一句话中间"};
+export const RULE_NAMES: Record<Rule, string> = {learned: "按你的习惯", static: "构图长时间不变", silent: "没人说话、一直在走", midline: "切在一句话中间"};
 
 const BASE = {
   static: 8, // seconds of one framing, nobody talking, before it is too long
@@ -196,4 +196,48 @@ export function speechOn(c: Clip, f: Features | undefined, d: Durations): [numbe
   return f.speech
     .filter(([a, b]) => b > c.in && a < end)
     .map(([a, b]) => [c.at + (Math.max(a, c.in) - c.in) / c.speed, c.at + (Math.min(b, end) - c.in) / c.speed]);
+}
+
+export type ClipOdds = {start: number; step: number; p: number[]; why: string[][]};
+
+/**
+ * From the learned model: stretches of a main clip the user would likely cut (probability ≥ `level` for at
+ * least `shortest` seconds), with the reasons the model gives most often in that stretch.
+ */
+export function learned(film: Film, d: Durations, odds: Record<string, ClipOdds>, ignored: Set<string>, level = 0.6, shortest = 3): Suggestion[] {
+  const out: Suggestion[] = [];
+  for (const c of clips(film.tracks[mainTrack(film)])) {
+    const o = odds[c.id];
+    if (!o || c.tag !== "video") continue;
+    // the odds were computed for the clip as saved; use the part that still lines up with its in/out
+    const film_ = (src: number) => c.at + (src - c.in) / c.speed;
+    const end = c.in + length(c, d) * c.speed;
+    const idx = (t: number) => Math.round((t - o.start) / o.step);
+    const lo = Math.max(0, idx(c.in)), hi = Math.min(o.p.length - 1, idx(end) - 1);
+    for (const [a, b] of runs(lo, hi, (i) => o.p[i] >= level)) {
+      const s0 = o.start + a * o.step, s1 = o.start + (b + 1) * o.step;
+      if (s1 - s0 < shortest) continue;
+      const count: Record<string, number> = {};
+      for (let i = a; i <= b; i++) for (const r of o.why[i] ?? []) count[r] = (count[r] ?? 0) + 1;
+      const why = Object.entries(count).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([r]) => r);
+      const mean = o.p.slice(a, b + 1).reduce((x, y) => x + y, 0) / (b - a + 1);
+      const from = film_(s0), to = film_(s1);
+      const key = `learned:${c.id}:${s0.toFixed(1)}`;
+      if (ignored.has(key)) continue;
+      out.push({
+        key,
+        rule: "learned",
+        clip: c.id,
+        from,
+        to,
+        title: `你可能会删这 ${(s1 - s0).toFixed(0)} 秒（${Math.round(mean * 100)}%）`,
+        detail: `${fmt(from)}–${fmt(to)}。根据你以前的删改：${why.length ? why.join("、") : "这类画面你常删"}。`,
+        actions: [
+          {label: "删掉", run: (g, dd) => cutRange(g, dd, from, to)},
+          {label: "2× 加速", run: (g, dd) => speedRange(g, dd, from, to, 2)},
+        ],
+      });
+    }
+  }
+  return out;
 }

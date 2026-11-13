@@ -4,8 +4,8 @@ import Link from "next/link";
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {Timeline} from "@/components/editor/Timeline";
 import {FilmComposition, FilmProps} from "@/lib/film/FilmComposition";
-import {analysis, AnalysisState, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, saveFilm} from "@/lib/film/api";
-import {Habits, RULE_NAMES, Rule, Suggestion, speechOn, suggest} from "@/lib/film/suggest";
+import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, saveFilm} from "@/lib/film/api";
+import {Habits, RULE_NAMES, Rule, Suggestion, learned, speechOn, suggest} from "@/lib/film/suggest";
 import {Durations, Film, clips, filmLength, findClip, length, parseFilm, serializeFilm} from "@/lib/film/model";
 import {clipAt, linkLayers, remove, split, toggleMute, trim} from "@/lib/film/ops";
 
@@ -29,6 +29,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [habitStats, setHabitStats] = useState<Habits>({});
   const [ignored, setIgnored] = useState<Set<string>>(new Set());
   const [focus, setFocus] = useState<string | null>(null);
+  const [odds, setOdds] = useState<CutMap | null>(null);
 
   // ---------------------------------------------------------------- load
   useEffect(() => {
@@ -41,6 +42,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
       setProxy(await proxies(project));
       setFacts(await analysis(project));
       setHabitStats(await loadHabits());
+      cutmap(project).then(setOdds, () => setOdds(null));
       const log = await readLog(project);
       setIgnored(new Set(log.filter((e) => e.op === "suggestion").map((e) => String(e.key))));
       setStatus("");
@@ -62,8 +64,13 @@ export default function EditorPage({params}: {params: {project: string}}) {
   }, [facts?.job?.running, project]);
 
   const suggestions: Suggestion[] = useMemo(
-    () => (film && facts ? suggest(film, durations, facts.features, habitStats, ignored) : []),
-    [film, durations, facts, habitStats, ignored],
+    () =>
+      film && facts
+        ? [...(odds ? learned(film, durations, odds.clips, ignored) : []), ...suggest(film, durations, facts.features, habitStats, ignored)].sort(
+            (a, b) => a.from - b.from,
+          )
+        : [],
+    [film, durations, facts, habitStats, ignored, odds],
   );
 
   const total = useMemo(() => (film ? filmLength(film, durations) : 0), [film, durations]);
@@ -289,6 +296,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
               seek(sg.from);
             }}
             onDecide={decide}
+            odds={odds}
           />
           <div className="pt-4 leading-6 text-neutral-500">
             空格 播放/暂停 · S 在播放头切开
@@ -316,6 +324,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
             onSelect={setSelected}
             onTrim={doTrim}
             speech={(c) => speechOn(c, facts?.features[c.src], durations)}
+            odds={(c) => odds?.clips[c.id]}
             marks={suggestions.map((sg) => ({from: sg.from, to: sg.to, active: sg.key === focus}))}
           />
         </div>
@@ -348,6 +357,7 @@ function SuggestionPanel(p: {
   onAnalyse: () => void;
   onPick: (s: Suggestion) => void;
   onDecide: (s: Suggestion, action: number | null) => void;
+  odds: CutMap | null;
 }) {
   const job = p.facts?.job;
   const fmtT = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
@@ -367,6 +377,21 @@ function SuggestionPanel(p: {
         </div>
       )}
       {job?.error && <div className="mb-2 break-all text-red-400">分析出错：{job.error}</div>}
+      {p.odds?.model && (
+        <details className="mb-2 rounded bg-neutral-800/60 p-2 text-neutral-400">
+          <summary className="cursor-pointer text-neutral-200">学到的习惯（{p.odds.model.rounds.length} 轮，{Math.round(p.odds.model.seconds)} 秒）</summary>
+          <div className="mt-1 leading-5">
+            常删：{p.odds.model.toward_cut.map(([n]) => n).join("、")}
+            <br />
+            常留：{p.odds.model.toward_keep.map(([n]) => n).join("、")}
+            {p.odds.evaluation.map((e) => (
+              <div key={e.round} className="tabular-nums">
+                没见过的 {e.round.split(":").pop()}：命中 {Math.round(e.precision * 100)}% · 覆盖 {Math.round(e.recall * 100)}% · AUC {e.auc.toFixed(2)}
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
       <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-neutral-500">
         {(Object.keys(RULE_NAMES) as Rule[]).map((r) => {
           const h = p.habits[r];
