@@ -12,6 +12,8 @@ type Props = {
   onSeek: (t: number) => void;
   onSelect: (ids: string[]) => void;
   onTrim: (id: string, edge: "in" | "out", t: number) => void;
+  speech?: (c: Clip) => [number, number][]; // film-time spans where someone talks
+  marks?: {from: number; to: number; active: boolean}[]; // suggestions
 };
 
 const COLORS: Record<string, string> = {video: "#3b82f6", audio: "#10b981", iframe: "#f59e0b", img: "#a855f7"};
@@ -117,6 +119,14 @@ export function Timeline(p: Props) {
                         opacity: isMuted(c) && c.tag !== "iframe" ? 0.55 : 0.9,
                       }}
                     >
+                      {i === main &&
+                        p.speech?.(c).map(([a, b], k) => (
+                          <div
+                            key={k}
+                            className="pointer-events-none absolute bottom-0 h-1.5 rounded-sm bg-yellow-300/90"
+                            style={{left: (a - c.at) * p.pxPerSec, width: Math.max(1, (b - a) * p.pxPerSec)}}
+                          />
+                        ))}
                       <span className="whitespace-nowrap">
                         {c.speed !== 1 ? `${c.speed}× ` : ""}
                         {isMuted(c) ? "🔇 " : ""}
@@ -144,6 +154,13 @@ export function Timeline(p: Props) {
             </div>
           );
         })}
+        {p.marks?.map((m, k) => (
+          <div
+            key={k}
+            className={`pointer-events-none absolute top-6 h-1.5 rounded-sm ${m.active ? "bg-fuchsia-400" : "bg-fuchsia-400/40"}`}
+            style={{left: LABEL_W + m.from * p.pxPerSec, width: Math.max(2, (m.to - m.from) * p.pxPerSec)}}
+          />
+        ))}
         {drag && (
           <div className="pointer-events-none absolute top-0 h-full w-px bg-yellow-300" style={{left: LABEL_W + drag.t * p.pxPerSec}} />
         )}

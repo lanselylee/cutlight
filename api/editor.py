@@ -18,6 +18,11 @@ from pathlib import Path
 from fastapi import APIRouter, Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 
+try:
+    from api import analysis
+except ImportError:  # run from inside api/
+    import analysis  # type: ignore
+
 PROJECTS_ROOT = Path(os.environ.get("AICUT_PROJECTS", Path.home() / "Movies" / "OpenFilm" / "Projects"))
 HISTORY_DIR = ".film/aicut-history"
 PROXY_DIR = ".film/aicut-proxy"
@@ -149,6 +154,82 @@ def build_proxies(name: str) -> dict:
 
     threading.Thread(target=run, daemon=True).start()
     return {"job": job}
+
+
+# ---------------------------------------------------------------- analysis (speech + picture) for suggestions
+
+ANALYSIS_DIR = ".film/aicut-analysis"
+_analysis_jobs: dict[str, dict] = {}
+
+
+def analysis_path(p: Path, src: str) -> Path:
+    return p / ANALYSIS_DIR / (src.replace("/", "__") + ".json")
+
+
+@router.get("/{name}/analysis")
+def get_analysis(name: str) -> dict:
+    p = project_dir(name)
+    srcs = media_in((p / "film.html").read_text(encoding="utf-8"))
+    out = {}
+    for s in srcs:
+        f = analysis_path(p, s)
+        if f.is_file():
+            data = json.loads(f.read_text(encoding="utf-8"))
+            if data.get("version") == analysis.VERSION:
+                out[s] = data
+    return {"features": out, "missing": [s for s in srcs if s not in out], "job": _analysis_jobs.get(name)}
+
+
+@router.post("/{name}/analysis")
+def build_analysis(name: str) -> dict:
+    p = project_dir(name)
+    if _analysis_jobs.get(name, {}).get("running"):
+        return {"job": _analysis_jobs[name]}
+    todo = get_analysis(name)["missing"]
+    job = {"running": True, "done": 0, "total": len(todo), "current": None, "error": None}
+    _analysis_jobs[name] = job
+
+    def run() -> None:
+        try:
+            for s in todo:
+                job["current"] = s
+                data = analysis.analyse(inside(p, s), proxy_path(p, s))
+                f = analysis_path(p, s)
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+                job["done"] += 1
+        except Exception as e:
+            job["error"] = str(e)[-500:]
+        finally:
+            job["running"] = False
+            job["current"] = None
+
+    threading.Thread(target=run, daemon=True).start()
+    return {"job": job}
+
+
+@router.get("/{name}/log")
+def read_log(name: str) -> list[dict]:
+    f = project_dir(name) / ".film" / "aicut-log.jsonl"
+    return [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.is_file() else []
+
+
+@router.get("/habits")
+def habits() -> dict:
+    """Every suggestion taken or passed over, in every project: how often each rule was right."""
+    stats: dict[str, dict] = {}
+    if PROJECTS_ROOT.is_dir():
+        for f in PROJECTS_ROOT.glob("*/.film/aicut-log.jsonl"):
+            for line in f.read_text(encoding="utf-8").splitlines():
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                if e.get("op") != "suggestion":
+                    continue
+                s = stats.setdefault(e.get("rule", "?"), {"accepted": 0, "ignored": 0})
+                s["accepted" if e.get("accepted") else "ignored"] += 1
+    return stats
 
 
 app = FastAPI(title="AICUT editor API")

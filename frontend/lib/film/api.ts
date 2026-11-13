@@ -89,3 +89,23 @@ function pageDuration(url: string): Promise<number> {
     document.body.appendChild(f);
   });
 }
+
+export type AnalysisState = {
+  features: Record<string, import("./suggest").Features>;
+  missing: string[];
+  job: {running: boolean; done: number; total: number; current: string | null; error: string | null} | null;
+};
+
+export async function analysis(project: string, build = false): Promise<AnalysisState> {
+  const r = await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/analysis`, {method: build ? "POST" : "GET"});
+  await ok(r);
+  return build ? {...(await analysis(project)), ...(await r.json())} : r.json();
+}
+
+export async function readLog(project: string): Promise<Record<string, unknown>[]> {
+  return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/log`, {cache: "no-store"}))).json();
+}
+
+export async function habits(): Promise<import("./suggest").Habits> {
+  return (await ok(await fetch(`${EDITOR_API}/habits`, {cache: "no-store"}))).json();
+}

@@ -182,8 +182,9 @@ export function trim(f: Film, d: Durations, id: string, edge: "in" | "out", t: n
   const c = clips(f.tracks[mi]).find((x) => x.id === id);
   if (!c) return f;
   const len = length(c, d);
-  const local = Math.min(Math.max(t - c.at, 0), len);
   const full = d[c.src];
+  const room = full !== undefined ? (full - c.in) / c.speed : Infinity; // how far the end can be pulled out
+  const local = Math.min(Math.max(t - c.at, 0), room);
   let out: Film;
   if (edge === "out") {
     const newOut = r3(c.in + local * c.speed);
@@ -221,4 +222,45 @@ export function toggleMute(f: Film, id: string): Film {
 /** The main clip under film time t. */
 export function clipAt(f: Film, d: Durations, t: number): Clip | undefined {
   return clips(f.tracks[mainTrack(f)]).find((c) => c.at - EPS <= t && t < c.at + length(c, d) - EPS);
+}
+
+/** Set a main clip's speed. Sped-up clips are muted (their sound would chirp); attached layers keep their place. */
+export function setSpeed(f: Film, d: Durations, id: string, x: number): Film {
+  const c = f.tracks.flatMap(clips).find((k) => k.id === id);
+  if (!c || x <= 0) return f;
+  const ratio = c.speed / x;
+  const out = mapClips(f, (k) => {
+    if (k.id === id) {
+      let attrs = x === 1 ? k.attrs : set(k.attrs, "muted", null);
+      if (x === 1 && get(k.attrs, "muted") === null) attrs = set(attrs, "muted", undefined);
+      return {...k, speed: x, attrs};
+    }
+    const a = attachOf(k);
+    return a?.to === id ? withAttach(k, {to: id, offset: a.offset * ratio}) : k;
+  });
+  return reflow(out, d);
+}
+
+/** Cut film time [t0, t1) out of the main track (both ends inside one clip or at its edges). */
+export function cutRange(f: Film, d: Durations, t0: number, t1: number): Film {
+  const mid = isolate(f, d, t0, t1);
+  return mid ? remove(mid.film, d, [mid.id]) : f;
+}
+
+/** Play film time [t0, t1) at x times speed. */
+export function speedRange(f: Film, d: Durations, t0: number, t1: number, x: number): Film {
+  const mid = isolate(f, d, t0, t1);
+  return mid ? setSpeed(mid.film, d, mid.id, x) : f;
+}
+
+/** Split so that [t0, t1) is one main clip of its own; t1 is clamped to the end of the clip under t0. */
+function isolate(f: Film, d: Durations, t0: number, t1: number): {film: Film; id: string} | null {
+  const c = clipAt(f, d, t0 + EPS);
+  if (!c) return null;
+  const end = Math.min(t1, c.at + length(c, d));
+  if (end - t0 < 0.05) return null;
+  let g = split(f, d, c.id, t0);
+  const mid = clipAt(g, d, t0 + EPS)!;
+  g = split(g, d, mid.id, end);
+  return {film: g, id: clipAt(g, d, t0 + EPS)!.id};
 }

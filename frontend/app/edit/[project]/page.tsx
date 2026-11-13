@@ -4,7 +4,8 @@ import Link from "next/link";
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {Timeline} from "@/components/editor/Timeline";
 import {FilmComposition, FilmProps} from "@/lib/film/FilmComposition";
-import {fileUrl, logEdit, measure, proxies, ProxyState, readFilm, saveFilm} from "@/lib/film/api";
+import {analysis, AnalysisState, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, saveFilm} from "@/lib/film/api";
+import {Habits, RULE_NAMES, Rule, Suggestion, speechOn, suggest} from "@/lib/film/suggest";
 import {Durations, Film, clips, filmLength, findClip, length, parseFilm, serializeFilm} from "@/lib/film/model";
 import {clipAt, linkLayers, remove, split, toggleMute, trim} from "@/lib/film/ops";
 
@@ -24,6 +25,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [dirty, setDirty] = useState(false);
   const [status, setStatus] = useState("正在打开…");
   const player = useRef<PlayerRef>(null);
+  const [facts, setFacts] = useState<AnalysisState | null>(null);
+  const [habitStats, setHabitStats] = useState<Habits>({});
+  const [ignored, setIgnored] = useState<Set<string>>(new Set());
+  const [focus, setFocus] = useState<string | null>(null);
 
   // ---------------------------------------------------------------- load
   useEffect(() => {
@@ -34,6 +39,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
       setDurations(d);
       setFilm(linkLayers(f0, d));
       setProxy(await proxies(project));
+      setFacts(await analysis(project));
+      setHabitStats(await loadHabits());
+      const log = await readLog(project);
+      setIgnored(new Set(log.filter((e) => e.op === "suggestion").map((e) => String(e.key))));
       setStatus("");
     })().catch((e) => setStatus(`打不开：${e}`));
   }, [project]);
@@ -44,6 +53,18 @@ export default function EditorPage({params}: {params: {project: string}}) {
     const id = setInterval(async () => setProxy(await proxies(project)), 2000);
     return () => clearInterval(id);
   }, [proxy?.job?.running, project]);
+
+  // poll while the speech/picture analysis runs
+  useEffect(() => {
+    if (!facts?.job?.running) return;
+    const id = setInterval(async () => setFacts(await analysis(project)), 3000);
+    return () => clearInterval(id);
+  }, [facts?.job?.running, project]);
+
+  const suggestions: Suggestion[] = useMemo(
+    () => (film && facts ? suggest(film, durations, facts.features, habitStats, ignored) : []),
+    [film, durations, facts, habitStats, ignored],
+  );
 
   const total = useMemo(() => (film ? filmLength(film, durations) : 0), [film, durations]);
 
@@ -90,6 +111,17 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const doTrim = (id: string, edge: "in" | "out", t: number) => {
     if (!film) return;
     apply(trim(film, durations, id, edge, t), {op: "trim", edge, t, clip: describe(id)});
+  };
+  const decide = (sg: Suggestion, action: number | null) => {
+    if (!film) return;
+    const event = {op: "suggestion", key: sg.key, rule: sg.rule, accepted: action !== null, action: action !== null ? sg.actions[action].label : null, clip: describe(sg.clip), from: sg.from, to: sg.to};
+    if (action !== null) apply(sg.actions[action].run(film, durations), event);
+    else logEdit(project, event);
+    setIgnored((s) => new Set(s).add(sg.key));
+    setHabitStats((h) => {
+      const r = h[sg.rule] ?? {accepted: 0, ignored: 0};
+      return {...h, [sg.rule]: action !== null ? {...r, accepted: r.accepted + 1} : {...r, ignored: r.ignored + 1}};
+    });
   };
   const undo = () => {
     if (!past.length || !film) return;
@@ -231,7 +263,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
             </div>
           </div>
         </div>
-        <aside className="w-72 shrink-0 space-y-2 border-l border-neutral-800 p-3 text-xs text-neutral-300">
+        <aside className="w-80 shrink-0 space-y-2 overflow-y-auto border-l border-neutral-800 p-3 text-xs text-neutral-300">
           {sel ? (
             <>
               <div className="text-sm font-medium text-white">{sel.id}</div>
@@ -246,6 +278,18 @@ export default function EditorPage({params}: {params: {project: string}}) {
           ) : (
             <div className="text-neutral-500">{selected.length > 1 ? `已选 ${selected.length} 段` : "点时间线上的片段选中"}</div>
           )}
+          <SuggestionPanel
+            suggestions={suggestions}
+            facts={facts}
+            habits={habitStats}
+            focus={focus}
+            onAnalyse={async () => setFacts(await analysis(project, true))}
+            onPick={(sg) => {
+              setFocus(sg.key);
+              seek(sg.from);
+            }}
+            onDecide={decide}
+          />
           <div className="pt-4 leading-6 text-neutral-500">
             空格 播放/暂停 · S 在播放头切开
             <br />⌫ 删除并自动衔接 · M 静音
@@ -271,6 +315,8 @@ export default function EditorPage({params}: {params: {project: string}}) {
             onSeek={seek}
             onSelect={setSelected}
             onTrim={doTrim}
+            speech={(c) => speechOn(c, facts?.features[c.src], durations)}
+            marks={suggestions.map((sg) => ({from: sg.from, to: sg.to, active: sg.key === focus}))}
           />
         </div>
       )}
@@ -291,5 +337,86 @@ function ToolButton({label, hint, onClick, disabled}: {label: string; hint: stri
     >
       {label}
     </button>
+  );
+}
+
+function SuggestionPanel(p: {
+  suggestions: Suggestion[];
+  facts: AnalysisState | null;
+  habits: Habits;
+  focus: string | null;
+  onAnalyse: () => void;
+  onPick: (s: Suggestion) => void;
+  onDecide: (s: Suggestion, action: number | null) => void;
+}) {
+  const job = p.facts?.job;
+  const fmtT = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+  return (
+    <div className="border-t border-neutral-800 pt-3">
+      <div className="mb-2 flex items-center justify-between">
+        <span className="text-sm font-medium text-white">💡 建议 {p.suggestions.length ? `（${p.suggestions.length}）` : ""}</span>
+        {p.facts && p.facts.missing.length > 0 && !job?.running && (
+          <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={p.onAnalyse}>
+            分析语音和画面
+          </button>
+        )}
+      </div>
+      {job?.running && (
+        <div className="mb-2 text-neutral-400">
+          分析中 {job.done}/{job.total}：{job.current}
+        </div>
+      )}
+      {job?.error && <div className="mb-2 break-all text-red-400">分析出错：{job.error}</div>}
+      <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-neutral-500">
+        {(Object.keys(RULE_NAMES) as Rule[]).map((r) => {
+          const h = p.habits[r];
+          const n = h ? h.accepted + h.ignored : 0;
+          return (
+            <span key={r} title="接受次数 / 给出次数">
+              {RULE_NAMES[r]} {n ? `${h!.accepted}/${n}` : "–"}
+            </span>
+          );
+        })}
+      </div>
+      <div className="space-y-2">
+        {p.suggestions.map((s) => (
+          <div
+            key={s.key}
+            onClick={() => p.onPick(s)}
+            className={`cursor-pointer rounded border p-2 ${s.key === p.focus ? "border-fuchsia-400 bg-neutral-800" : "border-neutral-800 hover:bg-neutral-800/60"}`}
+          >
+            <div className="flex justify-between text-neutral-100">
+              <span>{s.title}</span>
+              <span className="tabular-nums text-neutral-500">{fmtT(s.from)}</span>
+            </div>
+            <div className="mt-1 leading-5 text-neutral-400">{s.detail}</div>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {s.actions.map((a, i) => (
+                <button
+                  key={i}
+                  className="rounded bg-fuchsia-700 px-2 py-0.5 text-white hover:bg-fuchsia-600"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    p.onDecide(s, i);
+                  }}
+                >
+                  {a.label}
+                </button>
+              ))}
+              <button
+                className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  p.onDecide(s, null);
+                }}
+              >
+                忽略
+              </button>
+            </div>
+          </div>
+        ))}
+        {p.facts && !p.facts.missing.length && !p.suggestions.length && <div className="text-neutral-500">没有建议了 👍</div>}
+      </div>
+    </div>
   );
 }
