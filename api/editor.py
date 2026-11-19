@@ -100,6 +100,138 @@ def append_log(name: str, event: dict = Body(...)) -> dict:
     return {"ok": True}
 
 
+# ---------------------------------------------------------------- notes (the person's tags and comments)
+
+NOTES = ".film/aicut-notes.json"
+
+
+@router.get("/{name}/notes")
+def read_notes(name: str) -> list[dict]:
+    f = project_dir(name) / NOTES
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else []
+
+
+@router.put("/{name}/notes")
+def write_notes(name: str, notes: list[dict] = Body(...)) -> dict:
+    """The whole list, written atomically; the AI reads it with `python3 -m api.notes <project>`."""
+    f = project_dir(name) / NOTES
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(notes, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, f)
+    return {"saved": len(notes)}
+
+
+# ---------------------------------------------------------------- export
+
+_export_jobs: dict[str, dict] = {}
+
+
+@router.post("/{name}/export")
+def start_export(name: str, opts: dict = Body(default={})) -> dict:
+    """Render the saved film.html to exports/<name>-<time>.mp4 in the background; poll GET for progress."""
+    try:
+        from api import export as X
+    except ImportError:
+        import export as X  # type: ignore
+    p = project_dir(name)
+    if _export_jobs.get(name, {}).get("running"):
+        return {"job": _export_jobs[name]}
+    job = {"running": True, "stage": "starting", "progress": 0.0, "out": None, "error": None, "started": time.time()}
+    _export_jobs[name] = job
+
+    def step(stage: str, x: float) -> None:
+        job["stage"], job["progress"] = stage, round(x, 3)
+
+    def run() -> None:
+        try:
+            out = X.export(p, preview=bool(opts.get("preview")), progress=step)
+            job["out"] = str(out.relative_to(p))
+        except Exception as e:
+            job["error"] = str(e)[-800:]
+        finally:
+            job["running"] = False
+            job["seconds"] = round(time.time() - job["started"])
+
+    threading.Thread(target=run, daemon=True).start()
+    return {"job": job}
+
+
+@router.get("/{name}/export")
+def export_status(name: str) -> dict:
+    project_dir(name)
+    return {"job": _export_jobs.get(name)}
+
+
+@router.post("/{name}/reveal")
+def reveal(name: str, path: str = Body(..., embed=True)) -> dict:
+    """Show an exported file in Finder."""
+    f = inside(project_dir(name), path)
+    if not f.is_file():
+        raise HTTPException(404, path)
+    subprocess.run(["open", "-R", str(f)], check=False)
+    return {"ok": True}
+
+
+# ---------------------------------------------------------------- sound: denoise, voice/music split
+
+try:
+    from api import audio as AU
+except ImportError:
+    import audio as AU  # type: ignore
+
+
+@router.post("/{name}/audio/clean")
+def audio_clean(name: str, req: dict = Body(...)) -> dict:
+    """A denoised copy of a whole source file; made once per mode and strength, then served from the cache."""
+    p = project_dir(name)
+    inside(p, req["src"])
+    try:
+        return {"path": AU.clean(p, req["src"], req.get("mode", "voice"), int(req.get("strength", 60)))}
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except RuntimeError as e:
+        raise HTTPException(500, str(e))
+
+
+_sep_jobs: dict[str, dict] = {}
+
+
+@router.get("/{name}/audio/separate")
+def audio_separated(name: str) -> dict:
+    p = project_dir(name)
+    srcs = media_in((p / "film.html").read_text(encoding="utf-8"))
+    ready = {s: r for s in srcs if (r := AU.separated(p, s))}
+    return {"ready": ready, "job": _sep_jobs.get(name)}
+
+
+@router.post("/{name}/audio/separate")
+def audio_separate(name: str, req: dict = Body(...)) -> dict:
+    p = project_dir(name)
+    if _sep_jobs.get(name, {}).get("running"):
+        return audio_separated(name)
+    todo = [s for s in req.get("srcs", []) if not AU.separated(p, inside(p, s) and s)]
+    job = {"running": True, "done": 0, "total": len(todo), "current": None, "error": None}
+    _sep_jobs[name] = job
+
+    def run() -> None:
+        try:
+            if todo and (why := AU.demucs_ready()):
+                raise RuntimeError(why)
+            for s in todo:
+                job["current"] = s
+                AU.separate(p, s)
+                job["done"] += 1
+        except Exception as e:
+            job["error"] = str(e)[-600:]
+        finally:
+            job["running"] = False
+            job["current"] = None
+
+    threading.Thread(target=run, daemon=True).start()
+    return audio_separated(name)
+
+
 # ---------------------------------------------------------------- proxies
 
 _jobs: dict[str, dict] = {}

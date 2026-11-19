@@ -15,6 +15,8 @@ type Props = {
   speech?: (c: Clip) => [number, number][]; // film-time spans where someone talks
   marks?: {from: number; to: number; active: boolean}[]; // suggestions
   odds?: (c: Clip) => {start: number; step: number; p: number[]} | undefined; // how likely each bit gets cut
+  notes?: {id: string; from: number; to: number; label: string; verdict: "good" | "bad" | null; active: boolean; done?: boolean}[];
+  onPickNote?: (id: string) => void;
 };
 
 /** A red strip whose strength is the chance of a cut, as one CSS gradient (no element per sample). */
@@ -34,11 +36,16 @@ const COLORS: Record<string, string> = {video: "#3b82f6", audio: "#10b981", ifra
 const ROW = 26;
 const MAIN_ROW = 46;
 const LABEL_W = 92;
+const NOTE_ROW = 22;
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 
+const FX_NAMES: Record<string, string> = {titles: "片名", doodles: "贴纸", sounds: "音效", opener: "片头音乐"};
+
 function trackName(f: Film, i: number, main: number): string {
   if (i === main) return "主轨";
+  const fx = get(f.tracks[i].attrs, "data-aicut-fx");
+  if (fx) return FX_NAMES[fx] ?? fx;
   const tag = get(f.tracks[i].attrs, "data-aicut") ?? get(f.tracks[i].attrs, "data-fx");
   return tag ? String(tag) : `轨道 ${i + 1}`;
 }
@@ -94,7 +101,7 @@ export function Timeline(p: Props) {
   return (
     <div
       ref={scroller}
-      className="relative select-none overflow-x-auto overflow-y-hidden bg-neutral-950 text-[11px] text-neutral-300"
+      className="relative h-full select-none overflow-auto bg-neutral-950 text-[11px] text-neutral-300"
       onMouseDown={(e) => {
         if (e.button === 0 && !(e.target as HTMLElement).dataset.edge) p.onSeek(timeAt(e.clientX));
       }}
@@ -107,6 +114,32 @@ export function Timeline(p: Props) {
               {fmt(t)}
             </div>
           ))}
+        </div>
+        {/* the person's notes */}
+        <div className="relative flex border-b border-neutral-900" style={{height: NOTE_ROW}}>
+          <div className="sticky left-0 z-10 flex w-[92px] shrink-0 items-center bg-neutral-950 px-2 text-amber-300/80">标注</div>
+          <div className="relative flex-1">
+            {p.notes?.map((n) => (
+              <div
+                key={n.id}
+                title={n.label}
+                onMouseDown={(e) => {
+                  e.stopPropagation();
+                  p.onPickNote?.(n.id);
+                }}
+                className={`absolute top-[3px] h-4 cursor-pointer overflow-hidden whitespace-nowrap rounded-sm px-1 text-[10px] leading-4 text-black ${
+                  n.active ? "ring-2 ring-white" : ""
+                } ${n.done ? "opacity-40" : ""}`}
+                style={{
+                  left: n.from * p.pxPerSec,
+                  width: Math.max(4, (n.to - n.from) * p.pxPerSec - 1),
+                  background: n.verdict === "bad" ? "#f87171" : n.verdict === "good" ? "#34d399" : "#fbbf24",
+                }}
+              >
+                {n.label}
+              </div>
+            ))}
+          </div>
         </div>
         {p.film.tracks.map((tr, i) => {
           const h = i === main ? MAIN_ROW : ROW;
@@ -178,8 +211,8 @@ export function Timeline(p: Props) {
         {p.marks?.map((m, k) => (
           <div
             key={k}
-            className={`pointer-events-none absolute top-6 h-1.5 rounded-sm ${m.active ? "bg-fuchsia-400" : "bg-fuchsia-400/40"}`}
-            style={{left: LABEL_W + m.from * p.pxPerSec, width: Math.max(2, (m.to - m.from) * p.pxPerSec)}}
+            className={`pointer-events-none absolute h-1.5 rounded-sm ${m.active ? "bg-fuchsia-400" : "bg-fuchsia-400/40"}`}
+            style={{top: 24 + NOTE_ROW, left: LABEL_W + m.from * p.pxPerSec, width: Math.max(2, (m.to - m.from) * p.pxPerSec)}}
           />
         ))}
         {drag && (

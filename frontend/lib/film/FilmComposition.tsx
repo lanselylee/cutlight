@@ -63,11 +63,23 @@ function FilmPage({src, tin, film}: {src: string; tin: number; film: Film}) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
 
+  const latest = useRef(0);
+  latest.current = tin + frame / fps;
   useEffect(() => {
     if (!ready) return;
     const w = ref.current?.contentWindow as (Window & {film?: {frame: (t: number) => unknown}}) | null;
     w?.film?.frame(tin + frame / fps);
   }, [frame, fps, tin, ready]);
+  // a page that finished loading while the player jumped can be left drawn at an older time; frame(t) is pure,
+  // so drawing the current time again now and then puts it right
+  useEffect(() => {
+    if (!ready) return;
+    const id = setInterval(() => {
+      const w = ref.current?.contentWindow as (Window & {film?: {frame: (t: number) => unknown}}) | null;
+      w?.film?.frame(latest.current);
+    }, 300);
+    return () => clearInterval(id);
+  }, [ready]);
 
   const onLoad = async () => {
     const w = ref.current?.contentWindow as (Window & {film?: {ready?: unknown}}) | null;

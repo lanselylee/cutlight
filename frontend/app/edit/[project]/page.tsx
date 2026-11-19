@@ -2,9 +2,13 @@
 import {Player, PlayerRef} from "@remotion/player";
 import Link from "next/link";
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
+import {NotesPanel} from "@/components/editor/Notes";
+import {MODES, SoundPanel} from "@/components/editor/Sound";
+import {kindVolume, replaceSound, restoreSound, setKindVolume, soundClips, soundOf} from "@/lib/film/audio";
 import {Timeline} from "@/components/editor/Timeline";
 import {FilmComposition, FilmProps} from "@/lib/film/FilmComposition";
-import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, saveFilm} from "@/lib/film/api";
+import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, readNotes, saveFilm, saveNotes, exportFilm, ExportJob, reveal, cleanAudio, CleanMode, separate, SeparateState} from "@/lib/film/api";
+import {Note, moveNote, newNote, timeOf} from "@/lib/film/notes";
 import {Habits, RULE_NAMES, Rule, Suggestion, learned, speechOn, suggest} from "@/lib/film/suggest";
 import {Durations, Film, clips, filmLength, findClip, length, parseFilm, serializeFilm} from "@/lib/film/model";
 import {clipAt, linkLayers, remove, split, toggleMute, trim} from "@/lib/film/ops";
@@ -22,6 +26,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [selected, setSelected] = useState<string[]>([]);
   const [playhead, setPlayhead] = useState(0);
   const [pxPerSec, setPxPerSec] = useState(10);
+  // layout: how tall the timeline is and how wide the side panel is (dragged by the person, remembered)
+  const [timelineH, setTimelineH] = useStored("aicut.timelineH", 300);
+  const [asideW, setAsideW] = useStored("aicut.asideW", 320);
+  const [asideOpen, setAsideOpen] = useStored("aicut.asideOpen", 1);
   const [dirty, setDirty] = useState(false);
   const [status, setStatus] = useState("正在打开…");
   const player = useRef<PlayerRef>(null);
@@ -30,6 +38,13 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [ignored, setIgnored] = useState<Set<string>>(new Set());
   const [focus, setFocus] = useState<string | null>(null);
   const [odds, setOdds] = useState<CutMap | null>(null);
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [draft, setDraft] = useState<Note | null>(null);
+  const [exporting, setExporting] = useState<ExportJob | null>(null);
+  const [cleanMode, setCleanMode] = useState<CleanMode>("voice");
+  const [strength, setStrength] = useState(60);
+  const [soundBusy, setSoundBusy] = useState<string | null>(null);
+  const [sep, setSep] = useState<SeparateState | null>(null);
 
   // ---------------------------------------------------------------- load
   useEffect(() => {
@@ -39,6 +54,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
       const d = await measure(project, open);
       setDurations(d);
       setFilm(linkLayers(f0, d));
+      setNotes(await readNotes(project).catch(() => []));
       setProxy(await proxies(project));
       setFacts(await analysis(project));
       setHabitStats(await loadHabits());
@@ -48,6 +64,26 @@ export default function EditorPage({params}: {params: {project: string}}) {
       setStatus("");
     })().catch((e) => setStatus(`打不开：${e}`));
   }, [project]);
+
+  // export: pick up a running one after a reload, and poll while it runs
+  useEffect(() => {
+    exportFilm(project).then(setExporting, () => null);
+  }, [project]);
+  useEffect(() => {
+    if (!exporting?.running) return;
+    const id = setInterval(async () => setExporting(await exportFilm(project)), 1500);
+    return () => clearInterval(id);
+  }, [exporting?.running, project]);
+
+  // voice/music separation: what is ready, and poll while it runs
+  useEffect(() => {
+    separate(project).then(setSep, () => setSep(null));
+  }, [project]);
+  useEffect(() => {
+    if (!sep?.job?.running) return;
+    const id = setInterval(async () => setSep(await separate(project)), 3000);
+    return () => clearInterval(id);
+  }, [sep?.job?.running, project]);
 
   // poll while proxies are being made
   useEffect(() => {
@@ -151,6 +187,107 @@ export default function EditorPage({params}: {params: {project: string}}) {
     setDirty(false);
     setStatus(`已保存（旧版本在 ${r.backup}）`);
   };
+  // ---------------------------------------------------------------- notes
+  const noteTimes = (n: Note): [number, number] => (film ? [timeOf(film, n.from), timeOf(film, n.to)] : [n.from.t, n.to.t]);
+  const storeNotes = async (next: Note[]) => {
+    setNotes(next);
+    try {
+      await saveNotes(project, next);
+    } catch (e) {
+      setStatus(`标注没存上：${e}`);
+    }
+  };
+  const startNote = () => {
+    if (!film) return;
+    const picked = selected.map((id) => findClip(film, id)).filter((c): c is NonNullable<typeof c> => !!c);
+    const [a, b] = picked.length
+      ? [Math.min(...picked.map((c) => c.at)), Math.max(...picked.map((c) => c.at + length(c, durations)))]
+      : [playhead, Math.min(total, playhead + 3)];
+    player.current?.pause();
+    setDraft(newNote(film, durations, a, b));
+  };
+  const saveNote = (n: Note) => {
+    const rest = notes.filter((x) => x.id !== n.id);
+    storeNotes([...rest, n].sort((x, y) => noteTimes(x)[0] - noteTimes(y)[0]));
+    setDraft(null);
+    setStatus("标注已保存");
+  };
+  const setNoteEnd = (edge: "from" | "to", t: number) => {
+    if (!film || !draft) return;
+    const [a, b] = noteTimes(draft);
+    setDraft(moveNote(film, durations, draft, edge === "from" ? t : a, edge === "to" ? t : b));
+  };
+  const pickNote = (n: Note) => {
+    seek(noteTimes(n)[0]);
+    setDraft(n);
+  };
+
+  // ---------------------------------------------------------------- sound
+  const applyClean = async (all: boolean) => {
+    if (!film) return;
+    const targets = soundClips(film, all ? undefined : selected);
+    if (!targets.length) return;
+    const label = MODES.find(([m]) => m === cleanMode)?.[1];
+    const srcs = [...new Set(targets.map((c) => c.src))];
+    try {
+      const files: Record<string, string> = {};
+      for (const [i, src] of srcs.entries()) {
+        setSoundBusy(`正在处理声音（${label} ${strength}）${srcs.length > 1 ? ` ${i + 1}/${srcs.length}` : ""}…`);
+        files[src] = await cleanAudio(project, src, cleanMode, strength);
+      }
+      const made = `${cleanMode}:${strength}`;
+      apply(replaceSound(film, durations, targets.map((c) => c.id), [{kind: "clean", files, volume: 1, made}]), {
+        op: "denoise", mode: cleanMode, strength, all, clips: targets.map((c) => c.id),
+      });
+      setStatus(`已${all ? "给全部片段" : `给 ${targets.length} 个片段`}降噪：${label} ${strength}`);
+    } catch (e) {
+      setStatus(`降噪失败：${e}`);
+    } finally {
+      setSoundBusy(null);
+    }
+  };
+  const restore = (all: boolean) => {
+    if (!film) return;
+    apply(restoreSound(film, durations, all ? undefined : selected), {op: "restore-sound", all, clips: all ? null : selected});
+  };
+  const startSeparate = async () => {
+    if (!film) return;
+    const srcs = [...new Set(soundClips(film).map((c) => c.src))];
+    try {
+      setSep(await separate(project, srcs));
+    } catch (e) {
+      setStatus(`分离失败：${e}`);
+    }
+  };
+  // once the split is ready, put it on every clip (voice at full, music at full; the person sets the levels)
+  useEffect(() => {
+    if (!film || !sep || sep.job?.running) return;
+    const ready = sep.ready;
+    const todo = soundClips(film).filter((c) => ready[c.src] && !soundOf(film, c.id).some((s) => s.kind === "voice"));
+    if (!todo.length || !sep.job || sep.job.done === 0) return;
+    const pick = (k: "voice" | "music") => Object.fromEntries(Object.entries(ready).map(([src, v]) => [src, v[k]]));
+    apply(replaceSound(film, durations, todo.map((c) => c.id), [
+      {kind: "voice", files: pick("voice"), volume: 1, made: "split"},
+      {kind: "music", files: pick("music"), volume: 1, made: "split"},
+    ]), {op: "separate", clips: todo.map((c) => c.id)});
+    setSep({...sep, job: null}); // applied once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sep?.job?.running, sep?.ready]);
+  const selSound = (() => {
+    if (!film || selected.length !== 1) return "原声";
+    const s = soundOf(film, selected[0]);
+    if (!s.length) return "原声";
+    if (s.some((x) => x.kind === "voice")) return "人声 / 音乐已分离";
+    const [m, k] = s[0].made.split(":");
+    return `降噪 · ${MODES.find(([x]) => x === m)?.[1] ?? m} ${k}`;
+  })();
+  const hasKind = (k: "voice" | "music") => !!film?.tracks.some((t) => t.attrs.some(([a, v]) => a === "data-aicut-audio" && v === k));
+
+  const startExport = async () => {
+    if (dirty) await save(); // the export renders the saved film
+    setExporting(await exportFilm(project, true));
+  };
+
   const seek = (t: number) => {
     setPlayhead(t);
     player.current?.seekTo(Math.round(t * FPS));
@@ -168,7 +305,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
   // ---------------------------------------------------------------- keys
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).tagName === "INPUT") return;
+      if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement).tagName)) return;
       const k = e.key.toLowerCase();
       if (k === " ") {
         e.preventDefault();
@@ -182,6 +319,13 @@ export default function EditorPage({params}: {params: {project: string}}) {
       } else if (k === "s") doSplit();
       else if (k === "backspace" || k === "delete") doDelete();
       else if (k === "m") doMute();
+      else if (k === "f") {
+        e.preventDefault();
+        player.current?.requestFullscreen();
+      } else if (k === "n") {
+        e.preventDefault();
+        startNote();
+      }
       else if (k === "arrowleft") seek(Math.max(0, playhead - (e.shiftKey ? 1 : 1 / FPS)));
       else if (k === "arrowright") seek(Math.min(total, playhead + (e.shiftKey ? 1 : 1 / FPS)));
       else if (k === "=" || k === "+") setPxPerSec((x) => Math.min(200, x * 1.5));
@@ -232,6 +376,21 @@ export default function EditorPage({params}: {params: {project: string}}) {
           <button className="rounded bg-blue-600 px-3 py-1 hover:bg-blue-500 disabled:opacity-40" disabled={!dirty} onClick={save}>
             保存
           </button>
+          {exporting?.running ? (
+            <span className="tabular-nums text-amber-300" title="导出在后台进行，可以继续看片">
+              导出中 · {STAGES[exporting.stage] ?? exporting.stage} {Math.round(exporting.progress * 100)}%
+            </span>
+          ) : (
+            <button className="rounded bg-emerald-600 px-3 py-1 hover:bg-emerald-500" onClick={startExport} title="按原片分辨率导出成片（会先保存）">
+              导出
+            </button>
+          )}
+          {exporting && !exporting.running && exporting.out && (
+            <button className="text-emerald-300 hover:underline" onClick={() => reveal(project, exporting.out!)}>
+              ✓ 已导出（{exporting.seconds}s）· 在访达中显示
+            </button>
+          )}
+          {exporting?.error && <span className="max-w-xs truncate text-red-400" title={exporting.error}>导出失败：{exporting.error}</span>}
         </div>
       </header>
 
@@ -248,6 +407,8 @@ export default function EditorPage({params}: {params: {project: string}}) {
               fps={FPS}
               style={{width: "100%", maxHeight: "100%", aspectRatio: `${film.width} / ${film.height}`}}
               acknowledgeRemotionLicense
+              allowFullscreen
+              doubleClickToFullscreen
             />
           )}
           <div className="mt-2 flex items-center gap-4 text-sm text-neutral-400">
@@ -255,6 +416,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
               <ToolButton label="✂ 切开" hint="S：在播放头处切开" onClick={doSplit} />
               <ToolButton label="🗑 删除" hint="⌫：删除选中的片段，后面自动接上" onClick={doDelete} disabled={!selected.length} />
               <ToolButton label="🔇 静音" hint="M" onClick={doMute} disabled={!selected.length} />
+              <ToolButton label="🏷 标注" hint="N：给选中的片段（或播放头起 3 秒）打标签、写意见" onClick={startNote} />
             </div>
             <button onClick={() => seek(Math.max(0, playhead - 5))}>◀◀</button>
             <button className="text-lg text-white" onClick={() => player.current?.toggle()}>
@@ -268,9 +430,17 @@ export default function EditorPage({params}: {params: {project: string}}) {
               <ToolButton label="－" hint="缩小时间线（-）" onClick={() => setPxPerSec((x) => Math.max(1, x / 1.5))} />
               <ToolButton label="＋" hint="放大时间线（+）" onClick={() => setPxPerSec((x) => Math.min(200, x * 1.5))} />
             </div>
+            <div className="ml-4 flex items-center gap-1">
+              <ToolButton label="⛶ 全屏" hint="F：全屏看（Esc 退出；双击画面也可以）" onClick={() => player.current?.requestFullscreen()} />
+              <ToolButton label={asideOpen ? "⇥ 收起侧栏" : "⇤ 侧栏"} hint="收起右边的面板，画面更大" onClick={() => setAsideOpen(asideOpen ? 0 : 1)} />
+            </div>
           </div>
         </div>
-        <aside className="w-80 shrink-0 space-y-2 overflow-y-auto border-l border-neutral-800 p-3 text-xs text-neutral-300">
+        {asideOpen ? <Splitter dir="x" onDrag={(dx) => setAsideW((w) => Math.min(720, Math.max(220, w - dx)))} /> : null}
+        <aside
+          className={`shrink-0 space-y-2 overflow-y-auto p-3 text-xs text-neutral-300 ${asideOpen ? "" : "hidden"}`}
+          style={{width: asideW}}
+        >
           {sel ? (
             <>
               <div className="text-sm font-medium text-white">{sel.id}</div>
@@ -285,6 +455,37 @@ export default function EditorPage({params}: {params: {project: string}}) {
           ) : (
             <div className="text-neutral-500">{selected.length > 1 ? `已选 ${selected.length} 段` : "点时间线上的片段选中"}</div>
           )}
+          <NotesPanel
+            notes={notes}
+            draft={draft}
+            times={noteTimes}
+            playhead={playhead}
+            onDraft={setDraft}
+            onSetEnd={setNoteEnd}
+            onSave={saveNote}
+            onDelete={(id) => {
+              storeNotes(notes.filter((n) => n.id !== id));
+              if (draft?.id === id) setDraft(null);
+            }}
+            onToggleDone={(id) => storeNotes(notes.map((n) => (n.id === id ? {...n, done: !n.done} : n)))}
+            onPick={pickNote}
+          />
+          <SoundPanel
+            mode={cleanMode}
+            strength={strength}
+            busy={soundBusy}
+            selected={film ? soundClips(film, selected).length : 0}
+            current={selSound}
+            sep={sep}
+            voiceVol={film && hasKind("voice") ? kindVolume(film, "voice") : null}
+            musicVol={film && hasKind("music") ? kindVolume(film, "music") : null}
+            onMode={setCleanMode}
+            onStrength={setStrength}
+            onApply={applyClean}
+            onRestore={restore}
+            onSeparate={startSeparate}
+            onVolume={(k, v) => film && apply(setKindVolume(film, k, v), {op: "volume", kind: k, volume: v})}
+          />
           <SuggestionPanel
             suggestions={suggestions}
             facts={facts}
@@ -299,6 +500,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
             odds={odds}
           />
           <div className="pt-4 leading-6 text-neutral-500">
+            N 标注（标签 + 意见，AI 直接读）
+            <br />
+            F 全屏 · 拖灰色分隔线调大小
+            <br />
             空格 播放/暂停 · S 在播放头切开
             <br />⌫ 删除并自动衔接 · M 静音
             <br />
@@ -312,7 +517,9 @@ export default function EditorPage({params}: {params: {project: string}}) {
       </div>
 
       {film && (
-        <div className="h-[38%] min-h-[220px] border-t border-neutral-800">
+        <>
+        <Splitter dir="y" onDrag={(dy) => setTimelineH((h) => Math.min(window.innerHeight - 200, Math.max(120, h - dy)))} />
+        <div className="shrink-0" style={{height: timelineH}}>
           <Timeline
             film={film}
             durations={durations}
@@ -326,10 +533,78 @@ export default function EditorPage({params}: {params: {project: string}}) {
             speech={(c) => speechOn(c, facts?.features[c.src], durations)}
             odds={(c) => odds?.clips[c.id]}
             marks={suggestions.map((sg) => ({from: sg.from, to: sg.to, active: sg.key === focus}))}
+            notes={[...notes.filter((n) => n.id !== draft?.id), ...(draft ? [draft] : [])].map((n) => {
+              const [a, b] = noteTimes(n);
+              return {id: n.id, from: a, to: b, verdict: n.verdict, done: n.done, active: n.id === draft?.id, label: [...n.tags, n.text].filter(Boolean).join(" · ") || "（新标注）"};
+            })}
+            onPickNote={(id) => {
+              const n = notes.find((x) => x.id === id);
+              if (n) pickNote(n);
+            }}
           />
         </div>
+        </>
       )}
     </div>
+  );
+}
+
+const STAGES: Record<string, string> = {
+  starting: "准备",
+  "cutting the pictures": "切画面",
+  "drawing titles and stickers": "画贴纸和片名",
+  "mixing the sound": "混音",
+  "putting it together": "合成",
+};
+
+/** Remembered between visits (localStorage), so the layout the person dragged to stays. */
+function useStored(key: string, initial: number): [number, (v: number | ((x: number) => number)) => void] {
+  const [v, setV] = useState(initial);
+  useEffect(() => {
+    try {
+      const s = localStorage.getItem(key);
+      if (s !== null && !Number.isNaN(Number(s))) setV(Number(s));
+    } catch {
+      /* private window: just do not remember */
+    }
+  }, [key]);
+  const set = (x: number | ((y: number) => number)) =>
+    setV((old) => {
+      const next = typeof x === "function" ? x(old) : x;
+      try {
+        localStorage.setItem(key, String(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  return [v, set];
+}
+
+/** A bar to drag: between the picture and the timeline (y), or the picture and the side panel (x). */
+function Splitter({dir, onDrag}: {dir: "x" | "y"; onDrag: (delta: number) => void}) {
+  const start = (e: React.MouseEvent) => {
+    e.preventDefault();
+    let last = dir === "x" ? e.clientX : e.clientY;
+    const move = (m: MouseEvent) => {
+      const now = dir === "x" ? m.clientX : m.clientY;
+      onDrag(now - last);
+      last = now;
+    };
+    const up = () => {
+      window.removeEventListener("mousemove", move);
+      document.body.style.cursor = "";
+    };
+    document.body.style.cursor = dir === "x" ? "col-resize" : "row-resize";
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up, {once: true});
+  };
+  return (
+    <div
+      onMouseDown={start}
+      title="拖动调整大小"
+      className={`shrink-0 bg-neutral-800 transition-colors hover:bg-amber-400 ${dir === "x" ? "w-1.5 cursor-col-resize" : "h-1.5 cursor-row-resize"}`}
+    />
   );
 }
 

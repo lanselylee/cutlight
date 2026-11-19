@@ -119,3 +119,66 @@ export type CutMap = {
 export async function cutmap(project: string): Promise<CutMap> {
   return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/cutmap`, {cache: "no-store"}))).json();
 }
+
+export async function readNotes(project: string): Promise<import("./notes").Note[]> {
+  return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/notes`, {cache: "no-store"}))).json();
+}
+
+export async function saveNotes(project: string, notes: import("./notes").Note[]): Promise<void> {
+  await ok(
+    await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/notes`, {
+      method: "PUT",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(notes),
+    }),
+  );
+}
+
+export type ExportJob = {running: boolean; stage: string; progress: number; out: string | null; error: string | null; seconds?: number};
+
+export async function exportFilm(project: string, start = false): Promise<ExportJob | null> {
+  const r = await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/export`, {
+    method: start ? "POST" : "GET",
+    headers: {"Content-Type": "application/json"},
+    body: start ? "{}" : undefined,
+  });
+  await ok(r);
+  return (await r.json()).job;
+}
+
+export async function reveal(project: string, path: string): Promise<void> {
+  await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/reveal`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({path}),
+  });
+}
+
+export type CleanMode = "voice" | "hiss" | "wind";
+
+/** A denoised copy of a whole source file (cached on the server by mode and strength); its project path. */
+export async function cleanAudio(project: string, src: string, mode: CleanMode, strength: number): Promise<string> {
+  const r = await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/audio/clean`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({src, mode, strength}),
+  });
+  await ok(r);
+  return (await r.json()).path;
+}
+
+export type SeparateState = {
+  ready: Record<string, {voice: string; music: string}>;
+  job: {running: boolean; done: number; total: number; current: string | null; error: string | null} | null;
+};
+
+/** Voice and music of source files, split apart (Demucs); POST starts it for the given files. */
+export async function separate(project: string, srcs?: string[]): Promise<SeparateState> {
+  const r = await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/audio/separate`, {
+    method: srcs ? "POST" : "GET",
+    headers: {"Content-Type": "application/json"},
+    body: srcs ? JSON.stringify({srcs}) : undefined,
+  });
+  await ok(r);
+  return r.json();
+}
