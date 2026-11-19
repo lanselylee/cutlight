@@ -1,0 +1,132 @@
+"use client";
+import {useEffect, useRef} from "react";
+import {Note, TAGS} from "@/lib/film/notes";
+
+const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+
+type Props = {
+  notes: Note[];
+  draft: Note | null; // the note being written or edited
+  times: (n: Note) => [number, number]; // where a note is on the film now
+  playhead: number;
+  onDraft: (n: Note | null) => void;
+  onSetEnd: (edge: "from" | "to", t: number) => void;
+  onSave: (n: Note) => void;
+  onDelete: (id: string) => void;
+  onToggleDone: (id: string) => void;
+  onPick: (n: Note) => void;
+};
+
+export function NotesPanel(p: Props) {
+  const text = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (p.draft && !p.draft.text) text.current?.focus();
+  }, [p.draft?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const d = p.draft;
+  const open = p.notes.filter((n) => !n.done).length;
+  return (
+    <div className="border-t border-neutral-800 pt-3">
+      <div className="mb-2 flex items-center justify-between">
+        <span className="text-sm font-medium text-white">🏷 标注 {p.notes.length ? `（${open} 条待处理）` : ""}</span>
+      </div>
+
+      {d && (
+        <div className="mb-3 space-y-2 rounded border border-amber-400/70 bg-neutral-800/70 p-2">
+          <div className="flex items-center gap-1 tabular-nums">
+            <span className="text-neutral-400">从</span>
+            <button className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600" title="起点设为播放头" onClick={() => p.onSetEnd("from", p.playhead)}>
+              {fmt(p.times(d)[0])}
+            </button>
+            <span className="text-neutral-400">到</span>
+            <button className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600" title="终点设为播放头" onClick={() => p.onSetEnd("to", p.playhead)}>
+              {fmt(p.times(d)[1])}
+            </button>
+            <span className="ml-1 text-neutral-500">（点时间 = 设为播放头）</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {TAGS.map((t) => {
+              const on = d.tags.includes(t);
+              return (
+                <button
+                  key={t}
+                  onClick={() => p.onDraft({...d, tags: on ? d.tags.filter((x) => x !== t) : [...d.tags, t]})}
+                  className={`rounded-full px-2 py-0.5 ${on ? "bg-amber-400 text-black" : "bg-neutral-700 hover:bg-neutral-600"}`}
+                >
+                  {t}
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex gap-1">
+            {([["good", "👍 好"], ["bad", "👎 不好"]] as const).map(([v, label]) => (
+              <button
+                key={v}
+                onClick={() => p.onDraft({...d, verdict: d.verdict === v ? null : v})}
+                className={`rounded px-2 py-0.5 ${d.verdict === v ? (v === "good" ? "bg-emerald-500 text-black" : "bg-red-500 text-white") : "bg-neutral-700 hover:bg-neutral-600"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <textarea
+            ref={text}
+            value={d.text}
+            onChange={(e) => p.onDraft({...d, text: e.target.value})}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) p.onSave(d);
+              if (e.key === "Escape") p.onDraft(null);
+            }}
+            rows={3}
+            placeholder="想怎么改？（⌘↩ 保存，Esc 取消）"
+            className="w-full resize-y rounded bg-neutral-900 p-1.5 text-neutral-100 outline-none ring-1 ring-neutral-700 focus:ring-amber-400"
+          />
+          {d.about.length > 0 && <div className="break-all text-neutral-500">这段里有：{d.about.slice(0, 8).join("、")}</div>}
+          <div className="flex gap-1">
+            <button className="rounded bg-amber-400 px-3 py-0.5 font-medium text-black hover:bg-amber-300" onClick={() => p.onSave(d)}>
+              保存标注
+            </button>
+            <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => p.onDraft(null)}>
+              取消
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="space-y-1.5">
+        {p.notes.map((n) => {
+          const [a, b] = p.times(n);
+          return (
+            <div
+              key={n.id}
+              onClick={() => p.onPick(n)}
+              className={`cursor-pointer rounded border p-1.5 ${n.id === d?.id ? "border-amber-400" : "border-neutral-800 hover:bg-neutral-800/60"} ${n.done ? "opacity-45" : ""}`}
+            >
+              <div className="flex items-center gap-1">
+                <span className="tabular-nums text-neutral-400">
+                  {fmt(a)}–{fmt(b)}
+                </span>
+                {n.verdict && <span>{n.verdict === "good" ? "👍" : "👎"}</span>}
+                {n.tags.map((t) => (
+                  <span key={t} className="rounded-full bg-amber-400/20 px-1.5 text-amber-300">
+                    {t}
+                  </span>
+                ))}
+                <span className="ml-auto flex gap-1 text-neutral-500">
+                  <button title={n.done ? "标为未处理" : "标为已处理"} className="hover:text-white" onClick={(e) => (e.stopPropagation(), p.onToggleDone(n.id))}>
+                    {n.done ? "↺" : "✓"}
+                  </button>
+                  <button title="删除" className="hover:text-red-400" onClick={(e) => (e.stopPropagation(), p.onDelete(n.id))}>
+                    ✕
+                  </button>
+                </span>
+              </div>
+              {n.text && <div className={`mt-0.5 leading-5 ${n.done ? "line-through" : "text-neutral-200"}`}>{n.text}</div>}
+            </div>
+          );
+        })}
+        {!p.notes.length && !d && <div className="text-neutral-500">按 N 或点「🏷 标注」：选中片段就标那几段，否则从播放头标 3 秒。</div>}
+      </div>
+    </div>
+  );
+}

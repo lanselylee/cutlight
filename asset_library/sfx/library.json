@@ -1,0 +1,116 @@
+{
+ "pop": {
+  "file": "soft-ui-pop.mp3",
+  "lead": 0.03,
+  "peak": -16,
+  "use": "a sticker or word pops in"
+ },
+ "pencil": {
+  "file": "quick-pencil-lines.mp3",
+  "lead": 0.3,
+  "peak": -20,
+  "use": "a doodle being drawn (arrow, ring)"
+ },
+ "chime": {
+  "file": "glassy-chime-shimmer.mp3",
+  "lead": 0.03,
+  "peak": -18,
+  "use": "sparkle, something lovely"
+ },
+ "end-chime": {
+  "file": "hopeful-resolved-chime.mp3",
+  "lead": 0.08,
+  "peak": -18,
+  "use": "an ending"
+ },
+ "whoosh": {
+  "file": "airy-paper-whoosh.mp3",
+  "lead": 0.25,
+  "peak": -18,
+  "use": "a light swish"
+ },
+ "swish": {
+  "file": "soft-paper-whoosh.mp3",
+  "lead": 0.08,
+  "peak": -18,
+  "use": "a short swish"
+ },
+ "gate": {
+  "file": "cinematic-gate-whoosh.mp3",
+  "lead": 0.14,
+  "peak": -14,
+  "use": "a cinematic pass-by on a cut"
+ },
+ "reverse": {
+  "file": "fast-reverse-corridor-whoosh.mp3",
+  "lead": 0.75,
+  "peak": -12,
+  "use": "a swell that lands on a hit"
+ },
+ "trailer-hit": {
+  "file": "cinematic-trailer-hit.mp3",
+  "lead": 0.22,
+  "peak": -6,
+  "use": "a title landing"
+ },
+ "sub-thud": {
+  "file": "deep-cinematic-sub-thud.mp3",
+  "lead": 0.03,
+  "peak": -10,
+  "use": "low impact, music drop"
+ },
+ "thud": {
+  "file": "body-drop-muted-thud.mp3",
+  "lead": 0.08,
+  "peak": -12,
+  "use": "a fall, a bump"
+ },
+ "punch": {
+  "file": "boxing-glove-hit.mp3",
+  "lead": 1.45,
+  "peak": -12,
+  "use": "a punch"
+ },
+ "swing-hit": {
+  "file": "fabric-whoosh-hit.mp3",
+  "lead": 0.62,
+  "peak": -12,
+  "use": "a swing that hits"
+ },
+ "projector": {
+  "file": "film-projector-start.mp3",
+  "lead": 0.0,
+  "peak": -20,
+  "use": "film start, retro"
+ },
+ "reel": {
+  "file": "film-splice-and-reel.mp3",
+  "lead": 0.0,
+  "peak": -20,
+  "use": "film reel, retro"
+ },
+ "wind": {
+  "file": "high-altitude-wind-drone.mp3",
+  "lead": 0.0,
+  "peak": -22,
+  "use": "cold wind bed"
+ },
+ "drips": {
+  "file": "cave-simmer-and-drips.mp3",
+  "lead": 0.0,
+  "peak": -22,
+  "use": "cave ambience"
+ },
+ "snow-crunch": {
+  "file": "snow-crunch.wav",
+  "lead": 0.02,
+  "peak": -12,
+  "use": "a footstep in snow (synthesised)"
+ },
+ "shutter": {
+  "file": "shutter.wav",
+  "lead": 0.0,
+  "peak": -14,
+  "use": "a camera click on a freeze frame (synthesised)"
+ }
+}
