@@ -31,6 +31,7 @@ export async function saveFilm(project: string, html: string): Promise<{backup: 
 
 export type ProxyState = {
   ready: Record<string, string>;
+  versions?: Record<string, number>; // proxy age, put on the URL so a rebuilt proxy is not served from the cache
   missing: string[];
   job: {running: boolean; done: number; total: number; current: string | null; error: string | null} | null;
 };
@@ -181,4 +182,111 @@ export async function separate(project: string, srcs?: string[]): Promise<Separa
   });
   await ok(r);
   return r.json();
+}
+
+// ---------------------------------------------------------------- 美颜
+
+export type BeautyParams = {slim: number; eyes: number; smooth: number; white: number; ref: number; circles: number; folds: number; fill: number; dehaze: number; clear: number};
+/** What 照参考图 learned from the person's photo pair: sizes after ÷ before (1 = unchanged). */
+export type BeautyRef = {cheek_width: number; jaw_width: number; eye_distance: number; eyes_to_chin: number};
+export type BeautyJob = {running: boolean; done: number; total: number; error: string | null; started: number; finished: number | null};
+export type BeautyState = {params: BeautyParams; applied: (BeautyParams & Record<string, unknown>) | null; job: BeautyJob | null; ref: BeautyRef | null};
+
+export async function beautyState(project: string): Promise<BeautyState> {
+  return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/beauty`, {cache: "no-store"}))).json();
+}
+
+/** A before | after still of the face at footage second t, with these sliders (nothing is saved). */
+export async function beautyPreview(project: string, t: number, params: BeautyParams): Promise<{url: string; face: boolean; gain: number}> {
+  const r = await ok(
+    await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/beauty/preview`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({t, ...params}),
+    }),
+  );
+  const j = await r.json();
+  return {url: `${fileUrl(project, j.path)}?v=${j.v}`, face: j.face, gain: j.gain};
+}
+
+/** Saves the sliders and redoes the whole footage in the background. */
+export async function beautyApply(project: string, params: BeautyParams): Promise<BeautyState> {
+  return (
+    await ok(
+      await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/beauty/apply`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(params),
+      }),
+    )
+  ).json();
+}
+
+/** 照参考图: the untouched photo and the person's retouched copy (data URLs); learns the face reshape between them.
+ *  Answers with the new state and a check still: original | retouched | the learned reshape on the original. */
+export async function beautyRef(project: string, orig: string, edited: string): Promise<BeautyState & {checkUrl: string}> {
+  const r = await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/beauty/ref`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({orig, edited}),
+  });
+  if (!r.ok) {
+    let msg = `${r.status}`;
+    try {
+      msg = (await r.json()).detail ?? msg;
+    } catch {}
+    throw new Error(msg);
+  }
+  const j = await r.json();
+  return {...j, checkUrl: `${fileUrl(project, j.check)}?v=${j.v}`};
+}
+
+// ---------------------------------------------------------------- 识别字幕
+
+export type CaptionLine = {id: string; from: number; to: number; text: string}; // footage seconds
+export type CaptionStyle = {key: string; name: string; font: string; weight?: number; fill: string; stroke?: string; strokeW?: number;
+  plate?: string; plateAlpha?: number; radius?: number; shadow?: boolean; track?: number};
+export type CaptionsState = {src: string | null; lines: CaptionLine[]; style: string; size: number; y: number; replace?: [string, string][];
+  fixed?: [string, string][]; styles: CaptionStyle[]; job: {running: boolean; error: string | null; started: number} | null};
+export type CaptionPage = CaptionLine & {page: string};
+
+const capUrl = (project: string, tail = "") => `${EDITOR_API}/${encodeURIComponent(project)}/captions${tail}`;
+
+export async function captionsState(project: string): Promise<CaptionsState> {
+  return (await ok(await fetch(capUrl(project), {cache: "no-store"}))).json();
+}
+
+/** Starts recognising the voice in the background (about half a minute); poll captionsState until job.running is false. */
+export async function captionsRecognize(project: string): Promise<CaptionsState> {
+  return (await ok(await fetch(capUrl(project, "/recognize"), {method: "POST"}))).json();
+}
+
+/** Saves lines / style / size / position and writes one page per line; the editor lays the pages on the film. */
+export async function captionsPages(
+  project: string,
+  body: Partial<Pick<CaptionsState, "lines" | "style" | "size" | "y" | "replace">>,
+): Promise<{src: string; pages: CaptionPage[]}> {
+  return (
+    await ok(await fetch(capUrl(project, "/pages"), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}))
+  ).json();
+}
+
+// ---------------------------------------------------------------- 文字 (a page's settings)
+
+export type PageSpec = Record<string, unknown> & {kind?: string; dur?: number};
+
+export async function pageSpec(project: string, src: string): Promise<{var: string; spec: PageSpec}> {
+  return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/page?src=${encodeURIComponent(src)}`, {cache: "no-store"}))).json();
+}
+
+export async function pageSave(project: string, src: string, spec: PageSpec): Promise<{v: number}> {
+  return (
+    await ok(
+      await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/page`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({src, spec}),
+      }),
+    )
+  ).json();
 }

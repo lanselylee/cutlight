@@ -89,6 +89,14 @@ export function NotesPanel(p: Props) {
             <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => p.onDraft(null)}>
               取消
             </button>
+            {p.notes.some((n) => n.id === d.id) && (
+              <button
+                className="ml-auto rounded bg-red-500/20 px-2 py-0.5 text-red-300 hover:bg-red-500 hover:text-white"
+                onClick={() => (p.onDelete(d.id), p.onDraft(null))}
+              >
+                🗑 删除这条
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -112,12 +120,12 @@ export function NotesPanel(p: Props) {
                     {t}
                   </span>
                 ))}
-                <span className="ml-auto flex gap-1 text-neutral-500">
-                  <button title={n.done ? "标为未处理" : "标为已处理"} className="hover:text-white" onClick={(e) => (e.stopPropagation(), p.onToggleDone(n.id))}>
-                    {n.done ? "↺" : "✓"}
+                <span className="ml-auto flex gap-1 text-neutral-300">
+                  <button title={n.done ? "标为未处理" : "标为已处理"} className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600 hover:text-white" onClick={(e) => (e.stopPropagation(), p.onToggleDone(n.id))}>
+                    {n.done ? "↺ 未处理" : "✓ 已处理"}
                   </button>
-                  <button title="删除" className="hover:text-red-400" onClick={(e) => (e.stopPropagation(), p.onDelete(n.id))}>
-                    ✕
+                  <button title="删除这条标注" className="rounded bg-neutral-700 px-1.5 hover:bg-red-500 hover:text-white" onClick={(e) => (e.stopPropagation(), p.onDelete(n.id))}>
+                    ✕ 删除
                   </button>
                 </span>
               </div>
@@ -125,7 +133,7 @@ export function NotesPanel(p: Props) {
             </div>
           );
         })}
-        {!p.notes.length && !d && <div className="text-neutral-500">按 N 或点「🏷 标注」：选中片段就标那几段，否则从播放头标 3 秒。</div>}
+        {!p.notes.length && !d && <div className="text-neutral-500">把播放头停在有问题的地方，按 N 或点「🏷 标注」：从那里标 3 秒，起止可以再调。</div>}
       </div>
     </div>
   );

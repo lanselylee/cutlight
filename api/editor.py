@@ -245,6 +245,16 @@ def proxy_path(p: Path, src: str) -> Path:
     return p / PROXY_DIR / (src.replace("/", "__") + ".mp4")
 
 
+def proxy_fresh(p: Path, src: str) -> bool:
+    """A proxy counts only if it is newer than its source: a source replaced in place (a beauty pass, a re-export)
+    must not keep playing its old picture."""
+    q = proxy_path(p, src)
+    try:
+        return q.is_file() and q.stat().st_mtime >= inside(p, src).stat().st_mtime
+    except (OSError, HTTPException):
+        return False
+
+
 def make_proxy(src: Path, dst: Path) -> None:
     """Small H.264 with a keyframe every 10 frames: cheap to decode and quick to seek, so cuts do not flash."""
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -260,8 +270,10 @@ def make_proxy(src: Path, dst: Path) -> None:
 def proxies(name: str) -> dict:
     p = project_dir(name)
     srcs = media_in((p / "film.html").read_text(encoding="utf-8"))
-    ready = {s: f"{PROXY_DIR}/{proxy_path(p, s).name}" for s in srcs if proxy_path(p, s).is_file()}
-    return {"ready": ready, "missing": [s for s in srcs if s not in ready], "job": _jobs.get(name)}
+    ready = {s: f"{PROXY_DIR}/{proxy_path(p, s).name}" for s in srcs if proxy_fresh(p, s)}
+    # the proxy's age, for the page to put on its URL: a rebuilt proxy (same name) must not come from the browser cache
+    versions = {s: int(proxy_path(p, s).stat().st_mtime) for s in ready}
+    return {"ready": ready, "versions": versions, "missing": [s for s in srcs if s not in ready], "job": _jobs.get(name)}
 
 
 @router.post("/{name}/proxies")
@@ -269,7 +281,7 @@ def build_proxies(name: str) -> dict:
     p = project_dir(name)
     if _jobs.get(name, {}).get("running"):
         return {"job": _jobs[name]}
-    todo = [s for s in media_in((p / "film.html").read_text(encoding="utf-8")) if not proxy_path(p, s).is_file()]
+    todo = [s for s in media_in((p / "film.html").read_text(encoding="utf-8")) if not proxy_fresh(p, s)]
     job = {"running": True, "done": 0, "total": len(todo), "current": None, "error": None}
     _jobs[name] = job
 
@@ -406,6 +418,215 @@ def cutmap(name: str) -> dict:
                   "toward_keep": [[habit_model.WHY[habit_model.USED[i]], round(float(m.w[i]), 2)] for i in order[::-1] if m.w[i] < 0]},
         "evaluation": habit_model.evaluate(rs),
     }
+
+
+
+# ---------------------------------------------------------------- 美颜: sliders, a still to judge them, the full pass
+
+try:
+    from api import beauty as BE
+except ImportError:
+    import beauty as BE  # type: ignore
+
+_beauty_jobs: dict[str, dict] = {}
+
+
+def _beauty_params(req: dict, p: Path) -> "BE.Params":
+    prm = BE.load_params(p)
+    for k in ("slim", "eyes", "smooth", "white", "ref", "circles", "folds", "fill", "dehaze", "clear"):
+        if k in req:
+            setattr(prm, k, float(min(100, max(0, float(req[k])))))
+    return prm
+
+
+@router.get("/{name}/beauty")
+def beauty_state(name: str) -> dict:
+    p = project_dir(name)
+    f = p / BE.SETTINGS
+    d = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    prm = BE.load_params(p)
+    ref = p / ".film" / "aicut-beauty-ref.json"
+    return {"params": {k: getattr(prm, k) for k in ("slim", "eyes", "smooth", "white", "ref", "circles", "folds", "fill", "dehaze", "clear")}, "applied": d.get("applied"),
+            "job": _beauty_jobs.get(name), "ref": json.loads(ref.read_text(encoding="utf-8")) if ref.is_file() else None}
+
+
+@router.post("/{name}/beauty/ref")
+def beauty_ref(name: str, req: dict = Body(...)) -> dict:
+    """照参考图: {orig, edited} as data URLs (the untouched photo and the person's retouched copy of it). Learns the
+    face reshape between them and keeps it for the 「照参考图」 slider; answers with the state plus a check image."""
+    import base64
+    try:
+        from api import beauty_ref as BR
+    except ImportError:
+        import beauty_ref as BR  # type: ignore
+    p = project_dir(name)
+    d = p / ".film" / "beauty-ref"
+    d.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for k in ("orig", "edited"):
+        url = str(req.get(k) or "")
+        if "," not in url:
+            raise HTTPException(400, f"缺少照片：{k}")
+        head, data = url.split(",", 1)
+        ext = ".png" if "png" in head else ".jpg"
+        f = d / f"{k}{ext}"
+        f.write_bytes(base64.b64decode(data))
+        paths.append(f)
+    try:
+        res = BR.fit(paths[0], paths[1])
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    BR.save(p, res, paths[0].relative_to(p), paths[1].relative_to(p))
+    BR.check_image(res, p / ".film" / "beauty-samples" / "ref-check.jpg")
+    return {**beauty_state(name), "check": ".film/beauty-samples/ref-check.jpg", "v": int(time.time() * 1000)}
+
+
+@router.post("/{name}/beauty/preview")
+def beauty_preview(name: str, req: dict = Body(...)) -> dict:
+    """Before | after of the face at footage second `t`, with the sliders as they are now (not saved)."""
+    p = project_dir(name)
+    prm = _beauty_params(req, p)
+    out = p / ".film" / "beauty-samples" / "preview.jpg"
+    try:
+        r = BE.preview(p, float(req["t"]), prm, out)
+    except Exception as e:  # a frame that cannot be read: say so in the panel
+        raise HTTPException(500, str(e)[-400:])
+    return {**r, "path": f".film/beauty-samples/preview.jpg", "v": int(time.time() * 1000)}
+
+
+@router.post("/{name}/beauty/apply")
+def beauty_apply(name: str, req: dict = Body(...)) -> dict:
+    """Saves the sliders and redoes the whole footage in the background (minutes); the page polls GET .../beauty."""
+    p = project_dir(name)
+    if _beauty_jobs.get(name, {}).get("running"):
+        return beauty_state(name)
+    prm = _beauty_params(req, p)
+    BE.save_params(p, prm)
+    job = {"running": True, "done": 0, "total": 0, "error": None, "started": time.time(), "finished": None}
+    _beauty_jobs[name] = job
+
+    def progress(n: int, total: int) -> None:
+        job["done"], job["total"] = n, total
+
+    def run() -> None:
+        try:
+            res = BE.run(p, prm, progress)
+            # the film plays the beauty copy: point any clip still on the original at it
+            orig = BE.original_of(p).relative_to(p).as_posix()
+            film = p / "film.html"
+            html = film.read_text(encoding="utf-8")
+            if f'src="{orig}"' in html:
+                film.write_text(html.replace(f'src="{orig}"', f'src="{res["out"]}"'), encoding="utf-8")
+        except Exception as e:
+            job["error"] = str(e)[-600:]
+        finally:
+            job["running"] = False
+            job["finished"] = time.time()
+
+    threading.Thread(target=run, daemon=True).start()
+    return beauty_state(name)
+
+
+# ---------------------------------------------------------------- 文字: a page's own settings (text, size, font, look)
+
+PAGE_SPEC = re.compile(r"<script>window\.([A-Z]+) = (\{.*?\});</script>", re.S)
+
+
+def _page_file(p: Path, src: str) -> Path:
+    f = (p / src).resolve()
+    if p.resolve() not in f.parents or f.suffix != ".html" or not f.is_file():
+        raise HTTPException(404, "no such page")
+    return f
+
+
+@router.get("/{name}/page")
+def page_spec(name: str, src: str) -> dict:
+    """The settings a page was written with (window.TITLE / SUB / ... = {...})."""
+    f = _page_file(project_dir(name), src)
+    m = PAGE_SPEC.search(f.read_text(encoding="utf-8"))
+    if not m:
+        raise HTTPException(400, "这个效果没有可改的设置")
+    return {"var": m.group(1), "spec": json.loads(m.group(2))}
+
+
+@router.post("/{name}/page")
+def page_save(name: str, req: dict = Body(...)) -> dict:
+    """{src, spec}: rewrites the page with new settings, and keeps them in .film/aicut-fx.json too (same id), so a
+    later rebuild of the effects does not undo them. Answers with a version for the editor to reload the page."""
+    p = project_dir(name)
+    f = _page_file(p, str(req["src"]))
+    html = f.read_text(encoding="utf-8")
+    m = PAGE_SPEC.search(html)
+    if not m:
+        raise HTTPException(400, "这个效果没有可改的设置")
+    spec = req["spec"]
+    body = json.dumps(spec, ensure_ascii=False)
+    f.write_text(html[:m.start()] + f"<script>window.{m.group(1)} = {body};</script>" + html[m.end():], encoding="utf-8")
+    plan = p / ".film" / "aicut-fx.json"
+    pid = f.stem
+    if plan.is_file() and f.parent.name == "fx":
+        d = json.loads(plan.read_text(encoding="utf-8"))
+        for e in d.get("titles", []):
+            if e.get("id") == pid:
+                for k, v in spec.items():
+                    if isinstance(v, str) and v.startswith("../"):
+                        continue  # paths in a page are from fx/; the plan keeps project paths
+                    e[k] = v
+        plan.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"ok": True, "v": int(time.time() * 1000)}
+
+
+# ---------------------------------------------------------------- 识别字幕 (speech → subtitle lines, 字幕样式 library)
+
+try:
+    from api import captions as CAP
+except ImportError:
+    import captions as CAP  # type: ignore
+
+_caption_jobs: dict[str, dict] = {}
+
+
+@router.get("/{name}/captions")
+def captions_state(name: str) -> dict:
+    p = project_dir(name)
+    return {**CAP.load(p), "styles": CAP.styles(), "job": _caption_jobs.get(name)}
+
+
+@router.post("/{name}/captions/recognize")
+def captions_recognize(name: str) -> dict:
+    """Recognise the voice in the background (about half a minute); the page polls GET .../captions."""
+    p = project_dir(name)
+    if _caption_jobs.get(name, {}).get("running"):
+        return captions_state(name)
+    job = {"running": True, "error": None, "started": time.time(), "finished": None}
+    _caption_jobs[name] = job
+
+    def run() -> None:
+        try:
+            CAP.recognize(p, fix=True, env=secrets())
+        except subprocess.CalledProcessError as e:
+            job["error"] = (e.stderr or str(e))[-600:]
+        except Exception as e:
+            job["error"] = str(e)[-600:]
+        finally:
+            job["running"] = False
+            job["finished"] = time.time()
+
+    threading.Thread(target=run, daemon=True).start()
+    return captions_state(name)
+
+
+@router.post("/{name}/captions/pages")
+def captions_pages(name: str, req: dict = Body(...)) -> dict:
+    """{lines?, style?, size?, y?, replace?}: saves them and writes one page per line; answers with the pages (footage
+    seconds) for the editor to lay on the film."""
+    p = project_dir(name)
+    d = CAP.load(p)
+    for k in ("lines", "style", "size", "y", "replace"):
+        if k in req:
+            d[k] = req[k]
+    CAP.save(p, d)
+    return {"src": d.get("src"), "pages": CAP.write_pages(p, d)}
 
 
 app = FastAPI(title="AICUT editor API")

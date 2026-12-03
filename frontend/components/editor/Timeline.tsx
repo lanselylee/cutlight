@@ -1,6 +1,7 @@
 "use client";
 import {MouseEvent as RMouseEvent, useEffect, useRef, useState} from "react";
 import {Clip, Durations, Film, clips, get, isMuted, length, mainTrack} from "@/lib/film/model";
+import type {Dest} from "@/lib/film/ops";
 
 type Props = {
   film: Film;
@@ -17,7 +18,11 @@ type Props = {
   odds?: (c: Clip) => {start: number; step: number; p: number[]} | undefined; // how likely each bit gets cut
   notes?: {id: string; from: number; to: number; label: string; verdict: "good" | "bad" | null; active: boolean; done?: boolean}[];
   onPickNote?: (id: string) => void;
+  /** a layer dragged to a new time and/or track (剪映-style: up/down finds or makes a track) */
+  onMoveClip?: (id: string, at: number, dest: Dest) => void;
 };
+
+type Move = {id: string; x0: number; y0: number; at0: number; len: number; from: number; tag: string; moved: boolean; at: number; dest: Dest | null};
 
 /** A red strip whose strength is the chance of a cut, as one CSS gradient (no element per sample). */
 function heat(c: Clip, o: {start: number; step: number; p: number[]}, len: number): string {
@@ -40,7 +45,7 @@ const NOTE_ROW = 22;
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 
-const FX_NAMES: Record<string, string> = {titles: "片名", doodles: "贴纸", sounds: "音效", opener: "片头音乐"};
+const FX_NAMES: Record<string, string> = {titles: "片名", doodles: "贴纸", sounds: "音效", opener: "片头音乐", music: "音乐", captions: "字幕"};
 
 function trackName(f: Film, i: number, main: number): string {
   if (i === main) return "主轨";
@@ -55,6 +60,7 @@ export function Timeline(p: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<{id: string; edge: "in" | "out"; t: number; x0: number; moved: boolean} | null>(null);
   const width = Math.max(p.total, 1) * p.pxPerSec + LABEL_W + 200;
+  const [mv, setMv] = useState<Move | null>(null);
 
   const timeAt = (clientX: number) => {
     const el = scroller.current!;
@@ -94,6 +100,76 @@ export function Timeline(p: Props) {
     p.onSeek(timeAt(e.clientX));
   };
 
+  // overlapping notes stack in lanes, so none hides another
+  const lanes: number[] = [];
+  const laneEnds: number[] = [];
+  for (const n of [...(p.notes ?? [])].sort((x, y) => x.from - y.from)) {
+    let k = laneEnds.findIndex((e) => e <= n.from + 1e-3);
+    if (k < 0) k = laneEnds.push(0) - 1;
+    laneEnds[k] = n.to;
+    lanes[p.notes!.indexOf(n)] = k;
+  }
+  const noteRow = Math.max(1, laneEnds.length) * (NOTE_ROW - 4) + 4;
+  const RULER = 24;
+  const rowH = (i: number) => (i === main ? MAIN_ROW : ROW);
+  const rowTop = (i: number) => RULER + noteRow + p.film.tracks.slice(0, i).reduce((a, _, k) => a + rowH(k), 0);
+
+  /** Where a pointer at this content y would drop a layer: onto a track (its middle), or a new track (near an edge). */
+  const destAt = (y: number, tag: string): Dest => {
+    const n = p.film.tracks.length;
+    if (y < rowTop(0) + rowH(0) * 0.25) return {newAt: 0};
+    for (let i = 0; i < n; i++) {
+      const top = rowTop(i), h = rowH(i);
+      if (y < top || y >= top + h) continue;
+      const r = (y - top) / h;
+      if (r < 0.25) return {newAt: i};
+      if (r > 0.75) return {newAt: i + 1};
+      return i === main ? {newAt: tag === "audio" ? main + 1 : main} : {track: i};
+    }
+    return {newAt: n};
+  };
+  const clampDest = (d: Dest, tag: string): Dest => {
+    // pictures (pages, images) must stay above the main track, or the footage would hide them
+    if (tag === "audio") return d;
+    if ("newAt" in d) return {newAt: Math.min(d.newAt, main)};
+    return d.track > main ? {newAt: main} : d;
+  };
+
+  useEffect(() => {
+    if (!mv) return;
+    const el = scroller.current!;
+    const move = (e: MouseEvent) =>
+      setMv((m) => {
+        if (!m) return m;
+        const dx = e.clientX - m.x0, dy = e.clientY - m.y0;
+        if (!m.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return m;
+        let at = Math.max(0, m.at0 + dx / p.pxPerSec);
+        const ph = p.playhead; // snap the start or the end to the playhead
+        if (Math.abs(at - ph) * p.pxPerSec < 6) at = ph;
+        else if (Math.abs(at + m.len - ph) * p.pxPerSec < 6) at = ph - m.len;
+        const y = e.clientY - el.getBoundingClientRect().top + el.scrollTop;
+        let dest = clampDest(destAt(y, m.tag), m.tag);
+        if ("track" in dest) {
+          // a track with something already there at that time: it will go on a new track, so show that
+          const busy = clips(p.film.tracks[dest.track]).some((o) => o.id !== m.id && o.at < at + m.len - 1e-3 && o.at + length(o, p.durations) > at + 1e-3);
+          if (busy) dest = {newAt: dest.track};
+        }
+        return {...m, moved: true, at, dest};
+      });
+    const up = () =>
+      setMv((m) => {
+        if (m?.moved && m.dest) {
+          const same = "track" in m.dest && m.dest.track === m.from && Math.abs(m.at - m.at0) < 1e-3;
+          if (!same) p.onMoveClip?.(m.id, m.at, m.dest);
+        }
+        return null;
+      });
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up, {once: true});
+    return () => window.removeEventListener("mousemove", move);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mv?.id]);
+
   const ticks: number[] = [];
   const step = p.pxPerSec > 40 ? 1 : p.pxPerSec > 12 ? 5 : p.pxPerSec > 4 ? 10 : 30;
   for (let t = 0; t <= p.total + step; t += step) ticks.push(t);
@@ -116,10 +192,10 @@ export function Timeline(p: Props) {
           ))}
         </div>
         {/* the person's notes */}
-        <div className="relative flex border-b border-neutral-900" style={{height: NOTE_ROW}}>
+        <div className="relative flex border-b border-neutral-900" style={{height: noteRow}}>
           <div className="sticky left-0 z-10 flex w-[92px] shrink-0 items-center bg-neutral-950 px-2 text-amber-300/80">标注</div>
           <div className="relative flex-1">
-            {p.notes?.map((n) => (
+            {p.notes?.map((n, ni) => (
               <div
                 key={n.id}
                 title={n.label}
@@ -127,11 +203,12 @@ export function Timeline(p: Props) {
                   e.stopPropagation();
                   p.onPickNote?.(n.id);
                 }}
-                className={`absolute top-[3px] h-4 cursor-pointer overflow-hidden whitespace-nowrap rounded-sm px-1 text-[10px] leading-4 text-black ${
+                className={`absolute h-4 cursor-pointer overflow-hidden whitespace-nowrap rounded-sm px-1 text-[10px] leading-4 text-black ${
                   n.active ? "ring-2 ring-white" : ""
                 } ${n.done ? "opacity-40" : ""}`}
                 style={{
                   left: n.from * p.pxPerSec,
+                  top: 3 + (lanes[ni] ?? 0) * (NOTE_ROW - 4),
                   width: Math.max(4, (n.to - n.from) * p.pxPerSec - 1),
                   background: n.verdict === "bad" ? "#f87171" : n.verdict === "good" ? "#34d399" : "#fbbf24",
                 }}
@@ -156,14 +233,19 @@ export function Timeline(p: Props) {
                     <div
                       key={c.id}
                       title={`${c.id}  ${fmt(c.at)}–${fmt(c.at + len)}  ${c.src}`}
-                      onMouseDown={(e) => clickClip(e, c)}
+                      onMouseDown={(e) => {
+                        clickClip(e, c);
+                        if (i !== main && p.onMoveClip && e.button === 0 && !e.shiftKey && !e.metaKey)
+                          setMv({id: c.id, x0: e.clientX, y0: e.clientY, at0: c.at, len, from: i, tag: c.tag, moved: false, at: c.at, dest: null});
+                      }}
                       className={`absolute top-[3px] overflow-hidden rounded-sm px-1 leading-5 text-white ${sel ? "ring-2 ring-white" : ""}`}
                       style={{
                         left: c.at * p.pxPerSec,
                         width: Math.max(2, len * p.pxPerSec - 1),
                         height: h - 6,
                         background: COLORS[c.tag],
-                        opacity: isMuted(c) && c.tag !== "iframe" ? 0.55 : 0.9,
+                        opacity: mv?.moved && mv.id === c.id ? 0.35 : isMuted(c) && c.tag !== "iframe" ? 0.55 : 0.9,
+                        cursor: i !== main && p.onMoveClip ? "grab" : undefined,
                       }}
                     >
                       {i === main &&
@@ -212,9 +294,27 @@ export function Timeline(p: Props) {
           <div
             key={k}
             className={`pointer-events-none absolute h-1.5 rounded-sm ${m.active ? "bg-fuchsia-400" : "bg-fuchsia-400/40"}`}
-            style={{top: 24 + NOTE_ROW, left: LABEL_W + m.from * p.pxPerSec, width: Math.max(2, (m.to - m.from) * p.pxPerSec)}}
+            style={{top: 24 + noteRow, left: LABEL_W + m.from * p.pxPerSec, width: Math.max(2, (m.to - m.from) * p.pxPerSec)}}
           />
         ))}
+        {mv?.moved && mv.dest && (
+          "track" in mv.dest ? (
+            <div
+              className="pointer-events-none absolute z-20 rounded-sm border-2 border-dashed border-white bg-white/20"
+              style={{left: LABEL_W + mv.at * p.pxPerSec, top: rowTop(mv.dest.track) + 3, width: Math.max(4, mv.len * p.pxPerSec), height: rowH(mv.dest.track) - 6}}
+            />
+          ) : (
+            <div className="pointer-events-none absolute z-20" style={{left: 0, top: rowTop(mv.dest.newAt) - 2, width: "100%"}}>
+              <div className="h-1 bg-pink-400" />
+              <div
+                className="absolute -top-2 rounded-sm border-2 border-dashed border-pink-300 bg-pink-400/30 px-1 text-[10px] text-white"
+                style={{left: LABEL_W + mv.at * p.pxPerSec, width: Math.max(40, mv.len * p.pxPerSec), height: 18}}
+              >
+                新轨道
+              </div>
+            </div>
+          )
+        )}
         {drag && (
           <div className="pointer-events-none absolute top-0 h-full w-px bg-yellow-300" style={{left: LABEL_W + drag.t * p.pxPerSec}} />
         )}

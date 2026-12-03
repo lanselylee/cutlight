@@ -166,6 +166,18 @@ def serve(project: Path):
     return srv
 
 
+def rgba(png: Path) -> None:
+    """Chrome saves a frame with no colour in it (a page still fully transparent, or only white) as grey+alpha. The
+    overlay then reads every later, coloured frame of that page in the grey layout — the picture turns grey and its
+    rows double up — so every frame is made 8-bit RGBA, all alike."""
+    from PIL import Image
+    with Image.open(png) as im:
+        if im.mode == "RGBA":
+            return
+        im = im.convert("RGBA")
+    im.save(png)
+
+
 def page_frames(project: Path, pieces: list[Piece], f: F.Film, o: Out, work: Path, step: Callable[[str, float], None]) -> list[tuple[Piece, Path, int, int]]:
     """Each page piece drawn to a PNG sequence of the area it draws in: (piece, folder, x, y) in output pixels."""
     from playwright.sync_api import sync_playwright
@@ -187,6 +199,7 @@ def page_frames(project: Path, pieces: list[Piece], f: F.Film, o: Out, work: Pat
             page.goto(root + quote(p.clip.src))  # over http: Chrome will not load a page's fonts from file://
             page.wait_for_function("() => window.film !== undefined", timeout=15000)
             page.evaluate("async () => { const r = window.film.ready; await (typeof r === 'function' ? r() : r); }")
+            page.evaluate("c => { window.film.clip = c; }", {"from": p.clip.tin, "to": p.clip.tout})  # its stretch of the page's clock
             box = page.evaluate("() => window.film.box || null") or [0, 0, f.width, f.height]
             opaque = bool(page.evaluate("() => !!window.film.opaque"))  # covers its box: no alpha needed
             bx, by, bw, bh = [float(v) for v in box]
@@ -202,11 +215,17 @@ def page_frames(project: Path, pieces: list[Piece], f: F.Film, o: Out, work: Pat
                 else:
                     page.screenshot(path=str(folder / f"{j:05d}.png"), clip={"x": bx, "y": by, "width": bw, "height": bh},
                                     omit_background=True, animations="disabled", caret="hide", scale="device")
+                    rgba(folder / f"{j:05d}.png")
                 done += 1
                 if j % 10 == 0:
                     step("drawing titles and stickers", done / total)
             page.close()
-            out.append((p, folder, round(bx * k), round(by * k)))
+            # where the person dragged the drawing in the editor (data-move="dx,dy", film pixels)
+            try:
+                mx, my = (float(v) for v in (p.clip.attrs.get("data-move") or "0,0").split(","))
+            except ValueError:
+                mx, my = 0.0, 0.0
+            out.append((p, folder, round((bx + mx) * k), round((by + my) * k)))
         browser.close()
     server.shutdown()
     return out
@@ -236,12 +255,27 @@ def atempo(speed: float) -> str:
 def mix(project: Path, pieces: list[Piece], total: float, work: Path, d: dict[str, float]) -> Path:
     """Every audible clip at its place and level, summed; returns a wav as long as the film window."""
     inputs, chains, labels = [], [], []
+    # a video's sound is decoded once to a plain wav and every clip reads from that: opening a 4K video once per clip
+    # (60+ times for a cut vlog) and seeking in each made one ffmpeg run take over half an hour
+    sound_of: dict[str, Path] = {}
+
+    def source(src: str) -> Path:
+        if src not in sound_of:
+            if Path(src).suffix.lower() in (".mov", ".mp4", ".m4v", ".mkv", ".webm"):
+                wav = work / f"sound-{len(sound_of):02d}.wav"
+                run(["ffmpeg", "-v", "error", "-y", "-i", str(project / src), "-map", "0:a:0", "-vn", "-ac", "2", "-ar", "48000",
+                     "-c:a", "pcm_s16le", str(wav)])
+                sound_of[src] = wav
+            else:
+                sound_of[src] = project / src
+        return sound_of[src]
+
     for p in pieces:
         c = p.clip
         if c.tag not in ("video", "audio") or c.volume <= 0 or not has_audio(project, c.src):
             continue
         k = len(inputs) // 6  # input index (each input takes 6 argv entries)
-        inputs += ["-ss", f"{p.tin:.4f}", "-t", f"{p.len * c.speed + 0.05:.4f}", "-i", str(project / c.src)]
+        inputs += ["-ss", f"{p.tin:.4f}", "-t", f"{p.len * c.speed + 0.05:.4f}", "-i", str(source(c.src))]
         fi, fo = c.fade()
         local0 = p.tin - c.tin  # seconds of the clip already gone at the window start (file time)
         L = p.len
@@ -321,7 +355,9 @@ def export(project: Path, out: Path | None = None, t0: float = 0.0, t1: float | 
         else:
             fold, x, y = what
             ext = "jpg" if (fold / "00000.jpg").is_file() else "png"
-            inputs += ["-framerate", str(FPS), "-i", str(fold / f"%05d.{ext}")]
+            # a page's PNGs switch between rgb24 and rgba as it fades; without this ffmpeg rebuilds the graph mid-film
+            # and every layer above loses its place (setpts restarts), so titles over it vanish
+            inputs += ["-reinit_filter", "0", "-framerate", str(FPS), "-i", str(fold / f"%05d.{ext}")]
         graph.append(f"[{n}:v]setpts=PTS-STARTPTS+{frames(p.at) / FPS:.4f}/TB[l{n}]")
         graph.append(f"[{cur}][l{n}]overlay=x={x}:y={y}:eof_action=pass:format=auto[v{n}]")
         cur = f"v{n}"

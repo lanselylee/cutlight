@@ -112,5 +112,125 @@
   "lead": 0.0,
   "peak": -14,
   "use": "a camera click on a freeze frame (synthesised)"
+ },
+ "scratch": {
+  "file": "record-scratch-pop-556604.mp3",
+  "lead": 1.75,
+  "peak": -12,
+  "use": "music stops dead: a record scratch"
+ },
+ "gasp": {
+  "file": "horrified-gasp-fa3f94.mp3",
+  "lead": 0.05,
+  "peak": -14,
+  "use": "a horrified gasp, shock"
+ },
+ "register": {
+  "file": "cash-register-tally-5529ea.mp3",
+  "lead": 0.1,
+  "peak": -12,
+  "use": "a price, a bargain: cash register"
+ },
+ "ka-ching": {
+  "file": "cash-register-ping-bfa432.mp3",
+  "lead": 0.08,
+  "peak": -12,
+  "use": "a short cash register ping"
+ },
+ "jewel": {
+  "file": "jewel-glint-shimmer-4f3d52.mp3",
+  "lead": 0.04,
+  "peak": -18,
+  "use": "jewellery glinting"
+ },
+ "knock": {
+  "file": "deadpan-woodblock-knock-261973.mp3",
+  "lead": 0.03,
+  "peak": -12,
+  "use": "a deadpan beat, a sudden realisation"
+ },
+ "deflate": {
+  "file": "balloon-deflating-whoosh-461747.mp3",
+  "lead": 0.55,
+  "peak": -14,
+  "use": "a let-down, energy running out"
+ },
+ "yawn": {
+  "file": "soft-breathy-yawn-63fb28.mp3",
+  "lead": 0.1,
+  "peak": -16,
+  "use": "sleepy"
+ },
+ "wobble": {
+  "file": "jelly-impact-wobble-c461e6.mp3",
+  "lead": 0.03,
+  "peak": -12,
+  "use": "something floppy, a comic bump"
+ },
+ "slap": {
+  "file": "cartoon-sticker-slap-b8760c.mp3",
+  "lead": 0.1,
+  "peak": -12,
+  "use": "a telop stamped on"
+ },
+ "bell-twice": {
+  "file": "closing-bell-twice-ae8513.mp3",
+  "lead": 0.05,
+  "peak": -16,
+  "use": "a closing ding-ding, good night"
+ },
+ "cymbal": {
+  "file": "comic-cymbal-thud-5c6a46.mp3",
+  "lead": 0.03,
+  "peak": -10,
+  "use": "a variety-show title hit (ジャン)"
+ },
+ "dread": {
+  "file": "dark-strings-swell-ea901a.mp3",
+  "lead": 1.6,
+  "peak": -16,
+  "use": "a horror swell landing on a reveal"
+ },
+ "boom": {
+  "file": "sub-bass-boom-reveal-874e2a.mp3",
+  "lead": 0.2,
+  "peak": -10,
+  "use": "a low boom under a reveal"
+ },
+ "pop-sparkle": {
+  "file": "cute-pop-with-sparkle-142022.mp3",
+  "lead": 0.1,
+  "peak": -16,
+  "use": "a cute pop with sparkle"
+ },
+ "slide-cymbal": {
+  "file": "slapstick-cymbal-slide-55835a.mp3",
+  "lead": 0.03,
+  "peak": -14,
+  "use": "slapstick crash"
+ },
+ "bell-soft": {
+  "file": "soft-bell-ding-2d7589.mp3",
+  "lead": 0.03,
+  "peak": -22,
+  "use": "a gentle ding as a label appears"
+ },
+ "golden-bell": {
+  "file": "warm-golden-bell-chime-364500.mp3",
+  "lead": 0.08,
+  "peak": -16,
+  "use": "a warm title chime"
+ },
+ "bubbles": {
+  "file": "two-cute-bubble-pops-2fcb64.mp3",
+  "lead": 0.4,
+  "peak": -18,
+  "use": "cute soft pops"
+ },
+ "pillow": {
+  "file": "soft-pillow-boing-6ece95.mp3",
+  "lead": 0.03,
+  "peak": -16,
+  "use": "a soft comic boing"
  }
 }

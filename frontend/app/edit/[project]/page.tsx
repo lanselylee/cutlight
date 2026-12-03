@@ -2,16 +2,20 @@
 import {Player, PlayerRef} from "@remotion/player";
 import Link from "next/link";
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
+import {BeautyPanel} from "@/components/editor/Beauty";
+import {CaptionsPanel} from "@/components/editor/Captions";
+import {TextInspector} from "@/components/editor/TextInspector";
 import {NotesPanel} from "@/components/editor/Notes";
 import {MODES, SoundPanel} from "@/components/editor/Sound";
 import {kindVolume, replaceSound, restoreSound, setKindVolume, soundClips, soundOf} from "@/lib/film/audio";
 import {Timeline} from "@/components/editor/Timeline";
 import {FilmComposition, FilmProps} from "@/lib/film/FilmComposition";
 import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, readNotes, saveFilm, saveNotes, exportFilm, ExportJob, reveal, cleanAudio, CleanMode, separate, SeparateState} from "@/lib/film/api";
-import {Note, moveNote, newNote, timeOf} from "@/lib/film/notes";
+import {Note, anchorAt, moveNote, newNote, timeOf} from "@/lib/film/notes";
 import {Habits, RULE_NAMES, Rule, Suggestion, learned, speechOn, suggest} from "@/lib/film/suggest";
-import {Durations, Film, clips, filmLength, findClip, length, parseFilm, serializeFilm} from "@/lib/film/model";
-import {clipAt, linkLayers, remove, split, toggleMute, trim} from "@/lib/film/ops";
+import {Durations, Film, clips, filmLength, findClip, length, mainTrack, parseFilm, serializeFilm} from "@/lib/film/model";
+import {captionTrack, clipAt, linkLayers, moveClip, moveLayer, remove, setCaptions, split, splitLayer, toggleMute, trim} from "@/lib/film/ops";
+import {StageSelect} from "@/components/editor/StageSelect";
 
 const FPS = 30;
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
@@ -111,13 +115,15 @@ export default function EditorPage({params}: {params: {project: string}}) {
 
   const total = useMemo(() => (film ? filmLength(film, durations) : 0), [film, durations]);
 
+  const [pageVer, setPageVer] = useState<Record<string, number>>({}); // pages rewritten by 文字: reload them
   const props: FilmProps | null = useMemo(() => {
     if (!film) return null;
     const urls: Record<string, string> = {};
-    for (const [src, path] of Object.entries(proxy?.ready ?? {})) urls[src] = fileUrl(project, path);
+    for (const [src, v] of Object.entries(pageVer)) urls[src] = `${fileUrl(project, src)}?v=${v}`;
+    for (const [src, path] of Object.entries(proxy?.ready ?? {})) urls[src] = `${fileUrl(project, path)}?v=${proxy?.versions?.[src] ?? 0}`;
     const css = film.head.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? "";
     return {film, durations, urls, base: fileUrl(project, ""), css};
-  }, [film, durations, proxy?.ready, project]);
+  }, [film, durations, proxy?.ready, project, pageVer]);
 
   // ---------------------------------------------------------------- editing
   const apply = useCallback(
@@ -139,6 +145,16 @@ export default function EditorPage({params}: {params: {project: string}}) {
 
   const doSplit = () => {
     if (!film) return;
+    // a selected layer (badge, sticker, music) under the playhead is cut itself; otherwise the main clip there
+    const mi = mainTrack(film);
+    const layer = selected
+      .map((id) => findClip(film, id))
+      .find((c) => c && c.at < playhead && playhead < c.at + length(c, durations) && !clips(film.tracks[mi]).some((m) => m.id === c.id));
+    if (layer) {
+      apply(splitLayer(film, durations, layer.id, playhead), {op: "split", t: playhead, clip: describe(layer.id)});
+      setStatus(`已切开 ${layer.id}：点后面那段，按 ⌫ 删除`);
+      return;
+    }
     const c = clipAt(film, durations, playhead);
     if (c) apply(split(film, durations, c.id, playhead), {op: "split", t: playhead, clip: describe(c.id)});
   };
@@ -199,10 +215,9 @@ export default function EditorPage({params}: {params: {project: string}}) {
   };
   const startNote = () => {
     if (!film) return;
-    const picked = selected.map((id) => findClip(film, id)).filter((c): c is NonNullable<typeof c> => !!c);
-    const [a, b] = picked.length
-      ? [Math.min(...picked.map((c) => c.at)), Math.max(...picked.map((c) => c.at + length(c, durations)))]
-      : [playhead, Math.min(total, playhead + 3)];
+    // a note is about the moment under the playhead, never the whole of a selected clip (a badge runs the whole film);
+    // its ends can be moved after with 从 / 到
+    const [a, b] = [Math.max(0, Math.min(playhead, total - 3)), Math.min(total, Math.max(playhead, 0) + 3)];
     player.current?.pause();
     setDraft(newNote(film, durations, a, b));
   };
@@ -345,6 +360,12 @@ export default function EditorPage({params}: {params: {project: string}}) {
   }, [dirty]);
 
   const sel = selected.length === 1 && film ? findClip(film, selected[0]) : undefined;
+  // the footage second under the playhead, for the beauty preview (none over a card or a gap)
+  const footageT = (() => {
+    if (!film) return null;
+    const a = anchorAt(film, durations, playhead);
+    return a.src && /\.(mov|mp4|m4v)$/i.test(a.src) && a.srcT !== undefined ? a.srcT : null;
+  })();
   const videosMissing = proxy?.missing.length ?? 0;
 
   return (
@@ -397,6 +418,19 @@ export default function EditorPage({params}: {params: {project: string}}) {
       <div className="flex min-h-0 flex-1">
         <div className="flex min-w-0 flex-1 flex-col items-center justify-center bg-black p-3">
           {props && film && total > 0 && (
+            <StageSelect
+              pages={film.tracks.flatMap((tr, i) =>
+                i === mainTrack(film) ? [] : clips(tr).filter((c) => c.tag === "iframe" && c.at <= playhead + 1e-3 && playhead < c.at + length(c, durations)).map((c) => c.id),
+              )}
+              selected={selected}
+              filmWidth={film.width}
+              onSelect={(id) => setSelected([id])}
+              onClear={() => setSelected([])}
+              onMove={(id, dx, dy) => {
+                apply(moveLayer(film, id, dx, dy), {op: "move", clip: describe(id), dx: Math.round(dx), dy: Math.round(dy)});
+                setStatus(`已移动 ${id}（记得保存）`);
+              }}
+            >
             <Player
               ref={player}
               component={FilmComposition}
@@ -407,16 +441,20 @@ export default function EditorPage({params}: {params: {project: string}}) {
               fps={FPS}
               style={{width: "100%", maxHeight: "100%", aspectRatio: `${film.width} / ${film.height}`}}
               acknowledgeRemotionLicense
+              // music + sound effects + the footage's own sound can overlap a lot (a title with several sounds over
+              // a music cue); the default of 5 shared tags throws as soon as a sixth plays at once
+              numberOfSharedAudioTags={32}
               allowFullscreen
               doubleClickToFullscreen
             />
+            </StageSelect>
           )}
           <div className="mt-2 flex items-center gap-4 text-sm text-neutral-400">
             <div className="mr-4 flex items-center gap-1">
               <ToolButton label="✂ 切开" hint="S：在播放头处切开" onClick={doSplit} />
               <ToolButton label="🗑 删除" hint="⌫：删除选中的片段，后面自动接上" onClick={doDelete} disabled={!selected.length} />
               <ToolButton label="🔇 静音" hint="M" onClick={doMute} disabled={!selected.length} />
-              <ToolButton label="🏷 标注" hint="N：给选中的片段（或播放头起 3 秒）打标签、写意见" onClick={startNote} />
+              <ToolButton label="🏷 标注" hint="N：从播放头起标 3 秒（起止可再调），写意见" onClick={startNote} />
             </div>
             <button onClick={() => seek(Math.max(0, playhead - 5))}>◀◀</button>
             <button className="text-lg text-white" onClick={() => player.current?.toggle()}>
@@ -455,6 +493,17 @@ export default function EditorPage({params}: {params: {project: string}}) {
           ) : (
             <div className="text-neutral-500">{selected.length > 1 ? `已选 ${selected.length} 段` : "点时间线上的片段选中"}</div>
           )}
+          {sel && sel.tag === "iframe" && !sel.src.startsWith("fx/cap/") && (
+            <TextInspector
+              project={project}
+              id={sel.id}
+              src={sel.src}
+              onSaved={(src, v) => {
+                setPageVer((m) => ({...m, [src]: v}));
+                setStatus(`${sel.id} 已更新（文字设置直接存好了）`);
+              }}
+            />
+          )}
           <NotesPanel
             notes={notes}
             draft={draft}
@@ -485,6 +534,29 @@ export default function EditorPage({params}: {params: {project: string}}) {
             onRestore={restore}
             onSeparate={startSeparate}
             onVolume={(k, v) => film && apply(setKindVolume(film, k, v), {op: "volume", kind: k, volume: v})}
+          />
+          <CaptionsPanel
+            project={project}
+            onFilm={!!film && captionTrack(film) >= 0}
+            footageT={footageT}
+            onPages={(src, pages, why) => {
+              if (!film) return;
+              apply(setCaptions(film, durations, src, pages), {op: "captions", why, lines: pages.length});
+              setStatus(pages.length ? `${why}：已放到片子上（记得保存）` : "字幕已去掉（记得保存）");
+            }}
+            onSeekFootage={(t) => {
+              if (!film) return;
+              const c = clips(film.tracks[mainTrack(film)]).find((m) => m.tag === "video" && m.in <= t && t < (m.out ?? Infinity));
+              if (c) seek(c.at + (t - c.in) / c.speed);
+            }}
+          />
+          <BeautyPanel
+            project={project}
+            footageT={footageT}
+            onApplied={async () => {
+              setStatus("美颜已应用，正在更新预览文件…");
+              setProxy(await proxies(project, true));
+            }}
           />
           <SuggestionPanel
             suggestions={suggestions}
@@ -530,6 +602,11 @@ export default function EditorPage({params}: {params: {project: string}}) {
             onSeek={seek}
             onSelect={setSelected}
             onTrim={doTrim}
+            onMoveClip={(id, at, dest) => {
+              if (!film) return;
+              apply(moveClip(film, durations, id, at, dest), {op: "move-layer", clip: describe(id), at, dest});
+              setStatus("newAt" in dest ? `${id} 放到了新轨道（记得保存）` : `${id} 已移动（记得保存）`);
+            }}
             speech={(c) => speechOn(c, facts?.features[c.src], durations)}
             odds={(c) => odds?.clips[c.id]}
             marks={suggestions.map((sg) => ({from: sg.from, to: sg.to, active: sg.key === focus}))}

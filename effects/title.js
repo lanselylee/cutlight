@@ -9,8 +9,12 @@
  *   `flyChar` index) and the footage is whole again; `sub` (and `small`) fade in under where the word was.
  *   Options: text, sub, small, size (letter height in 1080-wide units, default fits the width), y (centre, default
  *   middle), panel (colour), flyAt, flyChar, track0/track1 (letter spacing, em).
- * kind "caption": quiet lines of type that track in and fade: {lines: [{text, size, font: "sans"|"display",
- *   track, weight}], y, inAt, outAt}.
+ * kind "caption": quiet lines of type that track in and fade: {lines: [{text, size, font: "sans"|"display"|"serif"|"didot",
+ *   track, weight, opacity, gap}], y, inAt, outAt}.
+ * kind "letterbox": black bars top and bottom, the frame of a film: {bar (fraction of the height, default 0.085),
+ *   slideIn (seconds, 0 = already there), slideOut (seconds before the end, 0 = stay)}.
+ * kind "roll": end credits rolling up from below the frame to above it over the whole dur:
+ *   {lines: [{text, size, font, opacity, gap}], from (y start, default bottom), to (y end, default top - height)}.
  */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
@@ -21,7 +25,7 @@
   const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
   const easeIn = (x) => Math.pow(clamp(x), 3);
   const easeInOut = (x) => ((x = clamp(x)), x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  const FONTS = {display: "AicutDisplay", sans: "AicutSans"};
+  const FONTS = {display: "AicutDisplay", sans: "AicutSans", serif: "AicutSerif", didot: "AicutDidot"};
 
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -125,7 +129,7 @@
       const t = el("text", {x: W / 2, y, "font-family": FONTS[ln.font || "sans"], "font-size": ln.size || 34, "text-anchor": "middle",
         "dominant-baseline": "central", fill: "#fff", "font-weight": ln.weight || 400}, g);
       t.textContent = ln.text;
-      y += (ln.size || 34) * 1.9;
+      y += ln.gap ?? (ln.size || 34) * 1.9;
       return {t, ln};
     });
     C = {g, lines};
@@ -139,11 +143,51 @@
       const k = easeOut((t - a - i * 0.25) / 1.6);
       const tr = (ln.track ?? 0.4) + 0.35 * (1 - k);
       el.setAttribute("letter-spacing", `${tr.toFixed(3)}em`);
-      el.setAttribute("opacity", clamp((t - a - i * 0.25) / 0.6).toFixed(3));
+      el.setAttribute("opacity", (clamp((t - a - i * 0.25) / 0.6) * (ln.opacity ?? 1)).toFixed(3));
     });
   }
 
-  const kinds = {knockout: [buildKnockout, frameKnockout], caption: [buildCaption, frameCaption]};
+  // ------------------------------------------------------------ letterbox
+  let L = null;
+  async function buildLetterbox() {
+    const h = H * (spec.bar ?? 0.085);
+    L = {h, top: el("rect", {x: 0, y: 0, width: W, height: h, fill: "#000"}), bottom: el("rect", {x: 0, y: H - h, width: W, height: h, fill: "#000"})};
+  }
+
+  function frameLetterbox(t) {
+    const si = spec.slideIn ?? 0, so = spec.slideOut ?? 0;
+    let k = si ? easeInOut(t / si) : 1;
+    if (so) k = Math.min(k, easeInOut((spec.dur - t) / so));
+    const h = L.h * k;
+    L.top.setAttribute("height", h.toFixed(2));
+    L.bottom.setAttribute("y", (H - h).toFixed(2));
+    L.bottom.setAttribute("height", h.toFixed(2));
+  }
+
+  // ------------------------------------------------------------ roll
+  let R = null;
+  async function buildRoll() {
+    await Promise.all(Object.values(FONTS).map((f) => document.fonts.load(`40px "${f}"`)));
+    const g = el("g", {style: "filter: drop-shadow(0 2px 8px rgba(0,0,0,.6))"});
+    let y = 0;
+    spec.lines.forEach((ln) => {
+      const t = el("text", {x: W / 2, y, "font-family": FONTS[ln.font || "sans"], "font-size": ln.size || 34, "text-anchor": "middle",
+        "dominant-baseline": "central", fill: "#fff", opacity: ln.opacity ?? 1, "letter-spacing": `${ln.track ?? 0.2}em`}, g);
+      t.textContent = ln.text;
+      y += ln.gap ?? (ln.size || 34) * 1.9;
+    });
+    R = {g, height: y};
+  }
+
+  function frameRoll(t) {
+    const y0 = spec.from ?? H + 40, y1 = spec.to ?? -R.height - 40;
+    const y = y0 + (y1 - y0) * clamp(t / spec.dur);
+    R.g.setAttribute("transform", `translate(0 ${y.toFixed(2)})`);
+    R.g.setAttribute("opacity", Math.min(clamp(t / 0.6), clamp((spec.dur - t) / 0.6)).toFixed(3));
+  }
+
+  const kinds = {knockout: [buildKnockout, frameKnockout], caption: [buildCaption, frameCaption], letterbox: [buildLetterbox, frameLetterbox],
+    roll: [buildRoll, frameRoll]};
   const [build, draw] = kinds[spec.kind];
   const film = {duration: spec.dur, frame: (t) => draw(t), ready: null};
   film.ready = build().then(() => draw(0));

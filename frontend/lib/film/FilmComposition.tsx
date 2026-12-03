@@ -16,6 +16,12 @@ export type FilmProps = {
   css: string; // the film's own <style>: keyframes used by clips
 };
 
+/** Where the person dragged a page's drawing to: `data-move="dx,dy"` in film pixels (0,0 = where the page puts it). */
+export function moveOf(c: Clip): [number, number] {
+  const [x, y] = String(get(c.attrs, "data-move") ?? "").split(",").map(Number);
+  return [Number.isFinite(x) ? x : 0, Number.isFinite(y) ? y : 0];
+}
+
 const camel = (k: string) => k.trim().replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 
 function parseStyle(s: string | null | undefined): CSSProperties {
@@ -56,12 +62,15 @@ const pictureStyle = (c: Clip): CSSProperties => {
   };
 };
 
-/** A page clip: an iframe whose window.film.frame(t) draws each frame, t on the page's own clock. */
-function FilmPage({src, tin, film}: {src: string; tin: number; film: Film}) {
+/** A page clip: an iframe whose window.film.frame(t) draws each frame, t on the page's own clock. The page is also told
+ *  which stretch of its clock this clip plays (`film.clip = {from, to}`), so a page cut in two can bow in and out at
+ *  the cut rather than vanish mid-air. */
+function FilmPage({id, src, tin, tout, move, film}: {id: string; src: string; tin: number; tout: number | null; move: [number, number]; film: Film}) {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ref = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
+  useEffect(() => setReady(false), [src]); // a rewritten page reloads: wait for it again before drawing
 
   const latest = useRef(0);
   latest.current = tin + frame / fps;
@@ -82,8 +91,9 @@ function FilmPage({src, tin, film}: {src: string; tin: number; film: Film}) {
   }, [ready]);
 
   const onLoad = async () => {
-    const w = ref.current?.contentWindow as (Window & {film?: {ready?: unknown}}) | null;
+    const w = ref.current?.contentWindow as (Window & {film?: {ready?: unknown; clip?: unknown}}) | null;
     for (let i = 0; i < 100 && !w?.film; i++) await new Promise((r) => setTimeout(r, 50));
+    if (w?.film) w.film.clip = {from: tin, to: tout};
     const r = w?.film?.ready;
     try {
       await (typeof r === "function" ? (r as () => Promise<unknown>)() : r);
@@ -98,7 +108,8 @@ function FilmPage({src, tin, film}: {src: string; tin: number; film: Film}) {
       ref={ref}
       src={src}
       onLoad={onLoad}
-      style={{position: "absolute", left: 0, top: 0, width: film.width, height: film.height, border: 0, background: "transparent"}}
+      data-clip={id} // the editor finds a page by its clip to outline and drag what it draws
+      style={{position: "absolute", left: move[0], top: move[1], width: film.width, height: film.height, border: 0, background: "transparent", pointerEvents: "none"}}
     />
   );
 }
@@ -124,7 +135,7 @@ function ClipView({c, p}: {c: Clip; p: FilmProps}) {
   if (c.tag === "audio")
     return muted ? null : <Audio src={url} {...trim} playbackRate={c.speed} volume={(f) => gain(c, p.durations, f / fps)} />;
   if (c.tag === "img") return <Img src={url} style={pictureStyle(c)} />;
-  return <FilmPage src={url} tin={c.in} film={p.film} />;
+  return <FilmPage id={c.id} src={url} tin={c.in} tout={c.out} move={moveOf(c)} film={p.film} />;
 }
 
 export function FilmComposition(p: FilmProps) {
