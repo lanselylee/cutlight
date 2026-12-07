@@ -7,6 +7,7 @@
 import {useEffect, useState} from "react";
 import {CaptionStyle, PageSpec, captionsState, fileUrl, pageSave, pageSpec} from "@/lib/film/api";
 import {Swatch} from "./Captions";
+import {tx} from "@/lib/i18n";
 
 export const FONTS: [string, string][] = [
   ["AicutRoundSoft", "圆体 · 细"],
@@ -62,13 +63,13 @@ export function TextInspector({project, id, src, onSaved}: Props) {
       const r = await pageSave(project, src, next);
       onSaved(src, r.v);
     } catch (e) {
-      setErr(`没存上：${e}`);
+      setErr(tx("没存上：{e}", {e: String(e)}));
     } finally {
       setSaving(false);
     }
   };
 
-  if (err) return <div className="border-t border-neutral-800 pt-3 text-neutral-500">「{id}」没有可改的文字设置</div>;
+  if (err) return <div className="border-t border-neutral-800 pt-3 text-neutral-500">{tx("「{id}」没有可改的文字设置", {id})}</div>;
   if (!spec) return null;
   const lines = spec.lines as Line[] | undefined;
   const isTelop = Array.isArray(lines);
@@ -90,8 +91,8 @@ export function TextInspector({project, id, src, onSaved}: Props) {
     <div className="space-y-2 border-t border-neutral-800 pt-3">
       <style>{fontCss}</style>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-white">🔤 文字 · {id}</span>
-        {saving && <span className="text-neutral-500">保存中…</span>}
+        <span className="text-sm font-medium text-white">🔤 {tx("文字")} · {id}</span>
+        {saving && <span className="text-neutral-500">{tx("保存中…")}</span>}
       </div>
       {isTelop &&
         lines!.map((ln, i) => (
@@ -110,7 +111,7 @@ export function TextInspector({project, id, src, onSaved}: Props) {
       {!isTelop &&
         TEXT_KEYS.filter(([k]) => typeof spec[k] === "string").map(([k, label]) => (
           <label key={k} className="flex items-center gap-2">
-            <span className="w-12 shrink-0 text-neutral-400">{label}</span>
+            <span className="w-12 shrink-0 text-neutral-400">{tx(label)}</span>
             <input
               value={spec[k] as string}
               onChange={(e) => setSpec({...spec, [k]: e.target.value})}
@@ -125,7 +126,7 @@ export function TextInspector({project, id, src, onSaved}: Props) {
         ))}
       {size !== undefined && (
         <label className="flex items-center gap-2">
-          <span className="w-12 shrink-0 text-neutral-200">字号</span>
+          <span className="w-12 shrink-0 text-neutral-200">{tx("字号")}</span>
           <input
             type="range"
             min={30}
@@ -142,7 +143,7 @@ export function TextInspector({project, id, src, onSaved}: Props) {
       {isTelop && (
         <>
           <label className="flex items-center gap-2">
-            <span className="w-12 shrink-0 text-neutral-200">字体</span>
+            <span className="w-12 shrink-0 text-neutral-200">{tx("字体")}</span>
             <select
               value={font}
               onChange={(e) => save({...spec, lines: lines!.map((ln) => ({...ln, font: e.target.value}))})}
@@ -151,14 +152,14 @@ export function TextInspector({project, id, src, onSaved}: Props) {
             >
               {FONTS.map(([f, name]) => (
                 <option key={f} value={f} style={{fontFamily: `"${f}"`}}>
-                  {name}
+                  {tx(name)}
                 </option>
               ))}
             </select>
           </label>
           {styles.length > 0 && (
             <>
-              <div className="text-neutral-400">样式（和字幕同一个样式库）</div>
+              <div className="text-neutral-400">{tx("样式（和字幕同一个样式库）")}</div>
               <div className="grid grid-cols-4 gap-1">
                 {styles.map((s) => (
                   <Swatch key={s.key} s={s} on={false} project={project} onClick={() => save(styled(spec, s))} />
@@ -168,7 +169,7 @@ export function TextInspector({project, id, src, onSaved}: Props) {
           )}
         </>
       )}
-      <div className="text-neutral-500">位置：在画面上直接拖动文字。</div>
+      <div className="text-neutral-500">{tx("位置：在画面上直接拖动文字。")}</div>
     </div>
   );
 }

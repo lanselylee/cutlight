@@ -159,7 +159,7 @@ export default function ResultPage() {
             onClick={persistEdits}
             className="rounded bg-[#20b486] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#15956f]"
           >
-            上传我的素材
+            Upload my footage
           </Link>
         </div>
       </section>

@@ -1,6 +1,7 @@
 "use client";
 import {useEffect, useRef} from "react";
 import {Note, TAGS} from "@/lib/film/notes";
+import {tx, txList} from "@/lib/i18n";
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 
@@ -28,21 +29,21 @@ export function NotesPanel(p: Props) {
   return (
     <div className="border-t border-neutral-800 pt-3">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-medium text-white">🏷 标注 {p.notes.length ? `（${open} 条待处理）` : ""}</span>
+        <span className="text-sm font-medium text-white">🏷 {tx("标注")} {p.notes.length ? tx("（{n} 条待处理）", {n: open}) : ""}</span>
       </div>
 
       {d && (
         <div className="mb-3 space-y-2 rounded border border-amber-400/70 bg-neutral-800/70 p-2">
           <div className="flex items-center gap-1 tabular-nums">
-            <span className="text-neutral-400">从</span>
-            <button className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600" title="起点设为播放头" onClick={() => p.onSetEnd("from", p.playhead)}>
+            <span className="text-neutral-400">{tx("从")}</span>
+            <button className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600" title={tx("起点设为播放头")} onClick={() => p.onSetEnd("from", p.playhead)}>
               {fmt(p.times(d)[0])}
             </button>
-            <span className="text-neutral-400">到</span>
-            <button className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600" title="终点设为播放头" onClick={() => p.onSetEnd("to", p.playhead)}>
+            <span className="text-neutral-400">{tx("到")}</span>
+            <button className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600" title={tx("终点设为播放头")} onClick={() => p.onSetEnd("to", p.playhead)}>
               {fmt(p.times(d)[1])}
             </button>
-            <span className="ml-1 text-neutral-500">（点时间 = 设为播放头）</span>
+            <span className="ml-1 text-neutral-500">{tx("（点时间 = 设为播放头）")}</span>
           </div>
           <div className="flex flex-wrap gap-1">
             {TAGS.map((t) => {
@@ -53,19 +54,19 @@ export function NotesPanel(p: Props) {
                   onClick={() => p.onDraft({...d, tags: on ? d.tags.filter((x) => x !== t) : [...d.tags, t]})}
                   className={`rounded-full px-2 py-0.5 ${on ? "bg-amber-400 text-black" : "bg-neutral-700 hover:bg-neutral-600"}`}
                 >
-                  {t}
+                  {tx(t)}
                 </button>
               );
             })}
           </div>
           <div className="flex gap-1">
-            {([["good", "👍 好"], ["bad", "👎 不好"]] as const).map(([v, label]) => (
+            {([["good", "👍", "好"], ["bad", "👎", "不好"]] as const).map(([v, icon, label]) => (
               <button
                 key={v}
                 onClick={() => p.onDraft({...d, verdict: d.verdict === v ? null : v})}
                 className={`rounded px-2 py-0.5 ${d.verdict === v ? (v === "good" ? "bg-emerald-500 text-black" : "bg-red-500 text-white") : "bg-neutral-700 hover:bg-neutral-600"}`}
               >
-                {label}
+                {icon} {tx(label)}
               </button>
             ))}
           </div>
@@ -78,23 +79,23 @@ export function NotesPanel(p: Props) {
               if (e.key === "Escape") p.onDraft(null);
             }}
             rows={3}
-            placeholder="想怎么改？（⌘↩ 保存，Esc 取消）"
+            placeholder={tx("想怎么改？（⌘↩ 保存，Esc 取消）")}
             className="w-full resize-y rounded bg-neutral-900 p-1.5 text-neutral-100 outline-none ring-1 ring-neutral-700 focus:ring-amber-400"
           />
-          {d.about.length > 0 && <div className="break-all text-neutral-500">这段里有：{d.about.slice(0, 8).join("、")}</div>}
+          {d.about.length > 0 && <div className="break-all text-neutral-500">{tx("这段里有：")}{txList(d.about.slice(0, 8))}</div>}
           <div className="flex gap-1">
             <button className="rounded bg-amber-400 px-3 py-0.5 font-medium text-black hover:bg-amber-300" onClick={() => p.onSave(d)}>
-              保存标注
+              {tx("保存标注")}
             </button>
             <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => p.onDraft(null)}>
-              取消
+              {tx("取消")}
             </button>
             {p.notes.some((n) => n.id === d.id) && (
               <button
                 className="ml-auto rounded bg-red-500/20 px-2 py-0.5 text-red-300 hover:bg-red-500 hover:text-white"
                 onClick={() => (p.onDelete(d.id), p.onDraft(null))}
               >
-                🗑 删除这条
+                🗑 {tx("删除这条")}
               </button>
             )}
           </div>
@@ -117,15 +118,15 @@ export function NotesPanel(p: Props) {
                 {n.verdict && <span>{n.verdict === "good" ? "👍" : "👎"}</span>}
                 {n.tags.map((t) => (
                   <span key={t} className="rounded-full bg-amber-400/20 px-1.5 text-amber-300">
-                    {t}
+                    {tx(t)}
                   </span>
                 ))}
                 <span className="ml-auto flex gap-1 text-neutral-300">
-                  <button title={n.done ? "标为未处理" : "标为已处理"} className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600 hover:text-white" onClick={(e) => (e.stopPropagation(), p.onToggleDone(n.id))}>
-                    {n.done ? "↺ 未处理" : "✓ 已处理"}
+                  <button title={tx(n.done ? "标为未处理" : "标为已处理")} className="rounded bg-neutral-700 px-1.5 hover:bg-neutral-600 hover:text-white" onClick={(e) => (e.stopPropagation(), p.onToggleDone(n.id))}>
+                    {n.done ? `↺ ${tx("未处理")}` : `✓ ${tx("已处理")}`}
                   </button>
-                  <button title="删除这条标注" className="rounded bg-neutral-700 px-1.5 hover:bg-red-500 hover:text-white" onClick={(e) => (e.stopPropagation(), p.onDelete(n.id))}>
-                    ✕ 删除
+                  <button title={tx("删除这条标注")} className="rounded bg-neutral-700 px-1.5 hover:bg-red-500 hover:text-white" onClick={(e) => (e.stopPropagation(), p.onDelete(n.id))}>
+                    ✕ {tx("删除")}
                   </button>
                 </span>
               </div>
@@ -133,7 +134,7 @@ export function NotesPanel(p: Props) {
             </div>
           );
         })}
-        {!p.notes.length && !d && <div className="text-neutral-500">把播放头停在有问题的地方，按 N 或点「🏷 标注」：从那里标 3 秒，起止可以再调。</div>}
+        {!p.notes.length && !d && <div className="text-neutral-500">{tx("把播放头停在有问题的地方，按 N 或点「🏷 标注」：从那里标 3 秒，起止可以再调。")}</div>}
       </div>
     </div>
   );

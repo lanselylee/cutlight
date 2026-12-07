@@ -16,12 +16,14 @@ import {Habits, RULE_NAMES, Rule, Suggestion, learned, speechOn, suggest} from "
 import {Durations, Film, clips, filmLength, findClip, length, mainTrack, parseFilm, serializeFilm} from "@/lib/film/model";
 import {captionTrack, clipAt, linkLayers, moveClip, moveLayer, remove, setCaptions, split, splitLayer, toggleMute, trim} from "@/lib/film/ops";
 import {StageSelect} from "@/components/editor/StageSelect";
+import {LangSwitch, tx, txList, useLang} from "@/lib/i18n";
 
 const FPS = 30;
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
 
 export default function EditorPage({params}: {params: {project: string}}) {
   const project = decodeURIComponent(params.project);
+  const lang = useLang();
   const [film, setFilm] = useState<Film | null>(null);
   const [past, setPast] = useState<Film[]>([]);
   const [future, setFuture] = useState<Film[]>([]);
@@ -35,7 +37,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [asideW, setAsideW] = useStored("aicut.asideW", 320);
   const [asideOpen, setAsideOpen] = useStored("aicut.asideOpen", 1);
   const [dirty, setDirty] = useState(false);
-  const [status, setStatus] = useState("正在打开…");
+  const [status, setStatus] = useState(() => tx("正在打开…"));
   const player = useRef<PlayerRef>(null);
   const [facts, setFacts] = useState<AnalysisState | null>(null);
   const [habitStats, setHabitStats] = useState<Habits>({});
@@ -66,7 +68,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
       const log = await readLog(project);
       setIgnored(new Set(log.filter((e) => e.op === "suggestion").map((e) => String(e.key))));
       setStatus("");
-    })().catch((e) => setStatus(`打不开：${e}`));
+    })().catch((e) => setStatus(tx("打不开：{e}", {e: String(e)})));
   }, [project]);
 
   // export: pick up a running one after a reload, and poll while it runs
@@ -110,7 +112,9 @@ export default function EditorPage({params}: {params: {project: string}}) {
             (a, b) => a.from - b.from,
           )
         : [],
-    [film, durations, facts, habitStats, ignored, odds],
+    // lang: the suggestions are written in the language shown
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [film, durations, facts, habitStats, ignored, odds, lang],
   );
 
   const total = useMemo(() => (film ? filmLength(film, durations) : 0), [film, durations]);
@@ -152,7 +156,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
       .find((c) => c && c.at < playhead && playhead < c.at + length(c, durations) && !clips(film.tracks[mi]).some((m) => m.id === c.id));
     if (layer) {
       apply(splitLayer(film, durations, layer.id, playhead), {op: "split", t: playhead, clip: describe(layer.id)});
-      setStatus(`已切开 ${layer.id}：点后面那段，按 ⌫ 删除`);
+      setStatus(tx("已切开 {id}：点后面那段，按 ⌫ 删除", {id: layer.id}));
       return;
     }
     const c = clipAt(film, durations, playhead);
@@ -198,10 +202,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
   };
   const save = async () => {
     if (!film) return;
-    setStatus("保存中…");
+    setStatus(tx("保存中…"));
     const r = await saveFilm(project, serializeFilm(film));
     setDirty(false);
-    setStatus(`已保存（旧版本在 ${r.backup}）`);
+    setStatus(tx("已保存（旧版本在 {backup}）", {backup: r.backup}));
   };
   // ---------------------------------------------------------------- notes
   const noteTimes = (n: Note): [number, number] => (film ? [timeOf(film, n.from), timeOf(film, n.to)] : [n.from.t, n.to.t]);
@@ -210,7 +214,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
     try {
       await saveNotes(project, next);
     } catch (e) {
-      setStatus(`标注没存上：${e}`);
+      setStatus(tx("标注没存上：{e}", {e: String(e)}));
     }
   };
   const startNote = () => {
@@ -225,7 +229,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
     const rest = notes.filter((x) => x.id !== n.id);
     storeNotes([...rest, n].sort((x, y) => noteTimes(x)[0] - noteTimes(y)[0]));
     setDraft(null);
-    setStatus("标注已保存");
+    setStatus(tx("标注已保存"));
   };
   const setNoteEnd = (edge: "from" | "to", t: number) => {
     if (!film || !draft) return;
@@ -242,21 +246,21 @@ export default function EditorPage({params}: {params: {project: string}}) {
     if (!film) return;
     const targets = soundClips(film, all ? undefined : selected);
     if (!targets.length) return;
-    const label = MODES.find(([m]) => m === cleanMode)?.[1];
+    const label = tx(MODES.find(([m]) => m === cleanMode)?.[1] ?? "");
     const srcs = [...new Set(targets.map((c) => c.src))];
     try {
       const files: Record<string, string> = {};
       for (const [i, src] of srcs.entries()) {
-        setSoundBusy(`正在处理声音（${label} ${strength}）${srcs.length > 1 ? ` ${i + 1}/${srcs.length}` : ""}…`);
+        setSoundBusy(tx("正在处理声音（{label} {strength}）{n}…", {label, strength, n: srcs.length > 1 ? ` ${i + 1}/${srcs.length}` : ""}));
         files[src] = await cleanAudio(project, src, cleanMode, strength);
       }
       const made = `${cleanMode}:${strength}`;
       apply(replaceSound(film, durations, targets.map((c) => c.id), [{kind: "clean", files, volume: 1, made}]), {
         op: "denoise", mode: cleanMode, strength, all, clips: targets.map((c) => c.id),
       });
-      setStatus(`已${all ? "给全部片段" : `给 ${targets.length} 个片段`}降噪：${label} ${strength}`);
+      setStatus(all ? tx("已给全部片段降噪：{label} {strength}", {label, strength}) : tx("已给 {n} 个片段降噪：{label} {strength}", {n: targets.length, label, strength}));
     } catch (e) {
-      setStatus(`降噪失败：${e}`);
+      setStatus(tx("降噪失败：{e}", {e: String(e)}));
     } finally {
       setSoundBusy(null);
     }
@@ -271,7 +275,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
     try {
       setSep(await separate(project, srcs));
     } catch (e) {
-      setStatus(`分离失败：${e}`);
+      setStatus(tx("分离失败：{e}", {e: String(e)}));
     }
   };
   // once the split is ready, put it on every clip (voice at full, music at full; the person sets the levels)
@@ -289,12 +293,12 @@ export default function EditorPage({params}: {params: {project: string}}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sep?.job?.running, sep?.ready]);
   const selSound = (() => {
-    if (!film || selected.length !== 1) return "原声";
+    if (!film || selected.length !== 1) return tx("原声");
     const s = soundOf(film, selected[0]);
-    if (!s.length) return "原声";
-    if (s.some((x) => x.kind === "voice")) return "人声 / 音乐已分离";
+    if (!s.length) return tx("原声");
+    if (s.some((x) => x.kind === "voice")) return tx("人声 / 音乐已分离");
     const [m, k] = s[0].made.split(":");
-    return `降噪 · ${MODES.find(([x]) => x === m)?.[1] ?? m} ${k}`;
+    return tx("降噪 · {mode} {k}", {mode: tx(MODES.find(([x]) => x === m)?.[1] ?? m), k});
   })();
   const hasKind = (k: "voice" | "music") => !!film?.tracks.some((t) => t.attrs.some(([a, v]) => a === "data-aicut-audio" && v === k));
 
@@ -375,43 +379,44 @@ export default function EditorPage({params}: {params: {project: string}}) {
           AICUT
         </Link>
         <span className="font-medium">{project}</span>
-        {dirty && <span className="text-amber-400">● 未保存</span>}
+        {dirty && <span className="text-amber-400">● {tx("未保存")}</span>}
         <span className="text-neutral-500">{status}</span>
         <div className="ml-auto flex items-center gap-2">
+          <LangSwitch />
           {videosMissing > 0 && !proxy?.job?.running && (
             <button className="rounded bg-neutral-700 px-2 py-1 hover:bg-neutral-600" onClick={async () => setProxy(await proxies(project, true))}>
-              生成预览文件（{videosMissing}）
+              {tx("生成预览文件（{n}）", {n: videosMissing})}
             </button>
           )}
           {proxy?.job?.running && (
             <span className="text-neutral-400">
-              预览文件 {proxy.job.done}/{proxy.job.total}…
+              {tx("预览文件 {done}/{total}…", {done: proxy.job.done, total: proxy.job.total})}
             </span>
           )}
           <button className="rounded px-2 py-1 hover:bg-neutral-800 disabled:opacity-40" disabled={!past.length} onClick={undo}>
-            撤销
+            {tx("撤销")}
           </button>
           <button className="rounded px-2 py-1 hover:bg-neutral-800 disabled:opacity-40" disabled={!future.length} onClick={redo}>
-            重做
+            {tx("重做")}
           </button>
           <button className="rounded bg-blue-600 px-3 py-1 hover:bg-blue-500 disabled:opacity-40" disabled={!dirty} onClick={save}>
-            保存
+            {tx("保存")}
           </button>
           {exporting?.running ? (
-            <span className="tabular-nums text-amber-300" title="导出在后台进行，可以继续看片">
-              导出中 · {STAGES[exporting.stage] ?? exporting.stage} {Math.round(exporting.progress * 100)}%
+            <span className="tabular-nums text-amber-300" title={tx("导出在后台进行，可以继续看片")}>
+              {tx("导出中")} · {tx(STAGES[exporting.stage] ?? exporting.stage)} {Math.round(exporting.progress * 100)}%
             </span>
           ) : (
-            <button className="rounded bg-emerald-600 px-3 py-1 hover:bg-emerald-500" onClick={startExport} title="按原片分辨率导出成片（会先保存）">
-              导出
+            <button className="rounded bg-emerald-600 px-3 py-1 hover:bg-emerald-500" onClick={startExport} title={tx("按原片分辨率导出成片（会先保存）")}>
+              {tx("导出")}
             </button>
           )}
           {exporting && !exporting.running && exporting.out && (
             <button className="text-emerald-300 hover:underline" onClick={() => reveal(project, exporting.out!)}>
-              ✓ 已导出（{exporting.seconds}s）· 在访达中显示
+              ✓ {tx("已导出（{s}s）· 在访达中显示", {s: exporting.seconds ?? 0})}
             </button>
           )}
-          {exporting?.error && <span className="max-w-xs truncate text-red-400" title={exporting.error}>导出失败：{exporting.error}</span>}
+          {exporting?.error && <span className="max-w-xs truncate text-red-400" title={exporting.error}>{tx("导出失败：{e}", {e: exporting.error})}</span>}
         </div>
       </header>
 
@@ -428,7 +433,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
               onClear={() => setSelected([])}
               onMove={(id, dx, dy) => {
                 apply(moveLayer(film, id, dx, dy), {op: "move", clip: describe(id), dx: Math.round(dx), dy: Math.round(dy)});
-                setStatus(`已移动 ${id}（记得保存）`);
+                setStatus(tx("已移动 {id}（记得保存）", {id}));
               }}
             >
             <Player
@@ -451,10 +456,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
           )}
           <div className="mt-2 flex items-center gap-4 text-sm text-neutral-400">
             <div className="mr-4 flex items-center gap-1">
-              <ToolButton label="✂ 切开" hint="S：在播放头处切开" onClick={doSplit} />
-              <ToolButton label="🗑 删除" hint="⌫：删除选中的片段，后面自动接上" onClick={doDelete} disabled={!selected.length} />
-              <ToolButton label="🔇 静音" hint="M" onClick={doMute} disabled={!selected.length} />
-              <ToolButton label="🏷 标注" hint="N：从播放头起标 3 秒（起止可再调），写意见" onClick={startNote} />
+              <ToolButton label={`✂ ${tx("切开")}`} hint={tx("S：在播放头处切开")} onClick={doSplit} />
+              <ToolButton label={`🗑 ${tx("删除")}`} hint={tx("⌫：删除选中的片段，后面自动接上")} onClick={doDelete} disabled={!selected.length} />
+              <ToolButton label={`🔇 ${tx("静音")}`} hint="M" onClick={doMute} disabled={!selected.length} />
+              <ToolButton label={`🏷 ${tx("标注")}`} hint={tx("N：从播放头起标 3 秒（起止可再调），写意见")} onClick={startNote} />
             </div>
             <button onClick={() => seek(Math.max(0, playhead - 5))}>◀◀</button>
             <button className="text-lg text-white" onClick={() => player.current?.toggle()}>
@@ -465,12 +470,12 @@ export default function EditorPage({params}: {params: {project: string}}) {
               {fmt(playhead)} / {fmt(total)}
             </span>
             <div className="ml-4 flex items-center gap-1">
-              <ToolButton label="－" hint="缩小时间线（-）" onClick={() => setPxPerSec((x) => Math.max(1, x / 1.5))} />
-              <ToolButton label="＋" hint="放大时间线（+）" onClick={() => setPxPerSec((x) => Math.min(200, x * 1.5))} />
+              <ToolButton label="－" hint={tx("缩小时间线（-）")} onClick={() => setPxPerSec((x) => Math.max(1, x / 1.5))} />
+              <ToolButton label="＋" hint={tx("放大时间线（+）")} onClick={() => setPxPerSec((x) => Math.min(200, x * 1.5))} />
             </div>
             <div className="ml-4 flex items-center gap-1">
-              <ToolButton label="⛶ 全屏" hint="F：全屏看（Esc 退出；双击画面也可以）" onClick={() => player.current?.requestFullscreen()} />
-              <ToolButton label={asideOpen ? "⇥ 收起侧栏" : "⇤ 侧栏"} hint="收起右边的面板，画面更大" onClick={() => setAsideOpen(asideOpen ? 0 : 1)} />
+              <ToolButton label={`⛶ ${tx("全屏")}`} hint={tx("F：全屏看（Esc 退出；双击画面也可以）")} onClick={() => player.current?.requestFullscreen()} />
+              <ToolButton label={asideOpen ? `⇥ ${tx("收起侧栏")}` : `⇤ ${tx("侧栏")}`} hint={tx("收起右边的面板，画面更大")} onClick={() => setAsideOpen(asideOpen ? 0 : 1)} />
             </div>
           </div>
         </div>
@@ -483,7 +488,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
             <>
               <div className="text-sm font-medium text-white">{sel.id}</div>
               <div>
-                片中 {fmt(sel.at)} – {fmt(sel.at + length(sel, durations))}
+                {tx("片中")} {fmt(sel.at)} – {fmt(sel.at + length(sel, durations))}
               </div>
               <div className="break-all text-neutral-500">
                 {sel.src} · {sel.in.toFixed(2)}–{(sel.out ?? durations[sel.src] ?? 0).toFixed(2)}s
@@ -491,7 +496,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
               </div>
             </>
           ) : (
-            <div className="text-neutral-500">{selected.length > 1 ? `已选 ${selected.length} 段` : "点时间线上的片段选中"}</div>
+            <div className="text-neutral-500">{selected.length > 1 ? tx("已选 {n} 段", {n: selected.length}) : tx("点时间线上的片段选中")}</div>
           )}
           {sel && sel.tag === "iframe" && !sel.src.startsWith("fx/cap/") && (
             <TextInspector
@@ -500,7 +505,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
               src={sel.src}
               onSaved={(src, v) => {
                 setPageVer((m) => ({...m, [src]: v}));
-                setStatus(`${sel.id} 已更新（文字设置直接存好了）`);
+                setStatus(tx("{id} 已更新（文字设置直接存好了）", {id: sel.id}));
               }}
             />
           )}
@@ -542,7 +547,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
             onPages={(src, pages, why) => {
               if (!film) return;
               apply(setCaptions(film, durations, src, pages), {op: "captions", why, lines: pages.length});
-              setStatus(pages.length ? `${why}：已放到片子上（记得保存）` : "字幕已去掉（记得保存）");
+              setStatus(pages.length ? tx("{why}：已放到片子上（记得保存）", {why}) : tx("字幕已去掉（记得保存）"));
             }}
             onSeekFootage={(t) => {
               if (!film) return;
@@ -554,7 +559,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
             project={project}
             footageT={footageT}
             onApplied={async () => {
-              setStatus("美颜已应用，正在更新预览文件…");
+              setStatus(tx("美颜已应用，正在更新预览文件…"));
               setProxy(await proxies(project, true));
             }}
           />
@@ -572,18 +577,19 @@ export default function EditorPage({params}: {params: {project: string}}) {
             odds={odds}
           />
           <div className="pt-4 leading-6 text-neutral-500">
-            N 标注（标签 + 意见，AI 直接读）
+            {tx("N 标注（标签 + 意见，AI 直接读）")}
             <br />
-            F 全屏 · 拖灰色分隔线调大小
+            {tx("F 全屏 · 拖灰色分隔线调大小")}
             <br />
-            空格 播放/暂停 · S 在播放头切开
-            <br />⌫ 删除并自动衔接 · M 静音
+            {tx("空格 播放/暂停 · S 在播放头切开")}
             <br />
-            ⌘Z 撤销 · ⇧⌘Z 重做 · ⌘S 保存
+            {tx("⌫ 删除并自动衔接 · M 静音")}
             <br />
-            ←/→ 逐帧（⇧ 一秒）· +/- 缩放
+            {tx("⌘Z 撤销 · ⇧⌘Z 重做 · ⌘S 保存")}
             <br />
-            拖主轨片段两端 = 裁剪
+            {tx("←/→ 逐帧（⇧ 一秒）· +/- 缩放")}
+            <br />
+            {tx("拖主轨片段两端 = 裁剪")}
           </div>
         </aside>
       </div>
@@ -605,14 +611,14 @@ export default function EditorPage({params}: {params: {project: string}}) {
             onMoveClip={(id, at, dest) => {
               if (!film) return;
               apply(moveClip(film, durations, id, at, dest), {op: "move-layer", clip: describe(id), at, dest});
-              setStatus("newAt" in dest ? `${id} 放到了新轨道（记得保存）` : `${id} 已移动（记得保存）`);
+              setStatus("newAt" in dest ? tx("{id} 放到了新轨道（记得保存）", {id}) : tx("{id} 已移动（记得保存）", {id}));
             }}
             speech={(c) => speechOn(c, facts?.features[c.src], durations)}
             odds={(c) => odds?.clips[c.id]}
             marks={suggestions.map((sg) => ({from: sg.from, to: sg.to, active: sg.key === focus}))}
             notes={[...notes.filter((n) => n.id !== draft?.id), ...(draft ? [draft] : [])].map((n) => {
               const [a, b] = noteTimes(n);
-              return {id: n.id, from: a, to: b, verdict: n.verdict, done: n.done, active: n.id === draft?.id, label: [...n.tags, n.text].filter(Boolean).join(" · ") || "（新标注）"};
+              return {id: n.id, from: a, to: b, verdict: n.verdict, done: n.done, active: n.id === draft?.id, label: [...n.tags.map((g) => tx(g)), n.text].filter(Boolean).join(" · ") || tx("（新标注）")};
             })}
             onPickNote={(id) => {
               const n = notes.find((x) => x.id === id);
@@ -679,7 +685,7 @@ function Splitter({dir, onDrag}: {dir: "x" | "y"; onDrag: (delta: number) => voi
   return (
     <div
       onMouseDown={start}
-      title="拖动调整大小"
+      title={tx("拖动调整大小")}
       className={`shrink-0 bg-neutral-800 transition-colors hover:bg-amber-400 ${dir === "x" ? "w-1.5 cursor-col-resize" : "h-1.5 cursor-row-resize"}`}
     />
   );
@@ -713,32 +719,34 @@ function SuggestionPanel(p: {
 }) {
   const job = p.facts?.job;
   const fmtT = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+  // the habit model's feature names, from the server; "内容:风景空镜" is a content label
+  const name = (n: string) => (n.startsWith("内容:") ? tx("内容:") + tx(n.slice(3)) : tx(n));
   return (
     <div className="border-t border-neutral-800 pt-3">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-medium text-white">💡 建议 {p.suggestions.length ? `（${p.suggestions.length}）` : ""}</span>
+        <span className="text-sm font-medium text-white">💡 {tx("建议")} {p.suggestions.length ? `（${p.suggestions.length}）` : ""}</span>
         {p.facts && p.facts.missing.length > 0 && !job?.running && (
           <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={p.onAnalyse}>
-            分析语音和画面
+            {tx("分析语音和画面")}
           </button>
         )}
       </div>
       {job?.running && (
         <div className="mb-2 text-neutral-400">
-          分析中 {job.done}/{job.total}：{job.current}
+          {tx("分析中 {done}/{total}：{current}", {done: job.done, total: job.total, current: job.current ?? ""})}
         </div>
       )}
-      {job?.error && <div className="mb-2 break-all text-red-400">分析出错：{job.error}</div>}
+      {job?.error && <div className="mb-2 break-all text-red-400">{tx("分析出错：{e}", {e: job.error})}</div>}
       {p.odds?.model && (
         <details className="mb-2 rounded bg-neutral-800/60 p-2 text-neutral-400">
-          <summary className="cursor-pointer text-neutral-200">学到的习惯（{p.odds.model.rounds.length} 轮，{Math.round(p.odds.model.seconds)} 秒）</summary>
+          <summary className="cursor-pointer text-neutral-200">{tx("学到的习惯（{n} 轮，{s} 秒）", {n: p.odds.model.rounds.length, s: Math.round(p.odds.model.seconds)})}</summary>
           <div className="mt-1 leading-5">
-            常删：{p.odds.model.toward_cut.map(([n]) => n).join("、")}
+            {tx("常删：")}{txList(p.odds.model.toward_cut.map(([n]) => name(n)))}
             <br />
-            常留：{p.odds.model.toward_keep.map(([n]) => n).join("、")}
+            {tx("常留：")}{txList(p.odds.model.toward_keep.map(([n]) => name(n)))}
             {p.odds.evaluation.map((e) => (
               <div key={e.round} className="tabular-nums">
-                没见过的 {e.round.split(":").pop()}：命中 {Math.round(e.precision * 100)}% · 覆盖 {Math.round(e.recall * 100)}% · AUC {e.auc.toFixed(2)}
+                {tx("没见过的 {round}：命中 {p}% · 覆盖 {r}% · AUC {auc}", {round: e.round.split(":").pop() ?? "", p: Math.round(e.precision * 100), r: Math.round(e.recall * 100), auc: e.auc.toFixed(2)})}
               </div>
             ))}
           </div>
@@ -749,8 +757,8 @@ function SuggestionPanel(p: {
           const h = p.habits[r];
           const n = h ? h.accepted + h.ignored : 0;
           return (
-            <span key={r} title="接受次数 / 给出次数">
-              {RULE_NAMES[r]} {n ? `${h!.accepted}/${n}` : "–"}
+            <span key={r} title={tx("接受次数 / 给出次数")}>
+              {tx(RULE_NAMES[r])} {n ? `${h!.accepted}/${n}` : "–"}
             </span>
           );
         })}
@@ -787,12 +795,12 @@ function SuggestionPanel(p: {
                   p.onDecide(s, null);
                 }}
               >
-                忽略
+                {tx("忽略")}
               </button>
             </div>
           </div>
         ))}
-        {p.facts && !p.facts.missing.length && !p.suggestions.length && <div className="text-neutral-500">没有建议了 👍</div>}
+        {p.facts && !p.facts.missing.length && !p.suggestions.length && <div className="text-neutral-500">{tx("没有建议了")} 👍</div>}
       </div>
     </div>
   );

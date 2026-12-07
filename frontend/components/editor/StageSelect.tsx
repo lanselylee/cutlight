@@ -8,6 +8,7 @@
  * under the pointer; dragging the outline moves the drawing, and the move is kept on the clip (data-move) on release.
  */
 import {useEffect, useRef, useState} from "react";
+import {tx} from "@/lib/i18n";
 
 type Box = {x: number; y: number; w: number; h: number}; // film pixels, inside the page
 
@@ -159,11 +160,11 @@ export function StageSelect({pages, selected, filmWidth, onSelect, onClear, onMo
       {outline && (
         <div
           onMouseDown={startDrag}
-          title="拖动可以移动位置"
+          title={tx("拖动可以移动位置")}
           className={`fixed z-30 rounded-sm border-2 border-dashed border-white/90 ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
           style={{left: outline.left, top: outline.top, width: outline.w, height: outline.h, boxShadow: "0 0 0 1px rgba(0,0,0,.5)"}}
         >
-          <span className="absolute -top-5 left-0 whitespace-nowrap rounded bg-white px-1 text-[10px] text-black">{outline.id} · 拖动移位</span>
+          <span className="absolute -top-5 left-0 whitespace-nowrap rounded bg-white px-1 text-[10px] text-black">{outline.id} · {tx("拖动移位")}</span>
         </div>
       )}
     </>

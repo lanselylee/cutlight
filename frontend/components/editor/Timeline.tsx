@@ -2,6 +2,7 @@
 import {MouseEvent as RMouseEvent, useEffect, useRef, useState} from "react";
 import {Clip, Durations, Film, clips, get, isMuted, length, mainTrack} from "@/lib/film/model";
 import type {Dest} from "@/lib/film/ops";
+import {tx} from "@/lib/i18n";
 
 type Props = {
   film: Film;
@@ -48,11 +49,11 @@ const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart
 const FX_NAMES: Record<string, string> = {titles: "片名", doodles: "贴纸", sounds: "音效", opener: "片头音乐", music: "音乐", captions: "字幕"};
 
 function trackName(f: Film, i: number, main: number): string {
-  if (i === main) return "主轨";
+  if (i === main) return tx("主轨");
   const fx = get(f.tracks[i].attrs, "data-aicut-fx");
-  if (fx) return FX_NAMES[fx] ?? fx;
+  if (fx) return FX_NAMES[fx] ? tx(FX_NAMES[fx]) : fx;
   const tag = get(f.tracks[i].attrs, "data-aicut") ?? get(f.tracks[i].attrs, "data-fx");
-  return tag ? String(tag) : `轨道 ${i + 1}`;
+  return tag ? String(tag) : tx("轨道 {n}", {n: i + 1});
 }
 
 export function Timeline(p: Props) {
@@ -193,7 +194,7 @@ export function Timeline(p: Props) {
         </div>
         {/* the person's notes */}
         <div className="relative flex border-b border-neutral-900" style={{height: noteRow}}>
-          <div className="sticky left-0 z-10 flex w-[92px] shrink-0 items-center bg-neutral-950 px-2 text-amber-300/80">标注</div>
+          <div className="sticky left-0 z-10 flex w-[92px] shrink-0 items-center bg-neutral-950 px-2 text-amber-300/80">{tx("标注")}</div>
           <div className="relative flex-1">
             {p.notes?.map((n, ni) => (
               <div
@@ -310,7 +311,7 @@ export function Timeline(p: Props) {
                 className="absolute -top-2 rounded-sm border-2 border-dashed border-pink-300 bg-pink-400/30 px-1 text-[10px] text-white"
                 style={{left: LABEL_W + mv.at * p.pxPerSec, width: Math.max(40, mv.len * p.pxPerSec), height: 18}}
               >
-                新轨道
+                {tx("新轨道")}
               </div>
             </div>
           )

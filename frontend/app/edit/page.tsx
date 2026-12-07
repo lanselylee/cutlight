@@ -2,17 +2,22 @@
 import Link from "next/link";
 import {useEffect, useState} from "react";
 import {listProjects} from "@/lib/film/api";
+import {LangSwitch, tx, useLang} from "@/lib/i18n";
 
 export default function Projects() {
   const [list, setList] = useState<{name: string; modified: number}[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useLang();
   useEffect(() => {
     listProjects().then(setList, (e) => setError(String(e)));
   }, []);
   return (
     <main className="min-h-screen bg-neutral-900 p-8 text-neutral-100">
-      <h1 className="mb-6 text-xl font-semibold">AICUT 剪辑</h1>
-      {error && <p className="text-red-400">连不上剪辑服务：{error}（先运行 uvicorn api.editor:app --port 8001）</p>}
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-xl font-semibold">{tx("AICUT 剪辑")}</h1>
+        <LangSwitch />
+      </div>
+      {error && <p className="text-red-400">{tx("连不上剪辑服务：{e}（先运行 uvicorn api.editor:app --port 8001）", {e: error})}</p>}
       <ul className="space-y-2">
         {list?.map((p) => (
           <li key={p.name}>

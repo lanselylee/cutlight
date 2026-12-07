@@ -187,7 +187,7 @@ export default function UploadAssetsPage() {
             disabled={!ready || isRendering}
             onClick={handleRender}
           >
-            {isRendering ? "Generating..." : "生成视频"}
+            {isRendering ? "Generating..." : "Generate video"}
           </button>
         </div>
 

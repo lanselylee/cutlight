@@ -5,6 +5,7 @@
  */
 import {useEffect, useRef, useState} from "react";
 import {CaptionLine, CaptionPage, CaptionStyle, CaptionsState, captionsPages, captionsRecognize, captionsState, fileUrl} from "@/lib/film/api";
+import {tx, txList} from "@/lib/i18n";
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 
@@ -27,7 +28,7 @@ export function Swatch({s, on, project, onClick}: {s: CaptionStyle; on: boolean;
   return (
     <button
       onClick={onClick}
-      title={s.name}
+      title={tx(s.name)}
       className={`flex h-12 flex-col items-center justify-center rounded bg-[linear-gradient(135deg,#8a9bb0,#c9b8a0)] ${on ? "ring-2 ring-pink-400" : "hover:ring-1 hover:ring-neutral-400"}`}
     >
       <span
@@ -43,9 +44,9 @@ export function Swatch({s, on, project, onClick}: {s: CaptionStyle; on: boolean;
           ...stroke,
         }}
       >
-        字幕样式
+        {tx("字幕样例")}
       </span>
-      <span className="text-[10px] text-white/90 [text-shadow:0_1px_2px_#000]">{s.name}</span>
+      <span className="text-[10px] text-white/90 [text-shadow:0_1px_2px_#000]">{tx(s.name)}</span>
     </button>
   );
 }
@@ -70,14 +71,14 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
   const fontCss = fonts.map((f) => `@font-face{font-family:"${f}";src:url("${fileUrl(project, `_aicut/fonts/${f}.ttf`)}")}`).join("");
 
   const lay = async (body: Parameters<typeof captionsPages>[1], why: string) => {
-    setBusy("生成字幕…");
+    setBusy(tx("生成字幕…"));
     setErr(null);
     try {
       const r = await captionsPages(project, body);
       onPages(r.src, r.pages, why);
       setSt((s) => (s ? {...s, ...body} as CaptionsState : s));
     } catch (e) {
-      setErr(`字幕没生成：${e}`);
+      setErr(tx("字幕没生成：{e}", {e: String(e)}));
     } finally {
       setBusy(null);
     }
@@ -88,7 +89,7 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
     if (!st?.job?.running) {
       if (wasRunning.current && st && !st.job?.error) {
         setLines(st.lines);
-        lay({}, "识别字幕");
+        lay({}, tx("识别字幕"));
       }
       wasRunning.current = false;
       return;
@@ -104,7 +105,7 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
     try {
       setSt(await captionsRecognize(project));
     } catch (e) {
-      setErr(`识别没开始：${e}`);
+      setErr(tx("识别没开始：{e}", {e: String(e)}));
     }
   };
 
@@ -120,7 +121,7 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
       if (a && b && a.length >= 2 && !replace.some(([x]) => x === a)) replace.push([a, b]);
     }
     setSt((s) => (s ? {...s, lines, replace} : s));
-    lay({lines, replace}, "改字幕");
+    lay({lines, replace}, tx("改字幕"));
   };
 
   const running = !!st?.job?.running;
@@ -130,37 +131,37 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
     <div className="space-y-2 border-t border-neutral-800 pt-3">
       <style>{fontCss}</style>
       <div className="flex items-center justify-between">
-        <button className="text-sm font-medium text-white" onClick={() => setOpen((o) => !o)}>
-          💬 识别字幕 {lines.length ? <span className="text-neutral-400">（{lines.length} 句）</span> : null}
+        <button className="whitespace-nowrap text-sm font-medium text-white" onClick={() => setOpen((o) => !o)}>
+          💬 {tx("识别字幕")} {lines.length ? <span className="text-neutral-400">{tx("（{n} 句）", {n: lines.length})}</span> : null}
         </button>
         <div className="flex gap-1">
-          <button className="rounded bg-pink-600 px-2 py-0.5 text-white hover:bg-pink-500 disabled:opacity-40" disabled={running || !!busy} onClick={recognize}
-            title="把配音转成字幕（约半分钟）；会按你改过的词自动替换">
-            {running ? "识别中…" : lines.length ? "重新识别" : "识别字幕"}
+          <button className="whitespace-nowrap rounded bg-pink-600 px-2 py-0.5 text-white hover:bg-pink-500 disabled:opacity-40" disabled={running || !!busy} onClick={recognize}
+            title={tx("把配音转成字幕（约半分钟）；会按你改过的词自动替换")}>
+            {tx(running ? "识别中…" : lines.length ? "重新识别" : "识别字幕")}
           </button>
           {onFilm && (
-            <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => st?.src && onPages(st.src, [], "去掉字幕")} title="从片子上去掉字幕（可撤销）">
-              去掉
+            <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => st?.src && onPages(st.src, [], tx("去掉字幕"))} title={tx("从片子上去掉字幕（可撤销）")}>
+              {tx("去掉")}
             </button>
           )}
           {!onFilm && lines.length > 0 && (
-            <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => lay({}, "加上字幕")}>
-              加到片子上
+            <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => lay({}, tx("加上字幕"))}>
+              {tx("加到片子上")}
             </button>
           )}
         </div>
       </div>
       {open && st && (
         <>
-          <div className="text-neutral-400">字幕样式</div>
+          <div className="text-neutral-400">{tx("字幕样式")}</div>
           <div className="grid grid-cols-4 gap-1">
             {st.styles.map((s) => (
-              <Swatch key={s.key} s={s} on={st.style === s.key} project={project} onClick={() => lines.length && lay({style: s.key}, `字幕样式：${s.name}`)} />
+              <Swatch key={s.key} s={s} on={st.style === s.key} project={project} onClick={() => lines.length && lay({style: s.key}, tx("字幕样式：{name}", {name: tx(s.name)}))} />
             ))}
           </div>
           {(["size", "y"] as const).map((k) => (
             <label key={k} className="flex items-center gap-2">
-              <span className="w-8 shrink-0 text-neutral-200">{k === "size" ? "字号" : "位置"}</span>
+              <span className="w-12 shrink-0 text-neutral-200">{tx(k === "size" ? "字号" : "位置")}</span>
               <input
                 type="range"
                 min={k === "size" ? 36 : 0.55}
@@ -168,7 +169,7 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
                 step={k === "size" ? 1 : 0.01}
                 value={st[k]}
                 onChange={(e) => setSt({...st, [k]: Number(e.target.value)})}
-                onMouseUp={() => lines.length && lay({[k]: st[k]}, k === "size" ? "字幕字号" : "字幕位置")}
+                onMouseUp={() => lines.length && lay({[k]: st[k]}, tx(k === "size" ? "字幕字号" : "字幕位置"))}
                 onKeyDown={(e) => e.stopPropagation()}
                 className="min-w-0 flex-1 accent-pink-400"
               />
@@ -176,18 +177,18 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
             </label>
           ))}
           {busy && <div className="text-neutral-400">{busy}</div>}
-          {st.job?.error && <div className="break-all text-red-400">识别出错：{st.job.error}</div>}
+          {st.job?.error && <div className="break-all text-red-400">{tx("识别出错：{e}", {e: st.job.error})}</div>}
           {err && <div className="text-red-400">{err}</div>}
           {!!st.fixed?.length && (
-            <div className="text-neutral-500" title="Gemini 按读音改正的词，不对可以在下面直接改">
-              已自动改正：{st.fixed.filter(([a]) => a !== "!").map(([a, b]) => `${a}→${b}`).join("、")}
+            <div className="text-neutral-500" title={tx("Gemini 按读音改正的词，不对可以在下面直接改")}>
+              {tx("已自动改正：")}{txList(st.fixed.filter(([a]) => a !== "!").map(([a, b]) => `${a}→${b}`))}
             </div>
           )}
           {lines.length > 0 && (
             <div className="max-h-72 space-y-0.5 overflow-y-auto pr-1">
               {lines.map((l) => (
                 <div key={l.id} className={`flex items-center gap-1 rounded px-1 ${l.id === nowLine ? "bg-pink-500/20" : ""}`}>
-                  <button className="w-11 shrink-0 text-left tabular-nums text-neutral-500 hover:text-white" onClick={() => onSeekFootage(Math.min(l.from + 0.2, (l.from + l.to) / 2))} title="跳到这句">
+                  <button className="w-11 shrink-0 text-left tabular-nums text-neutral-500 hover:text-white" onClick={() => onSeekFootage(Math.min(l.from + 0.2, (l.from + l.to) / 2))} title={tx("跳到这句")}>
                     {fmt(l.from)}
                   </button>
                   <input
@@ -204,7 +205,7 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
               ))}
             </div>
           )}
-          {!lines.length && !running && <div className="text-neutral-500">点「识别字幕」，把配音转成一句句字幕；样式可以随时换，每句都能改字。</div>}
+          {!lines.length && !running && <div className="text-neutral-500">{tx("点「识别字幕」，把配音转成一句句字幕；样式可以随时换，每句都能改字。")}</div>}
         </>
       )}
     </div>
