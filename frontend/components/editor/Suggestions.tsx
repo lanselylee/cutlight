@@ -121,11 +121,11 @@ export function SuggestionPanel(p: {
         >
           <div className="space-y-1.5 text-[12px] leading-relaxed">
             <div>
-              <span className="text-red-300/90">{tx("常删：")}</span>
+              <span className="text-monet-coral/90">{tx("常删：")}</span>
               <span className="text-ed-sub">{txList(p.odds.model.toward_cut.map(([n]) => name(n)))}</span>
             </div>
             <div>
-              <span className="text-emerald-300/90">{tx("常留：")}</span>
+              <span className="text-monet-pad/90">{tx("常留：")}</span>
               <span className="text-ed-sub">{txList(p.odds.model.toward_keep.map(([n]) => name(n)))}</span>
             </div>
             {p.odds.evaluation.map((e) => (

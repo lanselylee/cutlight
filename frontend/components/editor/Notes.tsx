@@ -51,7 +51,7 @@ export function NotesPanel(p: Props) {
                   onClick={() => p.onDraft({...d, tags: on ? d.tags.filter((x) => x !== t) : [...d.tags, t]})}
                   className={cx(
                     "h-6 rounded-full px-2.5 text-[11px] font-medium transition-colors",
-                    on ? "bg-amber-400 text-black" : "bg-ed-raised text-ed-sub ring-1 ring-ed-line2 hover:text-ed-text",
+                    on ? "bg-monet-sun text-black" : "bg-ed-raised text-ed-sub ring-1 ring-ed-line2 hover:text-ed-text",
                   )}
                 >
                   {tx(t)}
@@ -68,8 +68,8 @@ export function NotesPanel(p: Props) {
                   "inline-flex h-7 items-center justify-center gap-1.5 rounded-md text-[12px] font-medium ring-1 transition-colors",
                   d.verdict === v
                     ? v === "good"
-                      ? "bg-emerald-500/20 text-emerald-300 ring-emerald-500/50"
-                      : "bg-red-500/20 text-red-300 ring-red-500/50"
+                      ? "bg-monet-pad/20 text-monet-pad ring-monet-pad/50"
+                      : "bg-monet-coral/20 text-monet-coral ring-monet-coral/50"
                     : "bg-ed-raised text-ed-sub ring-ed-line2 hover:text-ed-text",
                 )}
               >
@@ -89,11 +89,11 @@ export function NotesPanel(p: Props) {
             }}
             rows={3}
             placeholder={tx("想怎么改？（⌘↩ 保存，Esc 取消）")}
-            className="w-full resize-y rounded-md border border-ed-line2 bg-ed-bg p-2.5 text-[13px] leading-relaxed text-ed-text outline-none placeholder:text-ed-mute focus:border-amber-400"
+            className="w-full resize-y rounded-md border border-ed-line2 bg-ed-bg p-2.5 text-[13px] leading-relaxed text-ed-text outline-none placeholder:text-ed-mute focus:border-monet-sun"
           />
           {d.about.length > 0 && <Hint className="break-all">{tx("这段里有：")}{txList(d.about.slice(0, 8))}</Hint>}
           <div className="flex gap-1.5">
-            <Button className="!bg-amber-400 !text-black hover:!bg-amber-300" variant="primary" onClick={() => p.onSave(d)}>
+            <Button className="!bg-monet-sun !text-black hover:!bg-monet-sun" variant="primary" onClick={() => p.onSave(d)}>
               {tx("保存标注")}
             </Button>
             <Button variant="ghost" onClick={() => p.onDraft(null)}>
@@ -117,14 +117,14 @@ export function NotesPanel(p: Props) {
               onClick={() => p.onPick(n)}
               className={cx(
                 "group cursor-pointer rounded-lg border p-2.5 transition-colors",
-                n.id === d?.id ? "border-amber-400/70 bg-amber-400/5" : "border-ed-line bg-ed-raised/50 hover:border-ed-line2 hover:bg-ed-raised",
+                n.id === d?.id ? "border-monet-sun/70 bg-monet-sun/5" : "border-ed-line bg-ed-raised/50 hover:border-ed-line2 hover:bg-ed-raised",
                 n.done && "opacity-50",
               )}
             >
               <div className="flex items-center gap-1.5">
                 <span
                   className="h-2 w-2 shrink-0 rounded-full"
-                  style={{background: n.verdict === "bad" ? "#f87171" : n.verdict === "good" ? "#34d399" : "#fbbf24"}}
+                  style={{background: n.verdict === "bad" ? "#e08a7a" : n.verdict === "good" ? "#86ad7c" : "#e6c278"}}
                 />
                 <span className="text-[11px] tabular-nums text-ed-mute">
                   {fmt(a)} – {fmt(b)}
@@ -143,7 +143,7 @@ export function NotesPanel(p: Props) {
               {n.tags.length > 0 && (
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {n.tags.map((t) => (
-                    <span key={t} className="rounded-full bg-amber-400/15 px-2 py-px text-[11px] text-amber-300">
+                    <span key={t} className="rounded-full bg-monet-sun/15 px-2 py-px text-[11px] text-monet-sun">
                       {tx(t)}
                     </span>
                   ))}

@@ -34,17 +34,17 @@ function heat(c: Clip, o: {start: number; step: number; p: number[]}, len: numbe
     const i = Math.round((c.in + k * o.step * c.speed - o.start) / o.step);
     const p = o.p[i] ?? 0;
     const a = p < 0.4 ? 0 : (p - 0.4) / 0.6;
-    stops.push(`rgba(239,68,68,${a.toFixed(2)}) ${((k / n) * 100).toFixed(2)}% ${(((k + 1) / n) * 100).toFixed(2)}%`);
+    stops.push(`rgba(224,138,122,${a.toFixed(2)}) ${((k / n) * 100).toFixed(2)}% ${(((k + 1) / n) * 100).toFixed(2)}%`);
   }
   return `linear-gradient(to right, ${stops.join(", ")})`;
 }
 
 /** Clip looks by tag: fill, edge, label colour. */
 const LOOK: Record<string, {fill: string; edge: string; text: string}> = {
-  video: {fill: "linear-gradient(180deg,#3d5bd9,#3149b8)", edge: "#6b8cff", text: "#eef2ff"},
-  audio: {fill: "linear-gradient(180deg,#178a6c,#12745a)", edge: "#2fc49a", text: "#e6fff7"},
-  iframe: {fill: "linear-gradient(180deg,#c98a2a,#b07520)", edge: "#f0b44c", text: "#fff8eb"},
-  img: {fill: "linear-gradient(180deg,#7d55d6,#6843bd)", edge: "#b48cff", text: "#f5efff"},
+  video: {fill: "linear-gradient(180deg,#4b7b98,#3a6580)", edge: "#8fb8d4", text: "#f1f6f8"},
+  audio: {fill: "linear-gradient(180deg,#5d8a62,#4a7350)", edge: "#a3c99a", text: "#f2f8ee"},
+  iframe: {fill: "linear-gradient(180deg,#b5924d,#9a7a3b)", edge: "#e6c278", text: "#fffaf0"},
+  img: {fill: "linear-gradient(180deg,#7c70b2,#685d9b)", edge: "#bcb1e6", text: "#f6f3ff"},
 };
 const ROW = 30;
 const MAIN_ROW = 54;
@@ -211,7 +211,7 @@ export function Timeline(p: Props) {
           <div
             className="relative flex-1"
             style={{
-              backgroundImage: `repeating-linear-gradient(to right, #2c2c33 0 1px, transparent 1px ${minor * p.pxPerSec}px)`,
+              backgroundImage: `repeating-linear-gradient(to right, rgb(var(--ed-line2)) 0 1px, transparent 1px ${minor * p.pxPerSec}px)`,
               backgroundSize: "100% 5px",
               backgroundRepeat: "repeat-x",
               backgroundPosition: "0 100%",
@@ -226,7 +226,7 @@ export function Timeline(p: Props) {
         </div>
         {/* the person's notes */}
         <div className="relative flex border-b border-ed-line" style={{height: noteRow}}>
-          <div className="sticky left-0 z-10 flex shrink-0 items-center gap-2 border-r border-ed-line bg-ed-panel px-3 text-amber-300/90" style={{width: LABEL_W}}>
+          <div className="sticky left-0 z-10 flex shrink-0 items-center gap-2 border-r border-ed-line bg-ed-panel px-3 text-monet-sun/90" style={{width: LABEL_W}}>
             <Tag size={13} />
             {tx("标注")}
           </div>
@@ -246,7 +246,7 @@ export function Timeline(p: Props) {
                   left: n.from * p.pxPerSec,
                   top: 3 + (lanes[ni] ?? 0) * (NOTE_ROW - 4),
                   width: Math.max(4, (n.to - n.from) * p.pxPerSec - 1),
-                  background: n.verdict === "bad" ? "#f87171" : n.verdict === "good" ? "#34d399" : "#fbbf24",
+                  background: n.verdict === "bad" ? "#e08a7a" : n.verdict === "good" ? "#86ad7c" : "#e6c278",
                 }}
               >
                 {n.label}
@@ -286,7 +286,7 @@ export function Timeline(p: Props) {
                         width: Math.max(2, len * p.pxPerSec - 1),
                         height: h - 6,
                         background: look.fill,
-                        boxShadow: sel ? "inset 0 0 0 2px #fff, 0 0 0 2px rgba(124,108,246,.7)" : `inset 0 1px 0 ${look.edge}, inset 0 0 0 1px ${look.edge}55`,
+                        boxShadow: sel ? "inset 0 0 0 2px #fffdf6, 0 0 0 2px rgb(var(--accent) / .85)" : `inset 0 1px 0 ${look.edge}, inset 0 0 0 1px ${look.edge}55`,
                         color: look.text,
                         opacity: mv?.moved && mv.id === c.id ? 0.35 : isMuted(c) && c.tag !== "iframe" ? 0.5 : 1,
                         cursor: i !== main && p.onMoveClip ? "grab" : undefined,
@@ -303,7 +303,7 @@ export function Timeline(p: Props) {
                         p.speech?.(c).map(([a, b], k) => (
                           <div
                             key={k}
-                            className="pointer-events-none absolute bottom-1 h-1 rounded-full bg-yellow-300/80"
+                            className="pointer-events-none absolute bottom-1 h-1 rounded-full bg-monet-sun/80"
                             style={{left: (a - c.at) * p.pxPerSec, width: Math.max(1, (b - a) * p.pxPerSec)}}
                           />
                         ))}
@@ -360,10 +360,10 @@ export function Timeline(p: Props) {
           )
         )}
         {drag && (
-          <div className="pointer-events-none absolute top-0 h-full w-px bg-yellow-300" style={{left: LABEL_W + drag.t * p.pxPerSec}} />
+          <div className="pointer-events-none absolute top-0 h-full w-px bg-monet-sun" style={{left: LABEL_W + drag.t * p.pxPerSec}} />
         )}
-        <div className="pointer-events-none absolute top-0 z-40 h-full w-px bg-white/90 shadow-[0_0_6px_rgba(255,255,255,.35)]" style={{left: LABEL_W + p.playhead * p.pxPerSec}}>
-          <div className="sticky top-0 -ml-[5.5px] h-0 w-0 border-x-[6px] border-t-[9px] border-x-transparent border-t-white" style={{marginTop: RULER - 9}} />
+        <div className="pointer-events-none absolute top-0 z-40 h-full w-px bg-ed-text shadow-[0_0_8px_rgb(var(--ed-text)/.35)]" style={{left: LABEL_W + p.playhead * p.pxPerSec}}>
+          <div className="sticky top-0 -ml-[5.5px] h-0 w-0 border-x-[6px] border-t-[9px] border-x-transparent border-t-ed-text" style={{marginTop: RULER - 9}} />
         </div>
       </div>
     </div>

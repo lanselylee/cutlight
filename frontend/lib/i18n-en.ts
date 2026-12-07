@@ -358,4 +358,7 @@ export const EN: Record<string, string> = {
   "连不上剪辑服务": "Can't reach the editor service",
   "在项目目录里先运行：": "Start it in the project folder:",
   "还没有项目": "No projects yet",
+  // theme
+  "清晨（浅色）": "Morning (light)",
+  "黄昏（深色）": "Dusk (dark)",
 };

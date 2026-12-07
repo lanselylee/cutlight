@@ -148,7 +148,7 @@ export function BeautyPanel({project, footageT, onApplied}: Props) {
       max={100}
       onChange={(v) => setParams({...params, [k]: v})}
       onCommit={() => still && preview()} // after a drag, refresh the still if one is showing
-      tint="#f472b6"
+      tint="#e39aae"
       labelWidth={76}
     />
   );
@@ -173,7 +173,7 @@ export function BeautyPanel({project, footageT, onApplied}: Props) {
           </Button>
           <Button
             variant="primary"
-            className="!bg-pink-500 hover:!bg-pink-400"
+            className="!bg-monet-lily hover:!bg-monet-lily"
             icon={changed ? Sparkles : Check}
             disabled={!!job?.running || !changed}
             onClick={apply}
@@ -185,7 +185,7 @@ export function BeautyPanel({project, footageT, onApplied}: Props) {
         </div>
         {job?.running && (
           <Progress
-            tint="#f472b6"
+            tint="#e39aae"
             value={job.total ? job.done / job.total : 0}
             label={
               <>
@@ -232,7 +232,7 @@ export function BeautyPanel({project, footageT, onApplied}: Props) {
 
       <Section title={tx("照参考图")}>
         {st?.ref && (
-          <div className="rounded-md bg-pink-500/10 px-2.5 py-1.5 text-[12px] text-pink-200">
+          <div className="rounded-md bg-monet-lily/10 px-2.5 py-1.5 text-[12px] text-monet-lily">
             {tx("已学会：脸宽 {w}，下颌 {j}，脸长 {l}", {w: pct(st.ref.cheek_width), j: pct(st.ref.jaw_width), l: pct(st.ref.eyes_to_chin)})}
           </div>
         )}
@@ -242,7 +242,7 @@ export function BeautyPanel({project, footageT, onApplied}: Props) {
             <label
               key={k}
               className={`flex h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed text-[11px] transition-colors ${
-                photos[k] ? "border-pink-400/60 bg-pink-500/10 text-pink-200" : "border-ed-line2 text-ed-mute hover:border-ed-mute hover:text-ed-sub"
+                photos[k] ? "border-monet-lily/60 bg-monet-lily/10 text-monet-lily" : "border-ed-line2 text-ed-mute hover:border-ed-mute hover:text-ed-sub"
               }`}
             >
               {photos[k] ? <Check size={15} /> : <ImagePlus size={15} />}

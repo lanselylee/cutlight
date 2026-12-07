@@ -34,7 +34,7 @@ export function SoundPanel(p: Props) {
       <Section title={tx("降噪")}>
         <Segmented options={MODES.map(([m, label, hint]) => [m, tx(label), tx(hint)])} value={p.mode} onChange={p.onMode} />
         <Hint>{tx(MODES.find(([m]) => m === p.mode)?.[2] ?? "")}</Hint>
-        <Slider label={tx("强度")} value={p.strength} min={10} max={100} step={10} onChange={p.onStrength} tint="#38bdf8" />
+        <Slider label={tx("强度")} value={p.strength} min={10} max={100} step={10} onChange={p.onStrength} tint="#6f9fc0" />
         <div className="grid grid-cols-2 gap-1.5">
           <Button variant="primary" disabled={!p.selected || !!p.busy} onClick={() => p.onApply(false)} tip={tx("先在选中的片段上试听")}>
             {tx("应用到选中")}
@@ -54,7 +54,7 @@ export function SoundPanel(p: Props) {
           </div>
         )}
         {p.busy && (
-          <div className="flex items-center gap-2 text-[12px] text-sky-300">
+          <div className="flex items-center gap-2 text-[12px] text-monet-water">
             <LoaderCircle size={13} className="animate-spin" />
             {p.busy}
           </div>
@@ -69,12 +69,12 @@ export function SoundPanel(p: Props) {
           </Button>
         }
       >
-        {job?.running && <Progress value={job.total ? job.done / job.total : 0} tint="#38bdf8" label={tx("分离中 {done}/{total}…（每分钟素材大约要半分钟）", {done: job.done, total: job.total})} />}
+        {job?.running && <Progress value={job.total ? job.done / job.total : 0} tint="#6f9fc0" label={tx("分离中 {done}/{total}…（每分钟素材大约要半分钟）", {done: job.done, total: job.total})} />}
         {job?.error && <ErrorText>{tx("分离出错：{e}", {e: job.error})}</ErrorText>}
         {(["voice", "music"] as const).map((k) => {
           const v = k === "voice" ? p.voiceVol : p.musicVol;
           return v === null ? null : (
-            <Slider key={k} label={tx(k === "voice" ? "人声" : "音乐")} value={Math.round(v * 100)} min={0} max={150} step={5} onChange={(x) => p.onVolume(k, x / 100)} format={(x) => `${x}%`} tint="#38bdf8" />
+            <Slider key={k} label={tx(k === "voice" ? "人声" : "音乐")} value={Math.round(v * 100)} min={0} max={150} step={5} onChange={(x) => p.onVolume(k, x / 100)} format={(x) => `${x}%`} tint="#6f9fc0" />
           );
         })}
         <Hint>{tx("把视频里的说话声和背景音乐拆成两条，各自调音量；音乐拉到 0 就是去掉音乐。")}</Hint>

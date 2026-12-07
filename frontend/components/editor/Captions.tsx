@@ -36,7 +36,7 @@ export function Swatch({s, on, project, onClick}: {s: CaptionStyle; on: boolean;
       data-tip={tx(s.name)}
       className={`group flex flex-col overflow-hidden rounded-lg text-left ring-1 transition ${on ? "ring-2 ring-accent" : "ring-ed-line2 hover:ring-ed-mute"}`}
     >
-      <span className="grid h-11 w-full place-items-center bg-[linear-gradient(135deg,#5d6b7d,#a8977f)]">
+      <span className="grid h-11 w-full place-items-center bg-[linear-gradient(135deg,#4f7585,#8c84b0_55%,#9fb58c)]">
         <span
           className="whitespace-nowrap rounded-full px-1.5 leading-6"
           style={{

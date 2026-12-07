@@ -19,6 +19,8 @@ import {StageSelect} from "@/components/editor/StageSelect";
 import {LangSwitch, tx, useLang} from "@/lib/i18n";
 import {SuggestionPanel} from "@/components/editor/Suggestions";
 import {Badge, Button, Empty, Section} from "@/components/editor/ui";
+import {LilyMark} from "@/components/editor/Lily";
+import {ThemeSwitch, useTheme} from "@/lib/theme";
 import {
   AlertCircle, AudioLines, Captions as CaptionsIcon, Check, ChevronLeft, Download, FileVideo, FolderOpen, Image as ImageIcon, Keyboard, Lightbulb,
   LoaderCircle, Maximize, MousePointerClick, Music, PanelRight, Pause, Play, Redo2, Save, Scissors, SkipBack, SkipForward, Sparkles, Tag, Trash2,
@@ -31,6 +33,7 @@ const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart
 export default function EditorPage({params}: {params: {project: string}}) {
   const project = decodeURIComponent(params.project);
   const lang = useLang();
+  const theme = useTheme();
   const [film, setFilm] = useState<Film | null>(null);
   const [past, setPast] = useState<Film[]>([]);
   const [future, setFuture] = useState<Film[]>([]);
@@ -497,19 +500,19 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const current = TABS[tab];
 
   return (
-    <div className="ed flex h-screen flex-col overflow-hidden bg-ed-bg text-[13px] text-ed-text">
+    <div data-theme={theme} className="ed flex h-screen flex-col overflow-hidden bg-ed-bg text-[13px] text-ed-text">
       {/* ---------------------------------------------------------------- top bar */}
-      <header className="flex h-12 shrink-0 items-center gap-3 border-b border-ed-line bg-ed-panel pl-2 pr-3">
+      <header className="ed-paper ed-brush relative flex h-12 shrink-0 items-center gap-3 border-b border-ed-line bg-ed-panel pl-2 pr-3">
         <Link href="/edit" className="flex items-center gap-1.5 rounded-md py-1 pl-1 pr-2 text-ed-sub transition-colors hover:bg-ed-hover hover:text-ed-text" data-tip={tx("全部项目")} data-tip-side="bottom">
           <ChevronLeft size={15} />
-          <span className="grid h-6 w-6 place-items-center rounded-md bg-gradient-to-br from-accent to-fuchsia-500 text-[11px] font-bold text-white shadow-sm">A</span>
-          <span className="text-[13px] font-semibold tracking-wide text-ed-text">AICUT</span>
+          <LilyMark size={24} />
+          <span className="font-serif text-[15px] tracking-wide text-ed-text">AICUT</span>
         </Link>
         <div className="h-5 w-px bg-ed-line2" />
         <span className="truncate text-[13px] font-medium text-ed-text">{project}</span>
         {dirty ? (
-          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-monet-sun/10 px-2 py-0.5 text-[11px] font-medium text-monet-sun">
+            <span className="h-1.5 w-1.5 rounded-full bg-monet-sun" />
             {tx("未保存")}
           </span>
         ) : film ? (
@@ -532,6 +535,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
               {tx("预览文件 {done}/{total}…", {done: proxy.job.done, total: proxy.job.total})}
             </span>
           )}
+          <ThemeSwitch />
           <LangSwitch />
           <div className="mx-1 h-5 w-px bg-ed-line2" />
           <Button variant="ghost" icon={Undo2} tip={`${tx("撤销")}  ⌘Z`} tipSide="bottom" disabled={!past.length} onClick={undo} />
@@ -561,7 +565,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
           {exporting && !exporting.running && exporting.out && (
             <Button
               variant="ghost"
-              className="!text-emerald-300"
+              className="!text-monet-pad"
               icon={FolderOpen}
               tip={tx("已导出（{s}s）· 在访达中显示", {s: exporting.seconds ?? 0})}
               tipSide="bottom-end"
@@ -574,7 +578,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
 
       <div className="flex min-h-0 flex-1">
         {/* ---------------------------------------------------------------- tool rail + panel */}
-        <nav className="relative z-30 flex w-[76px] shrink-0 flex-col items-center gap-1 border-r border-ed-line bg-ed-panel py-2">
+        <nav className="ed-paper relative z-30 flex w-[76px] shrink-0 flex-col items-center gap-1 border-r border-ed-line bg-ed-panel py-2">
           {TABS.map((t, i) => (
             <button
               key={t.key}
@@ -595,10 +599,10 @@ export default function EditorPage({params}: {params: {project: string}}) {
         </nav>
         {current && (
           <>
-            <aside className="flex shrink-0 flex-col bg-ed-panel" style={{width: panelW}}>
+            <aside className="ed-paper flex shrink-0 flex-col bg-ed-panel" style={{width: panelW}}>
               <div className="flex h-11 shrink-0 items-center justify-between border-b border-ed-line pl-4 pr-2">
-                <h2 className="flex items-center gap-2 text-[13px] font-semibold">
-                  <current.icon size={15} className="text-accent-ink" />
+                <h2 className="flex items-center gap-2 font-serif text-[16px] text-ed-text">
+                  <current.icon size={15} className="text-accent" />
                   {tx(current.title)}
                 </h2>
                 <Button variant="ghost" size="xs" icon={X} tip={tx("收起")} tipSide="bottom-end" onClick={() => setTab(-1)} />
@@ -611,7 +615,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
 
         {/* ---------------------------------------------------------------- preview */}
         <main className="flex min-w-0 flex-1 flex-col">
-          <div ref={stageBox} className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#17171b_0%,#0b0b0d_70%)] p-5">
+          <div ref={stageBox} className="flex min-h-0 flex-1 items-center justify-center overflow-hidden ed-pond p-5">
             {props && film && total > 0 ? (
               <StageSelect
                 pages={film.tracks.flatMap((tr, i) =>
@@ -634,7 +638,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
                   compositionWidth={film.width}
                   compositionHeight={film.height}
                   fps={FPS}
-                  style={{...fitted(film.width, film.height, stage.w - 40, stage.h - 40), borderRadius: 6, overflow: "hidden", boxShadow: "0 12px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06)"}}
+                  style={{...fitted(film.width, film.height, stage.w - 40, stage.h - 40), borderRadius: 6, overflow: "hidden", boxShadow: "0 18px 50px rgba(3,12,16,.7), 0 0 0 1px rgba(239,237,226,.08)"}}
                   acknowledgeRemotionLicense
                   // music + sound effects + the footage's own sound can overlap a lot (a title with several sounds over
                   // a music cue); the default of 5 shared tags throws as soon as a sixth plays at once
@@ -650,7 +654,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
               </span>
             )}
           </div>
-          <div className="relative flex h-12 shrink-0 items-center border-t border-ed-line bg-ed-panel px-4">
+          <div className="ed-paper relative flex h-12 shrink-0 items-center border-t border-ed-line bg-ed-panel px-4">
             <span className="text-[12px] tabular-nums">
               <span className="text-ed-text">{fmt(playhead)}</span>
               <span className="text-ed-mute"> / {fmt(total)}</span>
@@ -663,7 +667,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
                   e.currentTarget.blur();
                 }}
                 data-tip={`${tx(playing ? "暂停" : "播放")}  Space`}
-                className="grid h-9 w-9 place-items-center rounded-full bg-ed-text text-ed-bg shadow-md transition-transform hover:scale-105"
+                className="grid h-9 w-9 place-items-center rounded-full bg-accent text-on-accent shadow-[0_4px_16px_-4px_rgba(227,154,174,.7)] transition-transform hover:scale-105"
               >
                 {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
               </button>
@@ -677,9 +681,9 @@ export default function EditorPage({params}: {params: {project: string}}) {
 
         {/* ---------------------------------------------------------------- inspector */}
         {inspectorOpen ? (
-          <aside className="flex w-[300px] shrink-0 flex-col border-l border-ed-line bg-ed-panel">
+          <aside className="ed-paper flex w-[300px] shrink-0 flex-col border-l border-ed-line bg-ed-panel">
             <div className="flex h-11 shrink-0 items-center justify-between border-b border-ed-line pl-4 pr-2">
-              <h2 className="text-[13px] font-semibold">{tx("属性")}</h2>
+              <h2 className="font-serif text-[16px]">{tx("属性")}</h2>
               {selected.length > 0 && <Button variant="ghost" size="xs" icon={X} tip={tx("取消选择")} tipSide="bottom-end" onClick={() => setSelected([])} />}
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">
@@ -694,7 +698,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
                         })()}
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-[13px] font-semibold">{sel.id}</div>
+                        <div className="truncate font-serif text-[15px]">{sel.id}</div>
                         <div className="text-[11px] text-ed-mute">{tx(KIND[sel.tag]?.label ?? "片段")}</div>
                       </div>
                     </div>
@@ -753,7 +757,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
       {film && (
         <>
           <Splitter dir="y" onDrag={(dy) => setTimelineH((h) => Math.min(window.innerHeight - 200, Math.max(140, h - dy)))} />
-          <div className="flex shrink-0 flex-col bg-ed-panel" style={{height: timelineH}}>
+          <div className="ed-paper flex shrink-0 flex-col bg-ed-panel" style={{height: timelineH}}>
             <div className="flex h-10 shrink-0 items-center gap-0.5 border-b border-ed-line px-2">
               <Button variant="ghost" icon={Scissors} tip={tx("S：在播放头处切开")} onClick={doSplit}>
                 {tx("切开")}
@@ -765,7 +769,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
                 {tx("静音")}
               </Button>
               <div className="mx-1.5 h-4 w-px bg-ed-line2" />
-              <Button variant="ghost" icon={Tag} className="!text-amber-300/90 hover:!text-amber-200" tip={tx("N：从播放头起标 3 秒（起止可再调），写意见")} onClick={startNote}>
+              <Button variant="ghost" icon={Tag} className="!text-monet-sun/90 hover:!text-monet-sun" tip={tx("N：从播放头起标 3 秒（起止可再调），写意见")} onClick={startNote}>
                 {tx("标注")}
               </Button>
               <div className="ml-auto flex items-center gap-1">
@@ -779,7 +783,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
                   onChange={(e) => zoomTo(Math.exp(Number(e.target.value)))}
                   onKeyDown={(e) => e.stopPropagation()}
                   className="ed-range w-28"
-                  style={{["--fill" as string]: `${(Math.log(pxPerSec) / Math.log(200)) * 100}%`, ["--tint" as string]: "#6e6e79"}}
+                  style={{["--fill" as string]: `${(Math.log(pxPerSec) / Math.log(200)) * 100}%`, ["--tint" as string]: "#7d9490"}}
                 />
                 <Button variant="ghost" size="xs" icon={ZoomIn} tip={tx("放大时间线（+）")} onClick={() => zoomTo(pxPerSec * 1.5)} />
                 <Button variant="ghost" size="xs" onClick={fit} tip={tx("整片放进时间线")} tipSide="bottom-end">
@@ -843,10 +847,10 @@ const TAB_NOTES = TABS.findIndex((t) => t.key === "notes");
 
 /** What a clip is, for the inspector (same colours as the timeline). */
 const KIND: Record<string, {label: string; icon: LucideIcon; color: string}> = {
-  video: {label: "视频", icon: FileVideo, color: "#6b8cff"},
-  audio: {label: "音频", icon: Music, color: "#2fc49a"},
-  iframe: {label: "图文", icon: Type, color: "#f0b44c"},
-  img: {label: "图片", icon: ImageIcon, color: "#b48cff"},
+  video: {label: "视频", icon: FileVideo, color: "#5b8db0"},
+  audio: {label: "音频", icon: Music, color: "#6d9a64"},
+  iframe: {label: "图文", icon: Type, color: "#c49a45"},
+  img: {label: "图片", icon: ImageIcon, color: "#8c7fc4"},
 };
 
 const SHORTCUTS: [string, string][] = [
@@ -871,7 +875,7 @@ function Shortcuts() {
         {SHORTCUTS.map(([k, what]) => (
           <div key={k} className="flex items-center justify-between rounded-md px-1 py-1.5 text-[12px] hover:bg-ed-raised">
             <span className="text-ed-sub">{tx(what)}</span>
-            <kbd className="rounded border border-ed-line2 bg-ed-raised px-1.5 py-0.5 font-sans text-[11px] text-ed-text shadow-[0_1px_0_#303038]">{k}</kbd>
+            <kbd className="rounded border border-ed-line2 bg-ed-raised px-1.5 py-0.5 font-sans text-[11px] text-ed-text shadow-[0_1px_0_rgb(var(--ed-line2))]">{k}</kbd>
           </div>
         ))}
       </div>

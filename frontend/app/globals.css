@@ -24,18 +24,80 @@ input {
 }
 
 /* ---------------------------------------------------------------- editor (app/edit) */
+/* Monet's water lilies, two times of day. Each value is "r g b" so Tailwind can add opacity (tailwind.config.ts). */
 .ed {
+  /* dusk: deep pond water, ivory light */
+  --ed-bg: 14 26 32;
+  --ed-panel: 19 35 42;
+  --ed-raised: 26 45 53;
+  --ed-hover: 34 56 63;
+  --ed-line: 31 51 58;
+  --ed-line2: 44 69 77;
+  --ed-text: 239 237 226;
+  --ed-sub: 178 193 189;
+  --ed-mute: 125 148 144;
+  --accent: 227 154 174;
+  --accent-hover: 237 177 193;
+  --accent-ink: 245 205 216;
+  --on-accent: 14 26 32;
+  --m-lily: 227 154 174;
+  --m-wisteria: 169 154 216;
+  --m-pad: 134 173 124;
+  --m-sun: 230 194 120;
+  --m-water: 111 159 192;
+  --m-coral: 224 138 122;
+  --tip-bg: #1d323a;
+  --tip-line: #34525b;
+  --pond:
+    radial-gradient(38% 30% at 18% 24%, rgba(169, 154, 216, 0.2), transparent 70%),
+    radial-gradient(30% 26% at 82% 18%, rgba(111, 159, 192, 0.18), transparent 70%),
+    radial-gradient(34% 28% at 78% 78%, rgba(134, 173, 124, 0.16), transparent 70%),
+    radial-gradient(22% 18% at 26% 80%, rgba(227, 154, 174, 0.14), transparent 70%),
+    radial-gradient(26% 20% at 52% 50%, rgba(230, 194, 120, 0.06), transparent 70%),
+    linear-gradient(180deg, #10212a, #0b161b);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   /* no color-scheme: dark here: the film's pages are iframes, and a scheme that differs from theirs makes them opaque */
 }
 .ed ::selection {
-  background: rgba(124, 108, 246, 0.35);
+  background: rgb(var(--accent) / 0.35);
   color: #fff;
 }
 .ed * {
   scrollbar-width: thin;
-  scrollbar-color: #34343c transparent;
+  scrollbar-color: rgb(var(--ed-line2)) transparent;
+}
+
+/* morning: mist over the pond, pale lilac and mint, cream light; colours deep enough to read on it */
+.ed[data-theme="morning"] {
+  --ed-bg: 236 239 233;
+  --ed-panel: 248 247 241;
+  --ed-raised: 238 239 232;
+  --ed-hover: 228 232 224;
+  --ed-line: 224 228 218;
+  --ed-line2: 206 213 201;
+  --ed-text: 31 54 64;
+  --ed-sub: 74 96 102;
+  --ed-mute: 124 141 145;
+  --accent: 214 128 152;
+  --accent-hover: 202 110 136;
+  --accent-ink: 166 78 104;
+  --on-accent: 255 255 255;
+  --m-lily: 199 112 138;
+  --m-wisteria: 125 111 184;
+  --m-pad: 88 135 80;
+  --m-sun: 176 132 40;
+  --m-water: 70 124 161;
+  --m-coral: 196 92 76;
+  --tip-bg: #1f3640;
+  --tip-line: #1f3640;
+  --pond:
+    radial-gradient(40% 32% at 18% 22%, rgba(169, 154, 216, 0.32), transparent 70%),
+    radial-gradient(32% 28% at 84% 20%, rgba(150, 196, 214, 0.35), transparent 70%),
+    radial-gradient(36% 30% at 78% 80%, rgba(150, 190, 140, 0.32), transparent 70%),
+    radial-gradient(24% 20% at 24% 82%, rgba(236, 170, 188, 0.32), transparent 70%),
+    radial-gradient(30% 24% at 52% 48%, rgba(246, 226, 170, 0.28), transparent 70%),
+    linear-gradient(180deg, #e9eee8, #dfe7e3);
 }
 
 /* sliders: a thin track filled up to the thumb (--fill is set by the Slider component) */
@@ -49,7 +111,7 @@ input {
 .ed-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--tint, #7c6cf6) var(--fill, 0%), #2e2e36 var(--fill, 0%));
+  background: linear-gradient(to right, var(--tint, #a99ad8) var(--fill, 0%), rgb(var(--ed-line2)) var(--fill, 0%));
 }
 .ed-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -57,8 +119,8 @@ input {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+  background: #fffdf6;
+  box-shadow: 0 0 0 1px rgba(31, 54, 64, 0.25), 0 1px 4px rgba(5, 15, 19, 0.35);
   transition: transform 0.1s;
 }
 .ed-range:hover::-webkit-slider-thumb {
@@ -83,9 +145,9 @@ input {
   max-width: 320px;
   padding: 5px 8px;
   border-radius: 6px;
-  background: #2a2a31;
-  border: 1px solid #3a3a43;
-  color: #ececf1;
+  background: var(--tip-bg);
+  border: 1px solid var(--tip-line);
+  color: #efede2;
   font-size: 11px;
   font-weight: 400;
   line-height: 1.3;
@@ -108,4 +170,30 @@ input {
   bottom: auto;
   top: calc(100% + 8px);
   transform: none;
+}
+
+/* ---------------------------------------------------------------- Monet: canvas, pond, brushstroke */
+/* a faint canvas grain over a panel's own colour */
+.ed-paper {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.93  0 0 0 0 0.92  0 0 0 0 0.87  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.ed[data-theme="morning"] .ed-paper,
+.ed[data-theme="morning"].ed-paper {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.25  0 0 0 0 0.24  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+/* the water behind the picture: soft patches of reflected sky, lilies and pads, as in the Nymphéas */
+.ed-pond {
+  background: var(--pond);
+}
+/* a thin painted stroke under the top bar */
+.ed-brush::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  opacity: 0.55;
+  background: linear-gradient(90deg, #a99ad8, #e39aae 25%, #e6c278 48%, #86ad7c 70%, #6f9fc0);
+  pointer-events: none;
 }

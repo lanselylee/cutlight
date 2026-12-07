@@ -10,10 +10,10 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "soft";
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-accent text-white hover:bg-accent-hover shadow-[0_1px_0_rgba(255,255,255,.15)_inset]",
+  primary: "bg-accent text-on-accent font-semibold hover:bg-accent-hover shadow-[0_1px_0_rgba(255,255,255,.35)_inset,0_4px_14px_-6px_rgba(227,154,174,.6)]",
   secondary: "bg-ed-raised text-ed-text border border-ed-line2 hover:bg-ed-hover",
   ghost: "text-ed-sub hover:bg-ed-hover hover:text-ed-text",
-  danger: "text-red-300 hover:bg-red-500/15 hover:text-red-200",
+  danger: "text-monet-coral hover:bg-monet-coral/15 hover:text-monet-coral",
   soft: "bg-accent/15 text-accent-ink hover:bg-accent/25",
 };
 
@@ -59,7 +59,7 @@ export function Section({title, right, children, className}: {title?: ReactNode;
     <section className={cx("space-y-2.5 border-b border-ed-line px-4 py-4 last:border-b-0", className)}>
       {(title || right) && (
         <div className="flex min-h-6 items-center justify-between gap-2">
-          {title && <h3 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ed-mute">{title}</h3>}
+          {title && <h3 className="font-serif text-[13px] italic text-ed-sub">{title}</h3>}
           {right}
         </div>
       )}
@@ -74,11 +74,11 @@ export function Hint({children, className}: {children: ReactNode; className?: st
 }
 
 export function ErrorText({children}: {children: ReactNode}) {
-  return <p className="break-all rounded-md border border-red-500/25 bg-red-500/10 px-2.5 py-1.5 text-[12px] text-red-300">{children}</p>;
+  return <p className="break-all rounded-md border border-monet-coral/25 bg-monet-coral/10 px-2.5 py-1.5 text-[12px] text-monet-coral">{children}</p>;
 }
 
 /** A thin progress bar (0–1), with a line of text above it. */
-export function Progress({value, label, tint = "#7c6cf6"}: {value: number; label?: ReactNode; tint?: string}) {
+export function Progress({value, label, tint = "#a99ad8"}: {value: number; label?: ReactNode; tint?: string}) {
   return (
     <div className="space-y-1.5">
       {label && <div className="text-[12px] text-ed-sub">{label}</div>}
@@ -119,7 +119,7 @@ export function Slider(p: {
         onMouseUp={(e) => p.onCommit?.(Number((e.target as HTMLInputElement).value))}
         onKeyDown={(e) => e.stopPropagation()} // arrows move the slider, not the playhead
         className="ed-range min-w-0 flex-1"
-        style={{["--fill" as string]: `${fill}%`, ["--tint" as string]: p.tint ?? "#7c6cf6"}}
+        style={{["--fill" as string]: `${fill}%`, ["--tint" as string]: p.tint ?? "#a99ad8"}}
       />
       <span className="w-10 shrink-0 text-right text-[12px] tabular-nums text-ed-text">{p.format ? p.format(p.value) : p.value}</span>
     </label>
@@ -141,7 +141,7 @@ export function Segmented<T extends string>({options, value, onChange}: {options
           }}
           className={cx(
             "h-7 flex-1 whitespace-nowrap rounded-md px-2 text-[12px] font-medium transition-colors",
-            value === v ? "bg-ed-hover text-ed-text shadow-sm ring-1 ring-ed-line2" : "text-ed-mute hover:text-ed-sub",
+            value === v ? "bg-ed-hover text-accent-ink shadow-sm ring-1 ring-ed-line2" : "text-ed-mute hover:text-ed-sub",
           )}
         >
           {label}
@@ -157,7 +157,7 @@ export function Badge({children, tone = "accent"}: {children: ReactNode; tone?: 
     <span
       className={cx(
         "inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold tabular-nums",
-        tone === "accent" ? "bg-accent text-white" : "bg-amber-400 text-black",
+        tone === "accent" ? "bg-accent text-on-accent" : "bg-monet-sun text-on-accent",
       )}
     >
       {children}
