@@ -2,6 +2,8 @@
 import {useEffect, useRef, useState} from "react";
 import {BeautyParams, BeautyState, beautyApply, beautyPreview, beautyRef, beautyState} from "@/lib/film/api";
 import {tx} from "@/lib/i18n";
+import {Check, Eye, ImagePlus, LoaderCircle, Sparkles, Wand2} from "lucide-react";
+import {Button, ErrorText, Hint, Progress, Section, Slider} from "./ui";
 
 const SLIDERS: [keyof BeautyParams, string, string][] = [
   ["ref", "照图", "照你修过的参考照片改脸型：100 = 和照片里改得一样多"],
@@ -136,15 +138,73 @@ export function BeautyPanel({project, footageT, onApplied}: Props) {
   const changed = !applied || ALL.some(([k]) => Math.round((applied[k] as number) ?? 0) !== Math.round(params[k]));
   const eta = job?.running && job.done > 30 ? Math.round(((Date.now() / 1000 - job.started) / job.done) * (job.total - job.done)) : null;
 
+  const slider = ([k, label, hint]: [keyof BeautyParams, string, string]) => (
+    <Slider
+      key={k}
+      label={tx(label)}
+      hint={tx(hint)}
+      value={params[k] ?? 0}
+      min={0}
+      max={100}
+      onChange={(v) => setParams({...params, [k]: v})}
+      onCommit={() => still && preview()} // after a drag, refresh the still if one is showing
+      tint="#f472b6"
+      labelWidth={76}
+    />
+  );
+
   return (
-    <div className="space-y-2 border-t border-neutral-800 pt-3">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-white">✨ {tx("美颜")}</span>
-        <div className="flex gap-1">
+    <>
+      <Section>
+        {still ? (
+          <figure className="overflow-hidden rounded-lg ring-1 ring-ed-line2">
+            <img src={still.url} alt={tx("美颜前后对比")} className="w-full" />
+            <figcaption className="flex justify-between bg-ed-raised px-2.5 py-1 text-[11px] text-ed-sub">
+              <span>{tx("原图")}</span>
+              <span>{tx(still.face ? "美颜后" : "这一帧没认出正脸，不处理")}</span>
+            </figcaption>
+          </figure>
+        ) : (
+          <Hint>{tx("把播放头停在有你脸的地方，点「预览当前画面」看前后对比；满意再应用到整片。")}</Hint>
+        )}
+        <div className="grid grid-cols-2 gap-1.5">
+          <Button icon={busy ? LoaderCircle : Eye} disabled={busy || !!job?.running} onClick={() => preview()}>
+            {tx(busy ? "生成中…" : "预览当前画面")}
+          </Button>
+          <Button
+            variant="primary"
+            className="!bg-pink-500 hover:!bg-pink-400"
+            icon={changed ? Sparkles : Check}
+            disabled={!!job?.running || !changed}
+            onClick={apply}
+            tip={tx("按现在的参数重做整段素材（这台电脑上 4K 约 10–15 分钟，期间可以继续看片）")}
+            tipSide="bottom-end"
+          >
+            {changed ? tx("应用到整片") : tx("已应用")}
+          </Button>
+        </div>
+        {job?.running && (
+          <Progress
+            tint="#f472b6"
+            value={job.total ? job.done / job.total : 0}
+            label={
+              <>
+                {tx("整片美颜中")} {job.total ? Math.round((job.done / job.total) * 100) : 0}%
+                {eta !== null ? ` · ${tx("还要约 {m} 分钟", {m: Math.max(1, Math.round(eta / 60))})}` : ""}
+              </>
+            }
+          />
+        )}
+        {job?.error && <ErrorText>{tx("美颜出错：{e}", {e: job.error})}</ErrorText>}
+        {err && <ErrorText>{err}</ErrorText>}
+      </Section>
+
+      <Section title={tx("预设")}>
+        <div className="flex flex-wrap gap-1">
           {PRESETS.map(([name, p]) => (
-            <button
+            <Button
               key={name}
-              className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600"
+              size="xs"
               onClick={() => {
                 const next = {...params, ...p};
                 setParams(next);
@@ -152,99 +212,59 @@ export function BeautyPanel({project, footageT, onApplied}: Props) {
               }}
             >
               {tx(name)}
-            </button>
+            </Button>
           ))}
         </div>
-      </div>
-      <details className="rounded bg-neutral-900 p-2" open={!st?.ref}>
-        <summary className="cursor-pointer text-neutral-300">
-          {tx("照参考图")}
-          {st?.ref ? ` · ${tx("已学会：脸宽 {w}，下颌 {j}，脸长 {l}", {w: pct(st.ref.cheek_width), j: pct(st.ref.jaw_width), l: pct(st.ref.eyes_to_chin)})}` : ""}
-        </summary>
-        <div className="mt-2 space-y-1 text-neutral-400">
-          <div>{tx("同一张照片的原图和你修过的图各一张，我照着修图的改法改视频里的脸。")}</div>
+      </Section>
+
+      <Section title={tx("脸部")}>{SLIDERS.filter(([k]) => k !== "ref" || st?.ref).map(slider)}</Section>
+
+      <Section
+        title={tx("画质（整个画面）")}
+        right={
+          <Button size="xs" variant="soft" onClick={() => setParams({...params, dehaze: 50, clear: 40})} tip={tx("去灰 50 · 清晰 40")} tipSide="bottom-end">
+            {tx("推荐")}
+          </Button>
+        }
+      >
+        {GRADE.map(slider)}
+      </Section>
+
+      <Section title={tx("照参考图")}>
+        {st?.ref && (
+          <div className="rounded-md bg-pink-500/10 px-2.5 py-1.5 text-[12px] text-pink-200">
+            {tx("已学会：脸宽 {w}，下颌 {j}，脸长 {l}", {w: pct(st.ref.cheek_width), j: pct(st.ref.jaw_width), l: pct(st.ref.eyes_to_chin)})}
+          </div>
+        )}
+        <Hint>{tx("同一张照片的原图和你修过的图各一张，我照着修图的改法改视频里的脸。")}</Hint>
+        <div className="grid grid-cols-2 gap-1.5">
           {(["orig", "edited"] as const).map((k) => (
-            <label key={k} className="flex items-center gap-2">
-              <span className="w-12 shrink-0 text-neutral-200">{tx(k === "orig" ? "原图" : "修过的")}</span>
-              <input type="file" accept="image/*" className="min-w-0 flex-1 text-xs" onChange={(e) => setPhotos({...photos, [k]: e.target.files?.[0]})} />
+            <label
+              key={k}
+              className={`flex h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed text-[11px] transition-colors ${
+                photos[k] ? "border-pink-400/60 bg-pink-500/10 text-pink-200" : "border-ed-line2 text-ed-mute hover:border-ed-mute hover:text-ed-sub"
+              }`}
+            >
+              {photos[k] ? <Check size={15} /> : <ImagePlus size={15} />}
+              <span className="max-w-full truncate px-2">{photos[k]?.name ?? tx(k === "orig" ? "原图" : "修过的")}</span>
+              <input type="file" accept="image/*" className="hidden" onChange={(e) => setPhotos({...photos, [k]: e.target.files?.[0]})} />
             </label>
           ))}
-          <button className="rounded bg-neutral-700 px-2 py-0.5 text-neutral-100 hover:bg-neutral-600 disabled:opacity-40" disabled={!photos.orig || !photos.edited || learning} onClick={learn}>
-            {tx(learning ? "对比中…" : "学这张图的改法")}
-          </button>
-          {check && (
-            <div>
-              <img src={check} alt={tx("原图 / 修过的 / 照着改")} className="w-full rounded" />
-              <div className="mt-1 flex justify-between text-neutral-500">
-                <span>{tx("原图")}</span>
-                <span>{tx("你修的")}</span>
-                <span>{tx("我照着改")}</span>
-              </div>
-            </div>
-          )}
         </div>
-      </details>
-      {[...SLIDERS.filter(([k]) => k !== "ref" || st?.ref), null, ...GRADE].map((row) => {
-        if (row === null)
-          return (
-            <div key="grade" className="flex items-center justify-between pt-1">
-              <span className="text-neutral-300">🎞 {tx("画质（整个画面）")}</span>
-              <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => setParams({...params, dehaze: 50, clear: 40})} title={tx("去灰 50 · 清晰 40")}>
-                {tx("推荐")}
-              </button>
-            </div>
-          );
-        const [k, label, hint] = row;
-        return (
-          <label key={k} className="flex items-center gap-2" title={tx(hint)}>
-            <span className="w-14 shrink-0 text-neutral-200">{tx(label)}</span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={params[k] ?? 0}
-              onChange={(e) => setParams({...params, [k]: Number(e.target.value)})}
-              onMouseUp={() => still && preview()} // after a drag, refresh the still if one is showing
-              onKeyDown={(e) => e.stopPropagation()} // arrows move the slider, not the playhead
-              className="min-w-0 flex-1 accent-pink-400"
-            />
-            <span className="w-7 text-right tabular-nums">{params[k] ?? 0}</span>
-          </label>
-        );
-      })}
-      <div className="flex flex-wrap items-center gap-1">
-        <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600 disabled:opacity-40" disabled={busy || !!job?.running} onClick={() => preview()}>
-          {tx(busy ? "生成中…" : "预览当前画面")}
-        </button>
-        <button
-          className="rounded bg-pink-600 px-2 py-0.5 text-white hover:bg-pink-500 disabled:opacity-40"
-          disabled={!!job?.running || !changed}
-          onClick={apply}
-          title={tx("按现在的参数重做整段素材（这台电脑上 4K 约 10–15 分钟，期间可以继续看片）")}
-        >
-          {changed ? tx("应用到整片") : `✓ ${tx("已应用")}`}
-        </button>
-      </div>
-      {job?.running && (
-        <div className="text-neutral-400">
-          {tx("整片美颜中")} {job.total ? Math.round((job.done / job.total) * 100) : 0}%{eta !== null ? ` · ${tx("还要约 {m} 分钟", {m: Math.max(1, Math.round(eta / 60))})}` : ""}
-          <div className="mt-1 h-1 rounded bg-neutral-800">
-            <div className="h-1 rounded bg-pink-400" style={{width: `${job.total ? (job.done / job.total) * 100 : 0}%`}} />
-          </div>
-        </div>
-      )}
-      {job?.error && <div className="break-all text-red-400">{tx("美颜出错：{e}", {e: job.error})}</div>}
-      {err && <div className="text-red-400">{err}</div>}
-      {still && (
-        <div>
-          <img src={still.url} alt={tx("美颜前后对比")} className="w-full rounded" />
-          <div className="mt-1 flex justify-between text-neutral-500">
-            <span>{tx("原图")}</span>
-            <span>{tx(still.face ? "美颜后" : "这一帧没认出正脸，不处理")}</span>
-          </div>
-        </div>
-      )}
-      {!still && <div className="text-neutral-500">{tx("把播放头停在有你脸的地方，点「预览当前画面」看前后对比；满意再应用到整片。")}</div>}
-    </div>
+        <Button className="w-full" icon={learning ? LoaderCircle : Wand2} disabled={!photos.orig || !photos.edited || learning} onClick={learn}>
+          {tx(learning ? "对比中…" : "学这张图的改法")}
+        </Button>
+        {check && (
+          <figure className="overflow-hidden rounded-lg ring-1 ring-ed-line2">
+            <img src={check} alt={tx("原图 / 修过的 / 照着改")} className="w-full" />
+            <figcaption className="flex justify-between bg-ed-raised px-2.5 py-1 text-[11px] text-ed-sub">
+              <span>{tx("原图")}</span>
+              <span>{tx("你修的")}</span>
+              <span>{tx("我照着改")}</span>
+            </figcaption>
+          </figure>
+        )}
+      </Section>
+    </>
   );
 }

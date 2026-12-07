@@ -22,3 +22,90 @@ input {
   background: #d9f6e9;
   color: #12342b;
 }
+
+/* ---------------------------------------------------------------- editor (app/edit) */
+.ed {
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* no color-scheme: dark here: the film's pages are iframes, and a scheme that differs from theirs makes them opaque */
+}
+.ed ::selection {
+  background: rgba(124, 108, 246, 0.35);
+  color: #fff;
+}
+.ed * {
+  scrollbar-width: thin;
+  scrollbar-color: #34343c transparent;
+}
+
+/* sliders: a thin track filled up to the thumb (--fill is set by the Slider component) */
+.ed-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.ed-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--tint, #7c6cf6) var(--fill, 0%), #2e2e36 var(--fill, 0%));
+}
+.ed-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s;
+}
+.ed-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.ed-range:focus {
+  outline: none;
+}
+
+/* tooltips on icon buttons: data-tip="…" (data-tip-side="right" | "bottom"; default above) */
+.ed [data-tip] {
+  position: relative;
+}
+.ed [data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  max-width: 320px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #2a2a31;
+  border: 1px solid #3a3a43;
+  color: #ececf1;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.ed [data-tip-side="right"]:hover::after {
+  left: calc(100% + 10px);
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ed [data-tip-side="bottom"]:hover::after {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+.ed [data-tip-side="bottom-end"]:hover::after {
+  left: auto;
+  right: 0;
+  bottom: auto;
+  top: calc(100% + 8px);
+  transform: none;
+}

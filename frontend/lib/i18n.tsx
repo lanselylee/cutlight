@@ -79,13 +79,13 @@ export function LangSwitch({className = ""}: {className?: string}) {
         setLang(l);
         (e.currentTarget as HTMLButtonElement).blur(); // keep keys going to the editor
       }}
-      className={`px-2 py-0.5 ${lang === l ? "bg-neutral-200 text-black" : "text-neutral-400 hover:text-white"}`}
+      className={`h-6 rounded-[5px] px-2 text-[11px] font-semibold transition-colors ${lang === l ? "bg-ed-hover text-ed-text ring-1 ring-ed-line2" : "text-ed-mute hover:text-ed-sub"}`}
     >
       {label}
     </button>
   );
   return (
-    <div className={`flex overflow-hidden rounded border border-neutral-700 text-xs ${className}`} title="Language / 语言">
+    <div className={`flex rounded-md bg-ed-bg p-0.5 ring-1 ring-ed-line ${className}`} title="Language / 语言">
       {btn("zh", "中")}
       {btn("en", "EN")}
     </div>

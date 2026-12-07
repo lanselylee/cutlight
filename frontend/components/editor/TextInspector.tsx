@@ -8,6 +8,8 @@ import {useEffect, useState} from "react";
 import {CaptionStyle, PageSpec, captionsState, fileUrl, pageSave, pageSpec} from "@/lib/film/api";
 import {Swatch} from "./Captions";
 import {tx} from "@/lib/i18n";
+import {LoaderCircle} from "lucide-react";
+import {Hint, Section, Slider, TextField} from "./ui";
 
 export const FONTS: [string, string][] = [
   ["AicutRoundSoft", "圆体 · 细"],
@@ -69,7 +71,12 @@ export function TextInspector({project, id, src, onSaved}: Props) {
     }
   };
 
-  if (err) return <div className="border-t border-neutral-800 pt-3 text-neutral-500">{tx("「{id}」没有可改的文字设置", {id})}</div>;
+  if (err)
+    return (
+      <Section>
+        <Hint>{tx("「{id}」没有可改的文字设置", {id})}</Hint>
+      </Section>
+    );
   if (!spec) return null;
   const lines = spec.lines as Line[] | undefined;
   const isTelop = Array.isArray(lines);
@@ -88,66 +95,35 @@ export function TextInspector({project, id, src, onSaved}: Props) {
   };
 
   return (
-    <div className="space-y-2 border-t border-neutral-800 pt-3">
+    <>
       <style>{fontCss}</style>
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-white">🔤 {tx("文字")} · {id}</span>
-        {saving && <span className="text-neutral-500">{tx("保存中…")}</span>}
-      </div>
-      {isTelop &&
-        lines!.map((ln, i) => (
-          <input
-            key={i}
-            value={ln.text}
-            onChange={(e) => setSpec({...spec, lines: lines!.map((x, j) => (j === i ? {...x, text: e.target.value} : x))})}
-            onBlur={() => save(spec)}
-            onKeyDown={(e) => {
-              e.stopPropagation();
-              if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-            }}
-            className="w-full rounded bg-neutral-800 px-2 py-1 text-neutral-100 outline-none focus:ring-1 focus:ring-pink-400"
-          />
-        ))}
-      {!isTelop &&
-        TEXT_KEYS.filter(([k]) => typeof spec[k] === "string").map(([k, label]) => (
-          <label key={k} className="flex items-center gap-2">
-            <span className="w-12 shrink-0 text-neutral-400">{tx(label)}</span>
-            <input
-              value={spec[k] as string}
-              onChange={(e) => setSpec({...spec, [k]: e.target.value})}
-              onBlur={() => save(spec)}
-              onKeyDown={(e) => {
-                e.stopPropagation();
-                if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-              }}
-              className="min-w-0 flex-1 rounded bg-neutral-800 px-2 py-1 text-neutral-100 outline-none focus:ring-1 focus:ring-pink-400"
+      <Section title={tx("文字")} right={saving ? <span className="flex items-center gap-1 text-[11px] text-ed-mute"><LoaderCircle size={11} className="animate-spin" />{tx("保存中…")}</span> : null}>
+        {isTelop &&
+          lines!.map((ln, i) => (
+            <TextField
+              key={i}
+              value={ln.text}
+              onChange={(v) => setSpec({...spec, lines: lines!.map((x, j) => (j === i ? {...x, text: v} : x))})}
+              onCommit={() => save(spec)}
             />
-          </label>
-        ))}
-      {size !== undefined && (
-        <label className="flex items-center gap-2">
-          <span className="w-12 shrink-0 text-neutral-200">{tx("字号")}</span>
-          <input
-            type="range"
-            min={30}
-            max={180}
-            value={size}
-            onChange={(e) => setSize(Number(e.target.value), false)}
-            onMouseUp={(e) => setSize(Number((e.target as HTMLInputElement).value), true)}
-            onKeyDown={(e) => e.stopPropagation()}
-            className="min-w-0 flex-1 accent-pink-400"
-          />
-          <span className="w-8 text-right tabular-nums">{size}</span>
-        </label>
-      )}
-      {isTelop && (
-        <>
-          <label className="flex items-center gap-2">
-            <span className="w-12 shrink-0 text-neutral-200">{tx("字体")}</span>
+          ))}
+        {!isTelop &&
+          TEXT_KEYS.filter(([k]) => typeof spec[k] === "string").map(([k, label]) => (
+            <label key={k} className="flex items-center gap-3">
+              <span className="w-14 shrink-0 text-[12px] text-ed-sub">{tx(label)}</span>
+              <TextField value={spec[k] as string} onChange={(v) => setSpec({...spec, [k]: v})} onCommit={() => save(spec)} />
+            </label>
+          ))}
+        {size !== undefined && (
+          <Slider label={tx("字号")} min={30} max={180} value={size} onChange={(v) => setSize(v, false)} onCommit={(v) => setSize(v, true)} labelWidth={56} />
+        )}
+        {isTelop && (
+          <label className="flex items-center gap-3">
+            <span className="w-14 shrink-0 text-[12px] text-ed-sub">{tx("字体")}</span>
             <select
               value={font}
               onChange={(e) => save({...spec, lines: lines!.map((ln) => ({...ln, font: e.target.value}))})}
-              className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-1 text-neutral-100"
+              className="h-8 min-w-0 flex-1 rounded-md border border-ed-line2 bg-ed-bg px-2 text-[13px] text-ed-text outline-none focus:border-accent"
               style={{fontFamily: `"${font}"`}}
             >
               {FONTS.map(([f, name]) => (
@@ -157,19 +133,18 @@ export function TextInspector({project, id, src, onSaved}: Props) {
               ))}
             </select>
           </label>
-          {styles.length > 0 && (
-            <>
-              <div className="text-neutral-400">{tx("样式（和字幕同一个样式库）")}</div>
-              <div className="grid grid-cols-4 gap-1">
-                {styles.map((s) => (
-                  <Swatch key={s.key} s={s} on={false} project={project} onClick={() => save(styled(spec, s))} />
-                ))}
-              </div>
-            </>
-          )}
-        </>
+        )}
+        <Hint>{tx("位置：在画面上直接拖动文字。")}</Hint>
+      </Section>
+      {isTelop && styles.length > 0 && (
+        <Section title={tx("样式（和字幕同一个样式库）")}>
+          <div className="grid grid-cols-3 gap-1.5">
+            {styles.map((s) => (
+              <Swatch key={s.key} s={s} on={false} project={project} onClick={() => save(styled(spec, s))} />
+            ))}
+          </div>
+        </Section>
       )}
-      <div className="text-neutral-500">{tx("位置：在画面上直接拖动文字。")}</div>
-    </div>
+    </>
   );
 }

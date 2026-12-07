@@ -3,10 +3,6 @@
  * lib/__tests__/i18n.test.ts fails when a Chinese string in the editor has no entry here.
  */
 export const EN: Record<string, string> = {
-  // ---------------------------------------------------------------- projects list
-  "AICUT 剪辑": "AICUT Editor",
-  "连不上剪辑服务：{e}（先运行 uvicorn api.editor:app --port 8001）": "Can't reach the editor service: {e} (start it with uvicorn api.editor:app --port 8001)",
-
   // ---------------------------------------------------------------- header + status line
   "正在打开…": "Opening…",
   "打不开：{e}": "Couldn't open: {e}",
@@ -46,22 +42,12 @@ export const EN: Record<string, string> = {
   "缩小时间线（-）": "Zoom out the timeline (-)",
   "放大时间线（+）": "Zoom in the timeline (+)",
   "全屏": "Fullscreen",
-  "F：全屏看（Esc 退出；双击画面也可以）": "F: watch fullscreen (Esc to leave; or double-click the picture)",
-  "收起侧栏": "Hide panel",
-  "侧栏": "Panel",
-  "收起右边的面板，画面更大": "Hide the right panel for a bigger picture",
   "拖动调整大小": "Drag to resize",
   "片中": "In film",
   "已选 {n} 段": "{n} clips selected",
   "点时间线上的片段选中": "Click a clip on the timeline to select it",
   "拖动可以移动位置": "Drag to move",
   "拖动移位": "drag to move",
-  "N 标注（标签 + 意见，AI 直接读）": "N Note (tags + comment, read by the AI)",
-  "F 全屏 · 拖灰色分隔线调大小": "F Fullscreen · drag the grey dividers to resize",
-  "空格 播放/暂停 · S 在播放头切开": "Space Play/pause · S Split at playhead",
-  "⌫ 删除并自动衔接 · M 静音": "⌫ Delete and close the gap · M Mute",
-  "⌘Z 撤销 · ⇧⌘Z 重做 · ⌘S 保存": "⌘Z Undo · ⇧⌘Z Redo · ⌘S Save",
-  "←/→ 逐帧（⇧ 一秒）· +/- 缩放": "←/→ Frame by frame (⇧ one second) · +/- Zoom",
   "拖主轨片段两端 = 裁剪": "Drag the ends of a main-track clip to trim",
 
   // ---------------------------------------------------------------- timeline
@@ -79,7 +65,6 @@ export const EN: Record<string, string> = {
   "标注没存上：{e}": "Note not saved: {e}",
   "标注已保存": "Note saved",
   "（新标注）": "(new note)",
-  "（{n} 条待处理）": "({n} open)",
   "从": "From",
   "到": "to",
   "起点设为播放头": "Set the start to the playhead",
@@ -94,11 +79,9 @@ export const EN: Record<string, string> = {
   "删除这条": "Delete this note",
   "标为未处理": "Mark as open",
   "标为已处理": "Mark as done",
-  "未处理": "Reopen",
-  "已处理": "Done",
   "删除这条标注": "Delete this note",
-  "把播放头停在有问题的地方，按 N 或点「🏷 标注」：从那里标 3 秒，起止可以再调。":
-    "Stop the playhead where something is off and press N or click “🏷 Note”: it marks 3 seconds from there, and you can adjust the ends.",
+  "把播放头停在有问题的地方，按 N 或点「标注」：从那里标 3 秒，起止可以再调。":
+    "Stop the playhead where something is off and press N or click “Note”: it marks 3 seconds from there, and you can adjust the ends.",
   // note tags (saved in Chinese; shown in English)
   "删掉": "Cut",
   "太长": "Too long",
@@ -142,7 +125,7 @@ export const EN: Record<string, string> = {
 
   // ---------------------------------------------------------------- captions
   "识别字幕": "Auto captions",
-  "（{n} 句）": "({n} lines)",
+  "{n} 句": "{n} lines",
   "把配音转成字幕（约半分钟）；会按你改过的词自动替换": "Turns the voice into captions (about 30 s); words you corrected before are replaced automatically",
   "识别中…": "Recognizing…",
   "重新识别": "Re-run",
@@ -153,7 +136,7 @@ export const EN: Record<string, string> = {
   "加到片子上": "Add to film",
   "改字幕": "Edit captions",
   "字幕样式": "Caption style",
-  "字幕样例": "Aa Bb",
+  "示例": "Aa Bb",
   "字幕样式：{name}": "Caption style: {name}",
   "字号": "Size",
   "位置": "Position",
@@ -328,4 +311,51 @@ export const EN: Record<string, string> = {
   "吃东西": "eating",
   "调试相机/准备": "setting up",
   "其他": "other",
+
+  // ---------------------------------------------------------------- layout (top bar, rail, inspector, transport)
+  "全部项目": "All projects",
+  "已保存": "Saved",
+  "属性面板": "Inspector",
+  "属性": "Inspector",
+  "收起": "Close",
+  "后退 5 秒": "Back 5 s",
+  "前进 5 秒": "Forward 5 s",
+  "播放": "Play",
+  "暂停": "Pause",
+  "取消选择": "Clear selection",
+  "片段": "Clip",
+  "时长": "Length",
+  "速度": "Speed",
+  "素材": "Source",
+  "视频": "Video",
+  "音频": "Audio",
+  "图文": "Text / graphics",
+  "图片": "Image",
+  "整片放进时间线": "Fit the whole film",
+  "适应": "Fit",
+  "降噪": "Noise reduction",
+  "预设": "Presets",
+  "脸部": "Face",
+  "编辑标注": "Edit note",
+  "新标注": "New note",
+  "全部标注": "All notes",
+  "采纳情况": "Acceptance",
+  // shortcuts panel
+  "快捷键": "Shortcuts",
+  "播放 / 暂停": "Play / pause",
+  "在播放头切开": "Split at the playhead",
+  "删除并自动衔接": "Delete and close the gap",
+  "标注（标签 + 意见，AI 直接读）": "Note (tags + comment, read by the AI)",
+  "逐帧": "Frame by frame",
+  "前后一秒": "One second",
+  "缩放时间线": "Zoom the timeline",
+  "拖其他轨道的片段可以换时间、换轨道": "Drag clips on other tracks to change their time or track",
+  "拖面板之间的分隔线调大小": "Drag the lines between panels to resize them",
+  // projects list
+  "我的项目": "My projects",
+  "选一个项目继续剪辑": "Pick a project to keep editing",
+  "{n} 个项目": "{n} projects",
+  "连不上剪辑服务": "Can't reach the editor service",
+  "在项目目录里先运行：": "Start it in the project folder:",
+  "还没有项目": "No projects yet",
 };

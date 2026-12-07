@@ -6,6 +6,8 @@
 import {useEffect, useRef, useState} from "react";
 import {CaptionLine, CaptionPage, CaptionStyle, CaptionsState, captionsPages, captionsRecognize, captionsState, fileUrl} from "@/lib/film/api";
 import {tx, txList} from "@/lib/i18n";
+import {Captions, EyeOff, LoaderCircle, Plus} from "lucide-react";
+import {Button, ErrorText, Hint, Section, Slider} from "./ui";
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 
@@ -27,26 +29,31 @@ export function Swatch({s, on, project, onClick}: {s: CaptionStyle; on: boolean;
   const stroke = s.stroke ? {WebkitTextStroke: `${(s.strokeW ?? 0.16) * 18}px ${s.stroke}`, paintOrder: "stroke fill"} : {};
   return (
     <button
-      onClick={onClick}
-      title={tx(s.name)}
-      className={`flex h-12 flex-col items-center justify-center rounded bg-[linear-gradient(135deg,#8a9bb0,#c9b8a0)] ${on ? "ring-2 ring-pink-400" : "hover:ring-1 hover:ring-neutral-400"}`}
+      onClick={(e) => {
+        onClick();
+        e.currentTarget.blur();
+      }}
+      data-tip={tx(s.name)}
+      className={`group flex flex-col overflow-hidden rounded-lg text-left ring-1 transition ${on ? "ring-2 ring-accent" : "ring-ed-line2 hover:ring-ed-mute"}`}
     >
-      <span
-        className="whitespace-nowrap rounded-full px-1.5 leading-6"
-        style={{
-          fontFamily: `"${s.font}"`,
-          fontWeight: s.weight ?? 400,
-          fontSize: 17,
-          color: s.fill,
-          letterSpacing: `${s.track ?? 0.05}em`,
-          background: s.plate ? `${s.plate}${Math.round((s.plateAlpha ?? 0.9) * 255).toString(16).padStart(2, "0")}` : undefined,
-          textShadow: s.shadow ? "0 1px 3px rgba(42,30,22,.6)" : undefined,
-          ...stroke,
-        }}
-      >
-        {tx("字幕样例")}
+      <span className="grid h-11 w-full place-items-center bg-[linear-gradient(135deg,#5d6b7d,#a8977f)]">
+        <span
+          className="whitespace-nowrap rounded-full px-1.5 leading-6"
+          style={{
+            fontFamily: `"${s.font}"`,
+            fontWeight: s.weight ?? 400,
+            fontSize: 16,
+            color: s.fill,
+            letterSpacing: `${s.track ?? 0.05}em`,
+            background: s.plate ? `${s.plate}${Math.round((s.plateAlpha ?? 0.9) * 255).toString(16).padStart(2, "0")}` : undefined,
+            textShadow: s.shadow ? "0 1px 3px rgba(42,30,22,.6)" : undefined,
+            ...stroke,
+          }}
+        >
+          {tx("示例")}
+        </span>
       </span>
-      <span className="text-[10px] text-white/90 [text-shadow:0_1px_2px_#000]">{tx(s.name)}</span>
+      <span className={`w-full truncate px-1.5 py-1 text-[10px] ${on ? "bg-accent/20 text-accent-ink" : "bg-ed-raised text-ed-sub"}`}>{tx(s.name)}</span>
     </button>
   );
 }
@@ -57,7 +64,6 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const wasRunning = useRef(false);
-  const [open, setOpen] = useState(true);
 
   useEffect(() => {
     captionsState(project).then((s) => {
@@ -128,87 +134,93 @@ export function CaptionsPanel({project, onFilm, footageT, onPages, onSeekFootage
   const nowLine = footageT === null ? null : lines.find((l) => l.from <= footageT && footageT < l.to)?.id;
 
   return (
-    <div className="space-y-2 border-t border-neutral-800 pt-3">
+    <>
       <style>{fontCss}</style>
-      <div className="flex items-center justify-between">
-        <button className="whitespace-nowrap text-sm font-medium text-white" onClick={() => setOpen((o) => !o)}>
-          💬 {tx("识别字幕")} {lines.length ? <span className="text-neutral-400">{tx("（{n} 句）", {n: lines.length})}</span> : null}
-        </button>
-        <div className="flex gap-1">
-          <button className="whitespace-nowrap rounded bg-pink-600 px-2 py-0.5 text-white hover:bg-pink-500 disabled:opacity-40" disabled={running || !!busy} onClick={recognize}
-            title={tx("把配音转成字幕（约半分钟）；会按你改过的词自动替换")}>
+      <Section>
+        <div className="flex gap-1.5">
+          <Button variant="primary" className="flex-1" icon={running ? LoaderCircle : Captions} disabled={running || !!busy} onClick={recognize} tip={tx("把配音转成字幕（约半分钟）；会按你改过的词自动替换")} tipSide="bottom">
             {tx(running ? "识别中…" : lines.length ? "重新识别" : "识别字幕")}
-          </button>
+          </Button>
           {onFilm && (
-            <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => st?.src && onPages(st.src, [], tx("去掉字幕"))} title={tx("从片子上去掉字幕（可撤销）")}>
+            <Button variant="ghost" icon={EyeOff} onClick={() => st?.src && onPages(st.src, [], tx("去掉字幕"))} tip={tx("从片子上去掉字幕（可撤销）")} tipSide="bottom-end">
               {tx("去掉")}
-            </button>
+            </Button>
           )}
           {!onFilm && lines.length > 0 && (
-            <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={() => lay({}, tx("加上字幕"))}>
+            <Button icon={Plus} onClick={() => lay({}, tx("加上字幕"))}>
               {tx("加到片子上")}
-            </button>
+            </Button>
           )}
         </div>
-      </div>
-      {open && st && (
-        <>
-          <div className="text-neutral-400">{tx("字幕样式")}</div>
-          <div className="grid grid-cols-4 gap-1">
+        {busy && (
+          <div className="flex items-center gap-2 text-[12px] text-ed-sub">
+            <LoaderCircle size={13} className="animate-spin" />
+            {busy}
+          </div>
+        )}
+        {st?.job?.error && <ErrorText>{tx("识别出错：{e}", {e: st.job.error})}</ErrorText>}
+        {err && <ErrorText>{err}</ErrorText>}
+        {!lines.length && !running && <Hint>{tx("点「识别字幕」，把配音转成一句句字幕；样式可以随时换，每句都能改字。")}</Hint>}
+      </Section>
+      {st && (
+        <Section title={tx("字幕样式")}>
+          <div className="grid grid-cols-4 gap-1.5">
             {st.styles.map((s) => (
               <Swatch key={s.key} s={s} on={st.style === s.key} project={project} onClick={() => lines.length && lay({style: s.key}, tx("字幕样式：{name}", {name: tx(s.name)}))} />
             ))}
           </div>
           {(["size", "y"] as const).map((k) => (
-            <label key={k} className="flex items-center gap-2">
-              <span className="w-12 shrink-0 text-neutral-200">{tx(k === "size" ? "字号" : "位置")}</span>
-              <input
-                type="range"
-                min={k === "size" ? 36 : 0.55}
-                max={k === "size" ? 80 : 0.92}
-                step={k === "size" ? 1 : 0.01}
-                value={st[k]}
-                onChange={(e) => setSt({...st, [k]: Number(e.target.value)})}
-                onMouseUp={() => lines.length && lay({[k]: st[k]}, tx(k === "size" ? "字幕字号" : "字幕位置"))}
-                onKeyDown={(e) => e.stopPropagation()}
-                className="min-w-0 flex-1 accent-pink-400"
-              />
-              <span className="w-9 text-right tabular-nums">{k === "size" ? st.size : `${Math.round(st.y * 100)}%`}</span>
-            </label>
+            <Slider
+              key={k}
+              label={tx(k === "size" ? "字号" : "位置")}
+              min={k === "size" ? 36 : 0.55}
+              max={k === "size" ? 80 : 0.92}
+              step={k === "size" ? 1 : 0.01}
+              value={st[k]}
+              onChange={(v) => setSt({...st, [k]: v})}
+              onCommit={() => lines.length && lay({[k]: st[k]}, tx(k === "size" ? "字幕字号" : "字幕位置"))}
+              format={(v) => (k === "size" ? String(v) : `${Math.round(v * 100)}%`)}
+              labelWidth={44}
+            />
           ))}
-          {busy && <div className="text-neutral-400">{busy}</div>}
-          {st.job?.error && <div className="break-all text-red-400">{tx("识别出错：{e}", {e: st.job.error})}</div>}
-          {err && <div className="text-red-400">{err}</div>}
-          {!!st.fixed?.length && (
-            <div className="text-neutral-500" title={tx("Gemini 按读音改正的词，不对可以在下面直接改")}>
-              {tx("已自动改正：")}{txList(st.fixed.filter(([a]) => a !== "!").map(([a, b]) => `${a}→${b}`))}
-            </div>
-          )}
-          {lines.length > 0 && (
-            <div className="max-h-72 space-y-0.5 overflow-y-auto pr-1">
-              {lines.map((l) => (
-                <div key={l.id} className={`flex items-center gap-1 rounded px-1 ${l.id === nowLine ? "bg-pink-500/20" : ""}`}>
-                  <button className="w-11 shrink-0 text-left tabular-nums text-neutral-500 hover:text-white" onClick={() => onSeekFootage(Math.min(l.from + 0.2, (l.from + l.to) / 2))} title={tx("跳到这句")}>
-                    {fmt(l.from)}
-                  </button>
-                  <input
-                    value={l.text}
-                    onChange={(e) => editLine(l.id, e.target.value)}
-                    onBlur={() => commitLine(l.id)}
-                    onKeyDown={(e) => {
-                      e.stopPropagation();
-                      if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-                    }}
-                    className="min-w-0 flex-1 rounded bg-transparent px-1 text-neutral-100 outline-none hover:bg-neutral-800 focus:bg-neutral-800 focus:ring-1 focus:ring-pink-400"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-          {!lines.length && !running && <div className="text-neutral-500">{tx("点「识别字幕」，把配音转成一句句字幕；样式可以随时换，每句都能改字。")}</div>}
-        </>
+        </Section>
       )}
-    </div>
+      {st && lines.length > 0 && (
+        <Section title={tx("{n} 句", {n: lines.length})}>
+          {!!st.fixed?.length && (
+            <Hint className="rounded-md bg-ed-raised px-2.5 py-1.5">
+              <span data-tip={tx("Gemini 按读音改正的词，不对可以在下面直接改")} data-tip-side="bottom">
+                {tx("已自动改正：")}
+                {txList(st.fixed.filter(([a]) => a !== "!").map(([a, b]) => `${a}→${b}`))}
+              </span>
+            </Hint>
+          )}
+          <div className="-mx-1.5 space-y-px">
+            {lines.map((l) => (
+              <div key={l.id} className={`flex items-center gap-1 rounded-md px-1.5 ${l.id === nowLine ? "bg-accent/15" : "hover:bg-ed-raised"}`}>
+                <button
+                  className={`w-10 shrink-0 text-left text-[11px] tabular-nums ${l.id === nowLine ? "text-accent-ink" : "text-ed-mute hover:text-ed-text"}`}
+                  onClick={() => onSeekFootage(Math.min(l.from + 0.2, (l.from + l.to) / 2))}
+                  title={tx("跳到这句")}
+                >
+                  {fmt(l.from)}
+                </button>
+                <input
+                  value={l.text}
+                  onChange={(e) => editLine(l.id, e.target.value)}
+                  onBlur={() => commitLine(l.id)}
+                  onKeyDown={(e) => {
+                    e.stopPropagation();
+                    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                  }}
+                  className="h-7 min-w-0 flex-1 rounded bg-transparent px-1.5 text-[13px] text-ed-text outline-none focus:bg-ed-bg focus:ring-1 focus:ring-accent"
+                />
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+    </>
   );
 }
 

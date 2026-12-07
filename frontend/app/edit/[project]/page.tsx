@@ -12,11 +12,18 @@ import {Timeline} from "@/components/editor/Timeline";
 import {FilmComposition, FilmProps} from "@/lib/film/FilmComposition";
 import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, readNotes, saveFilm, saveNotes, exportFilm, ExportJob, reveal, cleanAudio, CleanMode, separate, SeparateState} from "@/lib/film/api";
 import {Note, anchorAt, moveNote, newNote, timeOf} from "@/lib/film/notes";
-import {Habits, RULE_NAMES, Rule, Suggestion, learned, speechOn, suggest} from "@/lib/film/suggest";
+import {Habits, Suggestion, learned, speechOn, suggest} from "@/lib/film/suggest";
 import {Durations, Film, clips, filmLength, findClip, length, mainTrack, parseFilm, serializeFilm} from "@/lib/film/model";
 import {captionTrack, clipAt, linkLayers, moveClip, moveLayer, remove, setCaptions, split, splitLayer, toggleMute, trim} from "@/lib/film/ops";
 import {StageSelect} from "@/components/editor/StageSelect";
-import {LangSwitch, tx, txList, useLang} from "@/lib/i18n";
+import {LangSwitch, tx, useLang} from "@/lib/i18n";
+import {SuggestionPanel} from "@/components/editor/Suggestions";
+import {Badge, Button, Empty, Section} from "@/components/editor/ui";
+import {
+  AlertCircle, AudioLines, Captions as CaptionsIcon, Check, ChevronLeft, Download, FileVideo, FolderOpen, Image as ImageIcon, Keyboard, Lightbulb,
+  LoaderCircle, Maximize, MousePointerClick, Music, PanelRight, Pause, Play, Redo2, Save, Scissors, SkipBack, SkipForward, Sparkles, Tag, Trash2,
+  Type, Undo2, VolumeX, X, ZoomIn, ZoomOut, type LucideIcon,
+} from "lucide-react";
 
 const FPS = 30;
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
@@ -34,8 +41,21 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [pxPerSec, setPxPerSec] = useState(10);
   // layout: how tall the timeline is and how wide the side panel is (dragged by the person, remembered)
   const [timelineH, setTimelineH] = useStored("aicut.timelineH", 300);
-  const [asideW, setAsideW] = useStored("aicut.asideW", 320);
-  const [asideOpen, setAsideOpen] = useStored("aicut.asideOpen", 1);
+  const [panelW, setPanelW] = useStored("aicut.panelW", 340);
+  const [tab, setTab] = useStored("aicut.tab", 0); // which tool panel is open (index in TABS), -1 for none
+  const [inspectorOpen, setInspectorOpen] = useStored("aicut.inspector", 1);
+  const [playing, setPlaying] = useState(false);
+  const timelineBox = useRef<HTMLDivElement>(null);
+  // the preview area's size, so the player can fit the film exactly (no letterbox frame around a portrait video)
+  const stageBox = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState({w: 0, h: 0});
+  useEffect(() => {
+    const el = stageBox.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setStage({w: e.contentRect.width, h: e.contentRect.height}));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [dirty, setDirty] = useState(false);
   const [status, setStatus] = useState(() => tx("正在打开…"));
   const player = useRef<PlayerRef>(null);
@@ -223,6 +243,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
     // its ends can be moved after with 从 / 到
     const [a, b] = [Math.max(0, Math.min(playhead, total - 3)), Math.min(total, Math.max(playhead, 0) + 3)];
     player.current?.pause();
+    setTab(TAB_NOTES);
     setDraft(newNote(film, durations, a, b));
   };
   const saveNote = (n: Note) => {
@@ -238,6 +259,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
   };
   const pickNote = (n: Note) => {
     seek(noteTimes(n)[0]);
+    setTab(TAB_NOTES);
     setDraft(n);
   };
 
@@ -317,8 +339,18 @@ export default function EditorPage({params}: {params: {project: string}}) {
     const p = player.current;
     if (!p) return;
     const on = (e: {detail: {frame: number}}) => setPlayhead(e.detail.frame / FPS);
+    const play = () => setPlaying(true);
+    const stop = () => setPlaying(false);
     p.addEventListener("frameupdate", on);
-    return () => p.removeEventListener("frameupdate", on);
+    p.addEventListener("play", play);
+    p.addEventListener("pause", stop);
+    p.addEventListener("ended", stop);
+    return () => {
+      p.removeEventListener("frameupdate", on);
+      p.removeEventListener("play", play);
+      p.removeEventListener("pause", stop);
+      p.removeEventListener("ended", stop);
+    };
   }, [props]);
 
   // ---------------------------------------------------------------- keys
@@ -371,264 +403,484 @@ export default function EditorPage({params}: {params: {project: string}}) {
     return a.src && /\.(mov|mp4|m4v)$/i.test(a.src) && a.srcT !== undefined ? a.srcT : null;
   })();
   const videosMissing = proxy?.missing.length ?? 0;
+  const openNotes = notes.filter((n) => !n.done).length;
+  const zoomTo = (px: number) => setPxPerSec(Math.min(200, Math.max(1, px)));
+  const fit = () => {
+    const w = timelineBox.current?.clientWidth ?? 1000;
+    if (total > 0) zoomTo((w - 140) / total);
+  };
+
+  const panels: Record<TabKey, React.ReactNode> = {
+    notes: (
+      <NotesPanel
+        notes={notes}
+        draft={draft}
+        times={noteTimes}
+        playhead={playhead}
+        onDraft={setDraft}
+        onSetEnd={setNoteEnd}
+        onSave={saveNote}
+        onDelete={(id) => {
+          storeNotes(notes.filter((n) => n.id !== id));
+          if (draft?.id === id) setDraft(null);
+        }}
+        onToggleDone={(id) => storeNotes(notes.map((n) => (n.id === id ? {...n, done: !n.done} : n)))}
+        onPick={pickNote}
+      />
+    ),
+    sound: (
+      <SoundPanel
+        mode={cleanMode}
+        strength={strength}
+        busy={soundBusy}
+        selected={film ? soundClips(film, selected).length : 0}
+        current={selSound}
+        sep={sep}
+        voiceVol={film && hasKind("voice") ? kindVolume(film, "voice") : null}
+        musicVol={film && hasKind("music") ? kindVolume(film, "music") : null}
+        onMode={setCleanMode}
+        onStrength={setStrength}
+        onApply={applyClean}
+        onRestore={restore}
+        onSeparate={startSeparate}
+        onVolume={(k, v) => film && apply(setKindVolume(film, k, v), {op: "volume", kind: k, volume: v})}
+      />
+    ),
+    captions: (
+      <CaptionsPanel
+        project={project}
+        onFilm={!!film && captionTrack(film) >= 0}
+        footageT={footageT}
+        onPages={(src, pages, why) => {
+          if (!film) return;
+          apply(setCaptions(film, durations, src, pages), {op: "captions", why, lines: pages.length});
+          setStatus(pages.length ? tx("{why}：已放到片子上（记得保存）", {why}) : tx("字幕已去掉（记得保存）"));
+        }}
+        onSeekFootage={(t) => {
+          if (!film) return;
+          const c = clips(film.tracks[mainTrack(film)]).find((m) => m.tag === "video" && m.in <= t && t < (m.out ?? Infinity));
+          if (c) seek(c.at + (t - c.in) / c.speed);
+        }}
+      />
+    ),
+    beauty: (
+      <BeautyPanel
+        project={project}
+        footageT={footageT}
+        onApplied={async () => {
+          setStatus(tx("美颜已应用，正在更新预览文件…"));
+          setProxy(await proxies(project, true));
+        }}
+      />
+    ),
+    suggest: (
+      <SuggestionPanel
+        suggestions={suggestions}
+        facts={facts}
+        habits={habitStats}
+        focus={focus}
+        onAnalyse={async () => setFacts(await analysis(project, true))}
+        onPick={(sg) => {
+          setFocus(sg.key);
+          seek(sg.from);
+        }}
+        onDecide={decide}
+        odds={odds}
+      />
+    ),
+    keys: <Shortcuts />,
+  };
+  const badge: Partial<Record<TabKey, React.ReactNode>> = {
+    notes: openNotes ? <Badge tone="amber">{openNotes}</Badge> : null,
+    suggest: suggestions.length ? <Badge>{suggestions.length}</Badge> : null,
+  };
+  const current = TABS[tab];
 
   return (
-    <div className="flex h-screen flex-col bg-neutral-900 text-neutral-100">
-      <header className="flex items-center gap-3 border-b border-neutral-800 px-4 py-2 text-sm">
-        <Link href="/edit" className="text-neutral-400 hover:text-white">
-          AICUT
+    <div className="ed flex h-screen flex-col overflow-hidden bg-ed-bg text-[13px] text-ed-text">
+      {/* ---------------------------------------------------------------- top bar */}
+      <header className="flex h-12 shrink-0 items-center gap-3 border-b border-ed-line bg-ed-panel pl-2 pr-3">
+        <Link href="/edit" className="flex items-center gap-1.5 rounded-md py-1 pl-1 pr-2 text-ed-sub transition-colors hover:bg-ed-hover hover:text-ed-text" data-tip={tx("全部项目")} data-tip-side="bottom">
+          <ChevronLeft size={15} />
+          <span className="grid h-6 w-6 place-items-center rounded-md bg-gradient-to-br from-accent to-fuchsia-500 text-[11px] font-bold text-white shadow-sm">A</span>
+          <span className="text-[13px] font-semibold tracking-wide text-ed-text">AICUT</span>
         </Link>
-        <span className="font-medium">{project}</span>
-        {dirty && <span className="text-amber-400">● {tx("未保存")}</span>}
-        <span className="text-neutral-500">{status}</span>
-        <div className="ml-auto flex items-center gap-2">
-          <LangSwitch />
+        <div className="h-5 w-px bg-ed-line2" />
+        <span className="truncate text-[13px] font-medium text-ed-text">{project}</span>
+        {dirty ? (
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+            {tx("未保存")}
+          </span>
+        ) : film ? (
+          <span className="flex shrink-0 items-center gap-1 text-[11px] text-ed-mute">
+            <Check size={12} />
+            {tx("已保存")}
+          </span>
+        ) : null}
+        {status && <span className="min-w-0 truncate text-[12px] text-ed-mute">{status}</span>}
+
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           {videosMissing > 0 && !proxy?.job?.running && (
-            <button className="rounded bg-neutral-700 px-2 py-1 hover:bg-neutral-600" onClick={async () => setProxy(await proxies(project, true))}>
+            <Button variant="soft" icon={FileVideo} onClick={async () => setProxy(await proxies(project, true))}>
               {tx("生成预览文件（{n}）", {n: videosMissing})}
-            </button>
+            </Button>
           )}
           {proxy?.job?.running && (
-            <span className="text-neutral-400">
+            <span className="flex items-center gap-1.5 text-[12px] text-ed-sub">
+              <LoaderCircle size={13} className="animate-spin" />
               {tx("预览文件 {done}/{total}…", {done: proxy.job.done, total: proxy.job.total})}
             </span>
           )}
-          <button className="rounded px-2 py-1 hover:bg-neutral-800 disabled:opacity-40" disabled={!past.length} onClick={undo}>
-            {tx("撤销")}
-          </button>
-          <button className="rounded px-2 py-1 hover:bg-neutral-800 disabled:opacity-40" disabled={!future.length} onClick={redo}>
-            {tx("重做")}
-          </button>
-          <button className="rounded bg-blue-600 px-3 py-1 hover:bg-blue-500 disabled:opacity-40" disabled={!dirty} onClick={save}>
+          <LangSwitch />
+          <div className="mx-1 h-5 w-px bg-ed-line2" />
+          <Button variant="ghost" icon={Undo2} tip={`${tx("撤销")}  ⌘Z`} tipSide="bottom" disabled={!past.length} onClick={undo} />
+          <Button variant="ghost" icon={Redo2} tip={`${tx("重做")}  ⇧⌘Z`} tipSide="bottom" disabled={!future.length} onClick={redo} />
+          <Button variant="ghost" icon={PanelRight} active={!!inspectorOpen} tip={tx("属性面板")} tipSide="bottom" onClick={() => setInspectorOpen(inspectorOpen ? 0 : 1)} />
+          <div className="mx-1 h-5 w-px bg-ed-line2" />
+          <Button icon={Save} disabled={!dirty} onClick={save} tip="⌘S" tipSide="bottom">
             {tx("保存")}
-          </button>
+          </Button>
           {exporting?.running ? (
-            <span className="tabular-nums text-amber-300" title={tx("导出在后台进行，可以继续看片")}>
-              {tx("导出中")} · {tx(STAGES[exporting.stage] ?? exporting.stage)} {Math.round(exporting.progress * 100)}%
-            </span>
+            <div
+              className="relative h-8 w-40 overflow-hidden rounded-md bg-ed-raised ring-1 ring-accent/50"
+              data-tip={`${tx(STAGES[exporting.stage] ?? exporting.stage)} · ${tx("导出在后台进行，可以继续看片")}`}
+              data-tip-side="bottom-end"
+            >
+              <div className="absolute inset-y-0 left-0 bg-accent/35 transition-[width] duration-700" style={{width: `${Math.round(exporting.progress * 100)}%`}} />
+              <span className="relative flex h-full items-center justify-center gap-1.5 text-[12px] font-medium tabular-nums">
+                <LoaderCircle size={13} className="animate-spin" />
+                {tx("导出中")} {Math.round(exporting.progress * 100)}%
+              </span>
+            </div>
           ) : (
-            <button className="rounded bg-emerald-600 px-3 py-1 hover:bg-emerald-500" onClick={startExport} title={tx("按原片分辨率导出成片（会先保存）")}>
+            <Button variant="primary" size="md" icon={Download} onClick={startExport} tip={tx("按原片分辨率导出成片（会先保存）")} tipSide="bottom-end">
               {tx("导出")}
-            </button>
+            </Button>
           )}
           {exporting && !exporting.running && exporting.out && (
-            <button className="text-emerald-300 hover:underline" onClick={() => reveal(project, exporting.out!)}>
-              ✓ {tx("已导出（{s}s）· 在访达中显示", {s: exporting.seconds ?? 0})}
-            </button>
+            <Button
+              variant="ghost"
+              className="!text-emerald-300"
+              icon={FolderOpen}
+              tip={tx("已导出（{s}s）· 在访达中显示", {s: exporting.seconds ?? 0})}
+              tipSide="bottom-end"
+              onClick={() => reveal(project, exporting.out!)}
+            />
           )}
-          {exporting?.error && <span className="max-w-xs truncate text-red-400" title={exporting.error}>{tx("导出失败：{e}", {e: exporting.error})}</span>}
+          {exporting?.error && <Button variant="danger" icon={AlertCircle} tip={tx("导出失败：{e}", {e: exporting.error})} tipSide="bottom-end" />}
         </div>
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center bg-black p-3">
-          {props && film && total > 0 && (
-            <StageSelect
-              pages={film.tracks.flatMap((tr, i) =>
-                i === mainTrack(film) ? [] : clips(tr).filter((c) => c.tag === "iframe" && c.at <= playhead + 1e-3 && playhead < c.at + length(c, durations)).map((c) => c.id),
-              )}
-              selected={selected}
-              filmWidth={film.width}
-              onSelect={(id) => setSelected([id])}
-              onClear={() => setSelected([])}
-              onMove={(id, dx, dy) => {
-                apply(moveLayer(film, id, dx, dy), {op: "move", clip: describe(id), dx: Math.round(dx), dy: Math.round(dy)});
-                setStatus(tx("已移动 {id}（记得保存）", {id}));
+        {/* ---------------------------------------------------------------- tool rail + panel */}
+        <nav className="relative z-30 flex w-[76px] shrink-0 flex-col items-center gap-1 border-r border-ed-line bg-ed-panel py-2">
+          {TABS.map((t, i) => (
+            <button
+              key={t.key}
+              onClick={(e) => {
+                setTab(tab === i ? -1 : i);
+                e.currentTarget.blur();
               }}
+              className={`group relative flex w-[66px] flex-col items-center gap-1 rounded-lg py-2 transition-colors ${t.key === "keys" ? "mt-auto" : ""} ${
+                tab === i ? "bg-accent/15 text-accent-ink" : "text-ed-mute hover:bg-ed-hover hover:text-ed-text"
+              }`}
             >
-            <Player
-              ref={player}
-              component={FilmComposition}
-              inputProps={props}
-              durationInFrames={Math.max(1, Math.ceil(total * FPS))}
-              compositionWidth={film.width}
-              compositionHeight={film.height}
-              fps={FPS}
-              style={{width: "100%", maxHeight: "100%", aspectRatio: `${film.width} / ${film.height}`}}
-              acknowledgeRemotionLicense
-              // music + sound effects + the footage's own sound can overlap a lot (a title with several sounds over
-              // a music cue); the default of 5 shared tags throws as soon as a sixth plays at once
-              numberOfSharedAudioTags={32}
-              allowFullscreen
-              doubleClickToFullscreen
-            />
-            </StageSelect>
-          )}
-          <div className="mt-2 flex items-center gap-4 text-sm text-neutral-400">
-            <div className="mr-4 flex items-center gap-1">
-              <ToolButton label={`✂ ${tx("切开")}`} hint={tx("S：在播放头处切开")} onClick={doSplit} />
-              <ToolButton label={`🗑 ${tx("删除")}`} hint={tx("⌫：删除选中的片段，后面自动接上")} onClick={doDelete} disabled={!selected.length} />
-              <ToolButton label={`🔇 ${tx("静音")}`} hint="M" onClick={doMute} disabled={!selected.length} />
-              <ToolButton label={`🏷 ${tx("标注")}`} hint={tx("N：从播放头起标 3 秒（起止可再调），写意见")} onClick={startNote} />
-            </div>
-            <button onClick={() => seek(Math.max(0, playhead - 5))}>◀◀</button>
-            <button className="text-lg text-white" onClick={() => player.current?.toggle()}>
-              ▶︎❚❚
+              {tab === i && <span className="absolute -left-[5px] top-2 bottom-2 w-[3px] rounded-r bg-accent" />}
+              <t.icon size={19} strokeWidth={1.8} />
+              <span className="max-w-full truncate px-0.5 text-[10px] font-medium">{tx(t.label)}</span>
+              {badge[t.key] && <span className="absolute right-1 top-1">{badge[t.key]}</span>}
             </button>
-            <button onClick={() => seek(Math.min(total, playhead + 5))}>▶▶</button>
-            <span className="tabular-nums">
-              {fmt(playhead)} / {fmt(total)}
+          ))}
+        </nav>
+        {current && (
+          <>
+            <aside className="flex shrink-0 flex-col bg-ed-panel" style={{width: panelW}}>
+              <div className="flex h-11 shrink-0 items-center justify-between border-b border-ed-line pl-4 pr-2">
+                <h2 className="flex items-center gap-2 text-[13px] font-semibold">
+                  <current.icon size={15} className="text-accent-ink" />
+                  {tx(current.title)}
+                </h2>
+                <Button variant="ghost" size="xs" icon={X} tip={tx("收起")} tipSide="bottom-end" onClick={() => setTab(-1)} />
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto">{panels[current.key]}</div>
+            </aside>
+            <Splitter dir="x" onDrag={(dx) => setPanelW((w) => Math.min(640, Math.max(260, w + dx)))} />
+          </>
+        )}
+
+        {/* ---------------------------------------------------------------- preview */}
+        <main className="flex min-w-0 flex-1 flex-col">
+          <div ref={stageBox} className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#17171b_0%,#0b0b0d_70%)] p-5">
+            {props && film && total > 0 ? (
+              <StageSelect
+                pages={film.tracks.flatMap((tr, i) =>
+                  i === mainTrack(film) ? [] : clips(tr).filter((c) => c.tag === "iframe" && c.at <= playhead + 1e-3 && playhead < c.at + length(c, durations)).map((c) => c.id),
+                )}
+                selected={selected}
+                filmWidth={film.width}
+                onSelect={(id) => setSelected([id])}
+                onClear={() => setSelected([])}
+                onMove={(id, dx, dy) => {
+                  apply(moveLayer(film, id, dx, dy), {op: "move", clip: describe(id), dx: Math.round(dx), dy: Math.round(dy)});
+                  setStatus(tx("已移动 {id}（记得保存）", {id}));
+                }}
+              >
+                <Player
+                  ref={player}
+                  component={FilmComposition}
+                  inputProps={props}
+                  durationInFrames={Math.max(1, Math.ceil(total * FPS))}
+                  compositionWidth={film.width}
+                  compositionHeight={film.height}
+                  fps={FPS}
+                  style={{...fitted(film.width, film.height, stage.w - 40, stage.h - 40), borderRadius: 6, overflow: "hidden", boxShadow: "0 12px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06)"}}
+                  acknowledgeRemotionLicense
+                  // music + sound effects + the footage's own sound can overlap a lot (a title with several sounds over
+                  // a music cue); the default of 5 shared tags throws as soon as a sixth plays at once
+                  numberOfSharedAudioTags={32}
+                  allowFullscreen
+                  doubleClickToFullscreen
+                />
+              </StageSelect>
+            ) : (
+              <span className="flex items-center gap-2 text-ed-mute">
+                <LoaderCircle size={16} className="animate-spin" />
+                {status || tx("正在打开…")}
+              </span>
+            )}
+          </div>
+          <div className="relative flex h-12 shrink-0 items-center border-t border-ed-line bg-ed-panel px-4">
+            <span className="text-[12px] tabular-nums">
+              <span className="text-ed-text">{fmt(playhead)}</span>
+              <span className="text-ed-mute"> / {fmt(total)}</span>
             </span>
-            <div className="ml-4 flex items-center gap-1">
-              <ToolButton label="－" hint={tx("缩小时间线（-）")} onClick={() => setPxPerSec((x) => Math.max(1, x / 1.5))} />
-              <ToolButton label="＋" hint={tx("放大时间线（+）")} onClick={() => setPxPerSec((x) => Math.min(200, x * 1.5))} />
+            <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2">
+              <Button variant="ghost" icon={SkipBack} tip={tx("后退 5 秒")} onClick={() => seek(Math.max(0, playhead - 5))} />
+              <button
+                onClick={(e) => {
+                  player.current?.toggle();
+                  e.currentTarget.blur();
+                }}
+                data-tip={`${tx(playing ? "暂停" : "播放")}  Space`}
+                className="grid h-9 w-9 place-items-center rounded-full bg-ed-text text-ed-bg shadow-md transition-transform hover:scale-105"
+              >
+                {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
+              </button>
+              <Button variant="ghost" icon={SkipForward} tip={tx("前进 5 秒")} onClick={() => seek(Math.min(total, playhead + 5))} />
             </div>
-            <div className="ml-4 flex items-center gap-1">
-              <ToolButton label={`⛶ ${tx("全屏")}`} hint={tx("F：全屏看（Esc 退出；双击画面也可以）")} onClick={() => player.current?.requestFullscreen()} />
-              <ToolButton label={asideOpen ? `⇥ ${tx("收起侧栏")}` : `⇤ ${tx("侧栏")}`} hint={tx("收起右边的面板，画面更大")} onClick={() => setAsideOpen(asideOpen ? 0 : 1)} />
+            <div className="ml-auto">
+              <Button variant="ghost" icon={Maximize} tip={`${tx("全屏")}  F`} tipSide="bottom-end" onClick={() => player.current?.requestFullscreen()} />
             </div>
           </div>
-        </div>
-        {asideOpen ? <Splitter dir="x" onDrag={(dx) => setAsideW((w) => Math.min(720, Math.max(220, w - dx)))} /> : null}
-        <aside
-          className={`shrink-0 space-y-2 overflow-y-auto p-3 text-xs text-neutral-300 ${asideOpen ? "" : "hidden"}`}
-          style={{width: asideW}}
-        >
-          {sel ? (
-            <>
-              <div className="text-sm font-medium text-white">{sel.id}</div>
-              <div>
-                {tx("片中")} {fmt(sel.at)} – {fmt(sel.at + length(sel, durations))}
-              </div>
-              <div className="break-all text-neutral-500">
-                {sel.src} · {sel.in.toFixed(2)}–{(sel.out ?? durations[sel.src] ?? 0).toFixed(2)}s
-                {sel.speed !== 1 ? ` · ${sel.speed}×` : ""}
-              </div>
-            </>
-          ) : (
-            <div className="text-neutral-500">{selected.length > 1 ? tx("已选 {n} 段", {n: selected.length}) : tx("点时间线上的片段选中")}</div>
-          )}
-          {sel && sel.tag === "iframe" && !sel.src.startsWith("fx/cap/") && (
-            <TextInspector
-              project={project}
-              id={sel.id}
-              src={sel.src}
-              onSaved={(src, v) => {
-                setPageVer((m) => ({...m, [src]: v}));
-                setStatus(tx("{id} 已更新（文字设置直接存好了）", {id: sel.id}));
-              }}
-            />
-          )}
-          <NotesPanel
-            notes={notes}
-            draft={draft}
-            times={noteTimes}
-            playhead={playhead}
-            onDraft={setDraft}
-            onSetEnd={setNoteEnd}
-            onSave={saveNote}
-            onDelete={(id) => {
-              storeNotes(notes.filter((n) => n.id !== id));
-              if (draft?.id === id) setDraft(null);
-            }}
-            onToggleDone={(id) => storeNotes(notes.map((n) => (n.id === id ? {...n, done: !n.done} : n)))}
-            onPick={pickNote}
-          />
-          <SoundPanel
-            mode={cleanMode}
-            strength={strength}
-            busy={soundBusy}
-            selected={film ? soundClips(film, selected).length : 0}
-            current={selSound}
-            sep={sep}
-            voiceVol={film && hasKind("voice") ? kindVolume(film, "voice") : null}
-            musicVol={film && hasKind("music") ? kindVolume(film, "music") : null}
-            onMode={setCleanMode}
-            onStrength={setStrength}
-            onApply={applyClean}
-            onRestore={restore}
-            onSeparate={startSeparate}
-            onVolume={(k, v) => film && apply(setKindVolume(film, k, v), {op: "volume", kind: k, volume: v})}
-          />
-          <CaptionsPanel
-            project={project}
-            onFilm={!!film && captionTrack(film) >= 0}
-            footageT={footageT}
-            onPages={(src, pages, why) => {
-              if (!film) return;
-              apply(setCaptions(film, durations, src, pages), {op: "captions", why, lines: pages.length});
-              setStatus(pages.length ? tx("{why}：已放到片子上（记得保存）", {why}) : tx("字幕已去掉（记得保存）"));
-            }}
-            onSeekFootage={(t) => {
-              if (!film) return;
-              const c = clips(film.tracks[mainTrack(film)]).find((m) => m.tag === "video" && m.in <= t && t < (m.out ?? Infinity));
-              if (c) seek(c.at + (t - c.in) / c.speed);
-            }}
-          />
-          <BeautyPanel
-            project={project}
-            footageT={footageT}
-            onApplied={async () => {
-              setStatus(tx("美颜已应用，正在更新预览文件…"));
-              setProxy(await proxies(project, true));
-            }}
-          />
-          <SuggestionPanel
-            suggestions={suggestions}
-            facts={facts}
-            habits={habitStats}
-            focus={focus}
-            onAnalyse={async () => setFacts(await analysis(project, true))}
-            onPick={(sg) => {
-              setFocus(sg.key);
-              seek(sg.from);
-            }}
-            onDecide={decide}
-            odds={odds}
-          />
-          <div className="pt-4 leading-6 text-neutral-500">
-            {tx("N 标注（标签 + 意见，AI 直接读）")}
-            <br />
-            {tx("F 全屏 · 拖灰色分隔线调大小")}
-            <br />
-            {tx("空格 播放/暂停 · S 在播放头切开")}
-            <br />
-            {tx("⌫ 删除并自动衔接 · M 静音")}
-            <br />
-            {tx("⌘Z 撤销 · ⇧⌘Z 重做 · ⌘S 保存")}
-            <br />
-            {tx("←/→ 逐帧（⇧ 一秒）· +/- 缩放")}
-            <br />
-            {tx("拖主轨片段两端 = 裁剪")}
-          </div>
-        </aside>
+        </main>
+
+        {/* ---------------------------------------------------------------- inspector */}
+        {inspectorOpen ? (
+          <aside className="flex w-[300px] shrink-0 flex-col border-l border-ed-line bg-ed-panel">
+            <div className="flex h-11 shrink-0 items-center justify-between border-b border-ed-line pl-4 pr-2">
+              <h2 className="text-[13px] font-semibold">{tx("属性")}</h2>
+              {selected.length > 0 && <Button variant="ghost" size="xs" icon={X} tip={tx("取消选择")} tipSide="bottom-end" onClick={() => setSelected([])} />}
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {sel ? (
+                <>
+                  <Section>
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md" style={{background: `${KIND[sel.tag]?.color ?? "#555"}33`, color: KIND[sel.tag]?.color}}>
+                        {(() => {
+                          const I = KIND[sel.tag]?.icon ?? FileVideo;
+                          return <I size={15} />;
+                        })()}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="truncate text-[13px] font-semibold">{sel.id}</div>
+                        <div className="text-[11px] text-ed-mute">{tx(KIND[sel.tag]?.label ?? "片段")}</div>
+                      </div>
+                    </div>
+                    <dl className="grid grid-cols-[72px_1fr] gap-x-3 gap-y-1.5 text-[12px]">
+                      <dt className="text-ed-mute">{tx("片中")}</dt>
+                      <dd className="tabular-nums">
+                        {fmt(sel.at)} – {fmt(sel.at + length(sel, durations))}
+                      </dd>
+                      <dt className="text-ed-mute">{tx("时长")}</dt>
+                      <dd className="tabular-nums">{length(sel, durations).toFixed(2)}s</dd>
+                      {sel.speed !== 1 && (
+                        <>
+                          <dt className="text-ed-mute">{tx("速度")}</dt>
+                          <dd>{sel.speed}×</dd>
+                        </>
+                      )}
+                      <dt className="text-ed-mute">{tx("素材")}</dt>
+                      <dd className="break-all text-ed-sub">
+                        {sel.src}
+                        <span className="text-ed-mute">
+                          {" "}
+                          · {sel.in.toFixed(2)}–{(sel.out ?? durations[sel.src] ?? 0).toFixed(2)}s
+                        </span>
+                      </dd>
+                      {soundClips(film!, [sel.id]).length > 0 && (
+                        <>
+                          <dt className="text-ed-mute">{tx("声音")}</dt>
+                          <dd>{selSound}</dd>
+                        </>
+                      )}
+                    </dl>
+                  </Section>
+                  {sel.tag === "iframe" && !sel.src.startsWith("fx/cap/") && (
+                    <TextInspector
+                      project={project}
+                      id={sel.id}
+                      src={sel.src}
+                      onSaved={(src, v) => {
+                        setPageVer((m) => ({...m, [src]: v}));
+                        setStatus(tx("{id} 已更新（文字设置直接存好了）", {id: sel.id}));
+                      }}
+                    />
+                  )}
+                </>
+              ) : selected.length > 1 ? (
+                <Empty icon={MousePointerClick}>{tx("已选 {n} 段", {n: selected.length})}</Empty>
+              ) : (
+                <Empty icon={MousePointerClick}>{tx("点时间线上的片段选中")}</Empty>
+              )}
+            </div>
+          </aside>
+        ) : null}
       </div>
 
+      {/* ---------------------------------------------------------------- timeline */}
       {film && (
         <>
-        <Splitter dir="y" onDrag={(dy) => setTimelineH((h) => Math.min(window.innerHeight - 200, Math.max(120, h - dy)))} />
-        <div className="shrink-0" style={{height: timelineH}}>
-          <Timeline
-            film={film}
-            durations={durations}
-            total={total}
-            pxPerSec={pxPerSec}
-            playhead={playhead}
-            selected={selected}
-            onSeek={seek}
-            onSelect={setSelected}
-            onTrim={doTrim}
-            onMoveClip={(id, at, dest) => {
-              if (!film) return;
-              apply(moveClip(film, durations, id, at, dest), {op: "move-layer", clip: describe(id), at, dest});
-              setStatus("newAt" in dest ? tx("{id} 放到了新轨道（记得保存）", {id}) : tx("{id} 已移动（记得保存）", {id}));
-            }}
-            speech={(c) => speechOn(c, facts?.features[c.src], durations)}
-            odds={(c) => odds?.clips[c.id]}
-            marks={suggestions.map((sg) => ({from: sg.from, to: sg.to, active: sg.key === focus}))}
-            notes={[...notes.filter((n) => n.id !== draft?.id), ...(draft ? [draft] : [])].map((n) => {
-              const [a, b] = noteTimes(n);
-              return {id: n.id, from: a, to: b, verdict: n.verdict, done: n.done, active: n.id === draft?.id, label: [...n.tags.map((g) => tx(g)), n.text].filter(Boolean).join(" · ") || tx("（新标注）")};
-            })}
-            onPickNote={(id) => {
-              const n = notes.find((x) => x.id === id);
-              if (n) pickNote(n);
-            }}
-          />
-        </div>
+          <Splitter dir="y" onDrag={(dy) => setTimelineH((h) => Math.min(window.innerHeight - 200, Math.max(140, h - dy)))} />
+          <div className="flex shrink-0 flex-col bg-ed-panel" style={{height: timelineH}}>
+            <div className="flex h-10 shrink-0 items-center gap-0.5 border-b border-ed-line px-2">
+              <Button variant="ghost" icon={Scissors} tip={tx("S：在播放头处切开")} onClick={doSplit}>
+                {tx("切开")}
+              </Button>
+              <Button variant="ghost" icon={Trash2} tip={tx("⌫：删除选中的片段，后面自动接上")} onClick={doDelete} disabled={!selected.length}>
+                {tx("删除")}
+              </Button>
+              <Button variant="ghost" icon={VolumeX} tip="M" onClick={doMute} disabled={!selected.length}>
+                {tx("静音")}
+              </Button>
+              <div className="mx-1.5 h-4 w-px bg-ed-line2" />
+              <Button variant="ghost" icon={Tag} className="!text-amber-300/90 hover:!text-amber-200" tip={tx("N：从播放头起标 3 秒（起止可再调），写意见")} onClick={startNote}>
+                {tx("标注")}
+              </Button>
+              <div className="ml-auto flex items-center gap-1">
+                <Button variant="ghost" size="xs" icon={ZoomOut} tip={tx("缩小时间线（-）")} onClick={() => zoomTo(pxPerSec / 1.5)} />
+                <input
+                  type="range"
+                  min={0}
+                  max={Math.log(200)}
+                  step={0.01}
+                  value={Math.log(pxPerSec)}
+                  onChange={(e) => zoomTo(Math.exp(Number(e.target.value)))}
+                  onKeyDown={(e) => e.stopPropagation()}
+                  className="ed-range w-28"
+                  style={{["--fill" as string]: `${(Math.log(pxPerSec) / Math.log(200)) * 100}%`, ["--tint" as string]: "#6e6e79"}}
+                />
+                <Button variant="ghost" size="xs" icon={ZoomIn} tip={tx("放大时间线（+）")} onClick={() => zoomTo(pxPerSec * 1.5)} />
+                <Button variant="ghost" size="xs" onClick={fit} tip={tx("整片放进时间线")} tipSide="bottom-end">
+                  {tx("适应")}
+                </Button>
+              </div>
+            </div>
+            <div ref={timelineBox} className="min-h-0 flex-1">
+              <Timeline
+                film={film}
+                durations={durations}
+                total={total}
+                pxPerSec={pxPerSec}
+                playhead={playhead}
+                selected={selected}
+                onSeek={seek}
+                onSelect={setSelected}
+                onTrim={doTrim}
+                onMoveClip={(id, at, dest) => {
+                  if (!film) return;
+                  apply(moveClip(film, durations, id, at, dest), {op: "move-layer", clip: describe(id), at, dest});
+                  setStatus("newAt" in dest ? tx("{id} 放到了新轨道（记得保存）", {id}) : tx("{id} 已移动（记得保存）", {id}));
+                }}
+                speech={(c) => speechOn(c, facts?.features[c.src], durations)}
+                odds={(c) => odds?.clips[c.id]}
+                marks={suggestions.map((sg) => ({from: sg.from, to: sg.to, active: sg.key === focus}))}
+                notes={[...notes.filter((n) => n.id !== draft?.id), ...(draft ? [draft] : [])].map((n) => {
+                  const [a, b] = noteTimes(n);
+                  return {id: n.id, from: a, to: b, verdict: n.verdict, done: n.done, active: n.id === draft?.id, label: [...n.tags.map((g) => tx(g)), n.text].filter(Boolean).join(" · ") || tx("（新标注）")};
+                })}
+                onPickNote={(id) => {
+                  const n = notes.find((x) => x.id === id);
+                  if (n) pickNote(n);
+                }}
+              />
+            </div>
+          </div>
         </>
       )}
     </div>
+  );
+}
+
+/** The largest size with the film's shape that fits the box. */
+function fitted(w: number, h: number, bw: number, bh: number): {width: number; height: number} {
+  const k = Math.max(0.01, Math.min(bw / w, bh / h));
+  return {width: Math.floor(w * k), height: Math.floor(h * k)};
+}
+
+type TabKey = "notes" | "sound" | "captions" | "beauty" | "suggest" | "keys";
+/** The tool rail: `label` under the icon, `title` on top of the open panel. */
+const TABS: {key: TabKey; icon: LucideIcon; label: string; title: string}[] = [
+  {key: "notes", icon: Tag, label: "标注", title: "标注"},
+  {key: "sound", icon: AudioLines, label: "声音", title: "声音"},
+  {key: "captions", icon: CaptionsIcon, label: "字幕", title: "识别字幕"},
+  {key: "beauty", icon: Sparkles, label: "美颜", title: "美颜"},
+  {key: "suggest", icon: Lightbulb, label: "建议", title: "建议"},
+  {key: "keys", icon: Keyboard, label: "快捷键", title: "快捷键"},
+];
+const TAB_NOTES = TABS.findIndex((t) => t.key === "notes");
+
+/** What a clip is, for the inspector (same colours as the timeline). */
+const KIND: Record<string, {label: string; icon: LucideIcon; color: string}> = {
+  video: {label: "视频", icon: FileVideo, color: "#6b8cff"},
+  audio: {label: "音频", icon: Music, color: "#2fc49a"},
+  iframe: {label: "图文", icon: Type, color: "#f0b44c"},
+  img: {label: "图片", icon: ImageIcon, color: "#b48cff"},
+};
+
+const SHORTCUTS: [string, string][] = [
+  ["Space", "播放 / 暂停"],
+  ["S", "在播放头切开"],
+  ["⌫", "删除并自动衔接"],
+  ["M", "静音"],
+  ["N", "标注（标签 + 意见，AI 直接读）"],
+  ["F", "全屏"],
+  ["⌘ Z", "撤销"],
+  ["⇧ ⌘ Z", "重做"],
+  ["⌘ S", "保存"],
+  ["← →", "逐帧"],
+  ["⇧ ← →", "前后一秒"],
+  ["+ −", "缩放时间线"],
+];
+
+function Shortcuts() {
+  return (
+    <Section>
+      <div className="space-y-0.5">
+        {SHORTCUTS.map(([k, what]) => (
+          <div key={k} className="flex items-center justify-between rounded-md px-1 py-1.5 text-[12px] hover:bg-ed-raised">
+            <span className="text-ed-sub">{tx(what)}</span>
+            <kbd className="rounded border border-ed-line2 bg-ed-raised px-1.5 py-0.5 font-sans text-[11px] text-ed-text shadow-[0_1px_0_#303038]">{k}</kbd>
+          </div>
+        ))}
+      </div>
+      <div className="space-y-1 pt-2 text-[12px] leading-relaxed text-ed-mute">
+        <p>{tx("拖主轨片段两端 = 裁剪")}</p>
+        <p>{tx("拖其他轨道的片段可以换时间、换轨道")}</p>
+        <p>{tx("拖面板之间的分隔线调大小")}</p>
+      </div>
+    </Section>
   );
 }
 
@@ -664,7 +916,7 @@ function useStored(key: string, initial: number): [number, (v: number | ((x: num
   return [v, set];
 }
 
-/** A bar to drag: between the picture and the timeline (y), or the picture and the side panel (x). */
+/** A bar to drag: between the picture and the timeline (y), or the tool panel and the picture (x). */
 function Splitter({dir, onDrag}: {dir: "x" | "y"; onDrag: (delta: number) => void}) {
   const start = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -686,122 +938,10 @@ function Splitter({dir, onDrag}: {dir: "x" | "y"; onDrag: (delta: number) => voi
     <div
       onMouseDown={start}
       title={tx("拖动调整大小")}
-      className={`shrink-0 bg-neutral-800 transition-colors hover:bg-amber-400 ${dir === "x" ? "w-1.5 cursor-col-resize" : "h-1.5 cursor-row-resize"}`}
-    />
-  );
-}
-
-function ToolButton({label, hint, onClick, disabled}: {label: string; hint: string; onClick: () => void; disabled?: boolean}) {
-  return (
-    <button
-      title={hint}
-      disabled={disabled}
-      onClick={(e) => {
-        onClick();
-        (e.currentTarget as HTMLButtonElement).blur(); // keep keys going to the editor, not this button
-      }}
-      className="rounded bg-neutral-800 px-2.5 py-1 text-neutral-100 hover:bg-neutral-700 disabled:opacity-40"
+      className={`group relative z-20 shrink-0 ${dir === "x" ? "w-px cursor-col-resize bg-ed-line" : "h-px cursor-row-resize bg-ed-line"}`}
     >
-      {label}
-    </button>
-  );
-}
-
-function SuggestionPanel(p: {
-  suggestions: Suggestion[];
-  facts: AnalysisState | null;
-  habits: Habits;
-  focus: string | null;
-  onAnalyse: () => void;
-  onPick: (s: Suggestion) => void;
-  onDecide: (s: Suggestion, action: number | null) => void;
-  odds: CutMap | null;
-}) {
-  const job = p.facts?.job;
-  const fmtT = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
-  // the habit model's feature names, from the server; "内容:风景空镜" is a content label
-  const name = (n: string) => (n.startsWith("内容:") ? tx("内容:") + tx(n.slice(3)) : tx(n));
-  return (
-    <div className="border-t border-neutral-800 pt-3">
-      <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-medium text-white">💡 {tx("建议")} {p.suggestions.length ? `（${p.suggestions.length}）` : ""}</span>
-        {p.facts && p.facts.missing.length > 0 && !job?.running && (
-          <button className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600" onClick={p.onAnalyse}>
-            {tx("分析语音和画面")}
-          </button>
-        )}
-      </div>
-      {job?.running && (
-        <div className="mb-2 text-neutral-400">
-          {tx("分析中 {done}/{total}：{current}", {done: job.done, total: job.total, current: job.current ?? ""})}
-        </div>
-      )}
-      {job?.error && <div className="mb-2 break-all text-red-400">{tx("分析出错：{e}", {e: job.error})}</div>}
-      {p.odds?.model && (
-        <details className="mb-2 rounded bg-neutral-800/60 p-2 text-neutral-400">
-          <summary className="cursor-pointer text-neutral-200">{tx("学到的习惯（{n} 轮，{s} 秒）", {n: p.odds.model.rounds.length, s: Math.round(p.odds.model.seconds)})}</summary>
-          <div className="mt-1 leading-5">
-            {tx("常删：")}{txList(p.odds.model.toward_cut.map(([n]) => name(n)))}
-            <br />
-            {tx("常留：")}{txList(p.odds.model.toward_keep.map(([n]) => name(n)))}
-            {p.odds.evaluation.map((e) => (
-              <div key={e.round} className="tabular-nums">
-                {tx("没见过的 {round}：命中 {p}% · 覆盖 {r}% · AUC {auc}", {round: e.round.split(":").pop() ?? "", p: Math.round(e.precision * 100), r: Math.round(e.recall * 100), auc: e.auc.toFixed(2)})}
-              </div>
-            ))}
-          </div>
-        </details>
-      )}
-      <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-neutral-500">
-        {(Object.keys(RULE_NAMES) as Rule[]).map((r) => {
-          const h = p.habits[r];
-          const n = h ? h.accepted + h.ignored : 0;
-          return (
-            <span key={r} title={tx("接受次数 / 给出次数")}>
-              {tx(RULE_NAMES[r])} {n ? `${h!.accepted}/${n}` : "–"}
-            </span>
-          );
-        })}
-      </div>
-      <div className="space-y-2">
-        {p.suggestions.map((s) => (
-          <div
-            key={s.key}
-            onClick={() => p.onPick(s)}
-            className={`cursor-pointer rounded border p-2 ${s.key === p.focus ? "border-fuchsia-400 bg-neutral-800" : "border-neutral-800 hover:bg-neutral-800/60"}`}
-          >
-            <div className="flex justify-between text-neutral-100">
-              <span>{s.title}</span>
-              <span className="tabular-nums text-neutral-500">{fmtT(s.from)}</span>
-            </div>
-            <div className="mt-1 leading-5 text-neutral-400">{s.detail}</div>
-            <div className="mt-2 flex flex-wrap gap-1">
-              {s.actions.map((a, i) => (
-                <button
-                  key={i}
-                  className="rounded bg-fuchsia-700 px-2 py-0.5 text-white hover:bg-fuchsia-600"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    p.onDecide(s, i);
-                  }}
-                >
-                  {a.label}
-                </button>
-              ))}
-              <button
-                className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  p.onDecide(s, null);
-                }}
-              >
-                {tx("忽略")}
-              </button>
-            </div>
-          </div>
-        ))}
-        {p.facts && !p.facts.missing.length && !p.suggestions.length && <div className="text-neutral-500">{tx("没有建议了")} 👍</div>}
-      </div>
+      {/* a wider invisible grip, lit on hover */}
+      <div className={`absolute transition-colors group-hover:bg-accent/70 ${dir === "x" ? "-left-[3px] -right-[3px] inset-y-0" : "-top-[3px] -bottom-[3px] inset-x-0"}`} />
     </div>
   );
 }
