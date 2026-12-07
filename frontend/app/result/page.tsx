@@ -206,7 +206,7 @@ function AudioHealthBanner({audioHealth}: {audioHealth: AnalyzeResponse["audio_h
   if (audioHealth.is_silent) {
     return (
       <div className="rounded border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">
-        Reference audio is silent or too low. Upload a reference video that includes the original sound effect/music if you want AICUT to keep it.
+        Reference audio is silent or too low. Upload a reference video that includes the original sound effect/music if you want Cutlight to keep it.
       </div>
     );
   }

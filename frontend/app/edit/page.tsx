@@ -4,7 +4,7 @@ import {useEffect, useState} from "react";
 import {Clapperboard, Clock, FolderOpen, LoaderCircle, TriangleAlert} from "lucide-react";
 import {listProjects} from "@/lib/film/api";
 import {LangSwitch, getLang, tx, useLang} from "@/lib/i18n";
-import {LilyMark} from "@/components/editor/Lily";
+import {Brand} from "@/components/editor/Logo";
 import {ThemeSwitch, useTheme} from "@/lib/theme";
 
 /** Card covers: patches of the pond in Monet's colours, one mood per project. */
@@ -42,10 +42,7 @@ export default function Projects() {
   return (
     <div data-theme={theme} className="ed min-h-screen bg-ed-bg text-ed-text">
       <header className="ed-paper ed-brush relative flex h-14 items-center justify-between border-b border-ed-line bg-ed-panel px-6">
-        <div className="flex items-center gap-2.5">
-          <LilyMark size={28} />
-          <span className="font-serif text-[17px] tracking-wide">AICUT</span>
-        </div>
+        <Brand size={28} text="text-[18px]" />
         <div className="flex items-center gap-2">
           <ThemeSwitch />
           <LangSwitch />

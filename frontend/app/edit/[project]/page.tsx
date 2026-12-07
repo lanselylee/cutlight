@@ -19,7 +19,7 @@ import {StageSelect} from "@/components/editor/StageSelect";
 import {LangSwitch, tx, useLang} from "@/lib/i18n";
 import {SuggestionPanel} from "@/components/editor/Suggestions";
 import {Badge, Button, Empty, Section} from "@/components/editor/ui";
-import {LilyMark} from "@/components/editor/Lily";
+import {Brand} from "@/components/editor/Logo";
 import {ThemeSwitch, useTheme} from "@/lib/theme";
 import {
   AlertCircle, AudioLines, Captions as CaptionsIcon, Check, ChevronLeft, Download, FileVideo, FolderOpen, Image as ImageIcon, Keyboard, Lightbulb,
@@ -505,8 +505,7 @@ export default function EditorPage({params}: {params: {project: string}}) {
       <header className="ed-paper ed-brush relative flex h-12 shrink-0 items-center gap-3 border-b border-ed-line bg-ed-panel pl-2 pr-3">
         <Link href="/edit" className="flex items-center gap-1.5 rounded-md py-1 pl-1 pr-2 text-ed-sub transition-colors hover:bg-ed-hover hover:text-ed-text" data-tip={tx("全部项目")} data-tip-side="bottom">
           <ChevronLeft size={15} />
-          <LilyMark size={24} />
-          <span className="font-serif text-[15px] tracking-wide text-ed-text">AICUT</span>
+          <Brand />
         </Link>
         <div className="h-5 w-px bg-ed-line2" />
         <span className="truncate text-[13px] font-medium text-ed-text">{project}</span>

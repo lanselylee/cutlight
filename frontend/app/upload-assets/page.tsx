@@ -133,7 +133,7 @@ export default function UploadAssetsPage() {
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#668075]">Render setup</p>
               <h1 className="text-3xl font-semibold text-[#12342b]">Upload replacement assets</h1>
               <p className="mt-2 text-sm text-[#668075]">
-                Fill each slot with your own footage. AICUT keeps the learned timing, text layers, and audio template.
+                Fill each slot with your own footage. Cutlight keeps the learned timing, text layers, and audio template.
               </p>
             </div>
             <div className="rounded border border-[#d8ece2] bg-[#f0faf5] px-4 py-3 text-sm text-[#4d6b60]">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type {ReactNode} from "react";
+import {CutlightMark} from "@/components/editor/Logo";
 
 export function PageShell({children}: {children: ReactNode}) {
   return (
@@ -7,11 +8,11 @@ export function PageShell({children}: {children: ReactNode}) {
       <header className="border-b border-[#d8ece2] bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded bg-gradient-to-br from-[#20b486] to-[#76e4bd] text-sm font-semibold text-white shadow-sm shadow-[#20b486]/20">
-              A
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#1f2536]">
+              <CutlightMark size={26} />
             </span>
             <span>
-              <span className="block text-lg font-semibold tracking-wide text-[#12342b]">AICUT</span>
+              <span className="block text-lg font-semibold tracking-wide text-[#12342b]">Cutlight</span>
               <span className="block text-xs text-[#668075]">Template editing workspace</span>
             </span>
           </Link>

@@ -52,7 +52,7 @@ export default function FontsPage() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#668075]">Font library</p>
           <h1 className="text-3xl font-semibold text-[#12342b]">Learn template fonts</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#668075]">
-            AICUT starts with common short-video font presets. When a template font does not match well, import a local font file and it becomes available for future crop matching.
+            Cutlight starts with common short-video font presets. When a template font does not match well, import a local font file and it becomes available for future crop matching.
           </p>
         </div>
 

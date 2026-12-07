@@ -3,6 +3,7 @@
  * lib/__tests__/i18n.test.ts fails when a Chinese string in the editor has no entry here.
  */
 export const EN: Record<string, string> = {
+  "剪光": "Cutlight",
   // ---------------------------------------------------------------- header + status line
   "正在打开…": "Opening…",
   "打不开：{e}": "Couldn't open: {e}",
