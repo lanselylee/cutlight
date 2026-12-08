@@ -34,6 +34,7 @@ FPS = 30
 TARGET_LUFS = -14.0
 EDGE_FADE = 0.03  # seconds of fade at every sound edge, so cuts do not click
 CACHE = ".film/aicut-render"
+GRADE_LUT = ".film/aicut-grade.cube"  # written by the editor's 风格参考 panel
 
 
 @dataclass
@@ -97,7 +98,10 @@ def segment(project: Path, p: Piece, o: Out) -> Path:
     """The picture of one piece, at the output size and frame rate, no sound. Cached by everything it depends on."""
     c = p.clip
     n = frames(p.len)
-    key = json.dumps([c.src, round(p.tin, 4), n, c.speed, c.attrs.get("style"), o.w, o.h, o.preview, c.tag])
+    lut = project / GRADE_LUT  # 风格参考's colour, when the person turned it on
+    grade = f",lut3d=file='{lut}'" if lut.is_file() else ""
+    key = json.dumps([c.src, round(p.tin, 4), n, c.speed, c.attrs.get("style"), o.w, o.h, o.preview, c.tag,
+                      lut.stat().st_mtime if grade else None])
     out = project / CACHE / "seg" / (hashlib.sha1(key.encode()).hexdigest()[:16] + ".mp4")
     if out.is_file():
         return out
@@ -106,11 +110,11 @@ def segment(project: Path, p: Piece, o: Out) -> Path:
     tmp = out.with_suffix(".part.mp4")
     if c.tag == "img":
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-t", f"{n / FPS:.4f}",
-               "-vf", f"{fit_filter(c, o)},fps={FPS},format=yuv420p,setsar=1", "-frames:v", str(n), "-an", *o.mezz, str(tmp)]
+               "-vf", f"{fit_filter(c, o)}{grade},fps={FPS},format=yuv420p,setsar=1", "-frames:v", str(n), "-an", *o.mezz, str(tmp)]
     else:
         span = n / FPS * c.speed + 0.5
         cmd = ["ffmpeg", "-v", "error", "-y", "-hwaccel", "videotoolbox", "-ss", f"{p.tin:.4f}", "-t", f"{span:.4f}", "-i", src,
-               "-vf", f"setpts=(PTS-STARTPTS)/{c.speed},{fit_filter(c, o)},fps={FPS},format=yuv420p,setsar=1",
+               "-vf", f"setpts=(PTS-STARTPTS)/{c.speed},{fit_filter(c, o)}{grade},fps={FPS},format=yuv420p,setsar=1",
                "-frames:v", str(n), "-an", *o.mezz, "-g", str(FPS), str(tmp)]
     run(cmd)
     os.replace(tmp, out)

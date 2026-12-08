@@ -14,6 +14,7 @@ export type FilmProps = {
   urls: Record<string, string>;
   base: string; // URL prefix for project files
   css: string; // the film's own <style>: keyframes used by clips
+  grade?: string; // 风格参考's colour as a CSS filter on every picture (the export uses the exact LUT)
 };
 
 /** Where the person dragged a page's drawing to: `data-move="dx,dy"` in film pixels (0,0 = where the page puts it). */
@@ -128,13 +129,13 @@ function ClipView({c, p}: {c: Clip; p: FilmProps}) {
         playbackRate={c.speed}
         muted={muted}
         volume={(f) => gain(c, p.durations, f / fps)}
-        style={pictureStyle(c)}
+        style={{...pictureStyle(c), filter: p.grade}}
         pauseWhenBuffering
       />
     );
   if (c.tag === "audio")
     return muted ? null : <Audio src={url} {...trim} playbackRate={c.speed} volume={(f) => gain(c, p.durations, f / fps)} />;
-  if (c.tag === "img") return <Img src={url} style={pictureStyle(c)} />;
+  if (c.tag === "img") return <Img src={url} style={{...pictureStyle(c), filter: p.grade}} />;
   return <FilmPage id={c.id} src={url} tin={c.in} tout={c.out} move={moveOf(c)} film={p.film} />;
 }
 

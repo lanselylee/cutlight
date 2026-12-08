@@ -10,7 +10,7 @@ import {MODES, SoundPanel} from "@/components/editor/Sound";
 import {kindVolume, replaceSound, restoreSound, setKindVolume, soundClips, soundOf} from "@/lib/film/audio";
 import {Timeline} from "@/components/editor/Timeline";
 import {FilmComposition, FilmProps} from "@/lib/film/FilmComposition";
-import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, readNotes, saveFilm, saveNotes, exportFilm, ExportJob, reveal, cleanAudio, CleanMode, separate, SeparateState} from "@/lib/film/api";
+import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, readNotes, saveFilm, saveNotes, exportFilm, ExportJob, reveal, cleanAudio, CleanMode, separate, SeparateState, StyleState, styleState, styleUpload, styleUse, styleDelete, styleGrade, styleMusic, captionsPages} from "@/lib/film/api";
 import {Note, anchorAt, moveNote, newNote, timeOf} from "@/lib/film/notes";
 import {Habits, Suggestion, learned, speechOn, suggest} from "@/lib/film/suggest";
 import {Durations, Film, clips, filmLength, findClip, length, mainTrack, parseFilm, serializeFilm} from "@/lib/film/model";
@@ -18,12 +18,14 @@ import {captionTrack, clipAt, linkLayers, moveClip, moveLayer, remove, setCaptio
 import {StageSelect} from "@/components/editor/StageSelect";
 import {LangSwitch, tx, useLang} from "@/lib/i18n";
 import {SuggestionPanel} from "@/components/editor/Suggestions";
+import {StyleApply, StylePanel} from "@/components/editor/Style";
+import {paceSuggestions, setStyleMusic, styleMusicSrc} from "@/lib/film/style";
 import {Badge, Button, Empty, Section} from "@/components/editor/ui";
 import {Brand} from "@/components/editor/Logo";
 import {ThemeSwitch, useTheme} from "@/lib/theme";
 import {
   AlertCircle, AudioLines, Captions as CaptionsIcon, Check, ChevronLeft, Download, FileVideo, FolderOpen, Image as ImageIcon, Keyboard, Lightbulb,
-  LoaderCircle, Maximize, MousePointerClick, Music, PanelRight, Pause, Play, Redo2, Save, Scissors, SkipBack, SkipForward, Sparkles, Tag, Trash2,
+  LoaderCircle, Maximize, MousePointerClick, Music, Palette, PanelRight, Pause, Play, Redo2, Save, Scissors, SkipBack, SkipForward, Sparkles, Tag, Trash2,
   Type, Undo2, VolumeX, X, ZoomIn, ZoomOut, type LucideIcon,
 } from "lucide-react";
 
@@ -74,6 +76,25 @@ export default function EditorPage({params}: {params: {project: string}}) {
   const [strength, setStrength] = useState(60);
   const [soundBusy, setSoundBusy] = useState<string | null>(null);
   const [sep, setSep] = useState<SeparateState | null>(null);
+  // 风格参考: the project's style card, whether its pace is suggested, captions put on this session, the music's credit
+  const [styleSt, setStyleSt] = useState<StyleState | null>(null);
+  const [styleUploading, setStyleUploading] = useState(false);
+  const [pace, setPace] = useState(false);
+  const [capStyled, setCapStyled] = useState(false);
+  const [credit, setCredit] = useState<string | null>(null);
+  useEffect(() => {
+    setPace(localStorage.getItem(`aicut.pace.${project}`) === "1");
+    styleState(project).then(setStyleSt, () => setStyleSt(null));
+  }, [project]);
+  useEffect(() => {
+    if (!styleSt?.job?.running) return;
+    const id = setInterval(async () => setStyleSt(await styleState(project)), 1500);
+    return () => clearInterval(id);
+  }, [styleSt?.job?.running, project]);
+  const setPaceOn = (on: boolean) => {
+    setPace(on);
+    localStorage.setItem(`aicut.pace.${project}`, on ? "1" : "0");
+  };
 
   // ---------------------------------------------------------------- load
   useEffect(() => {
@@ -130,14 +151,16 @@ export default function EditorPage({params}: {params: {project: string}}) {
 
   const suggestions: Suggestion[] = useMemo(
     () =>
-      film && facts
-        ? [...(odds ? learned(film, durations, odds.clips, ignored) : []), ...suggest(film, durations, facts.features, habitStats, ignored)].sort(
-            (a, b) => a.from - b.from,
-          )
+      film
+        ? [
+            ...(facts && odds ? learned(film, durations, odds.clips, ignored) : []),
+            ...(facts ? suggest(film, durations, facts.features, habitStats, ignored) : []),
+            ...(pace && styleSt?.card ? paceSuggestions(film, durations, facts?.features ?? {}, styleSt.card, ignored) : []),
+          ].sort((a, b) => a.from - b.from)
         : [],
     // lang: the suggestions are written in the language shown
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [film, durations, facts, habitStats, ignored, odds, lang],
+    [film, durations, facts, habitStats, ignored, odds, lang, pace, styleSt?.card],
   );
 
   const total = useMemo(() => (film ? filmLength(film, durations) : 0), [film, durations]);
@@ -149,8 +172,8 @@ export default function EditorPage({params}: {params: {project: string}}) {
     for (const [src, v] of Object.entries(pageVer)) urls[src] = `${fileUrl(project, src)}?v=${v}`;
     for (const [src, path] of Object.entries(proxy?.ready ?? {})) urls[src] = `${fileUrl(project, path)}?v=${proxy?.versions?.[src] ?? 0}`;
     const css = film.head.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? "";
-    return {film, durations, urls, base: fileUrl(project, ""), css};
-  }, [film, durations, proxy?.ready, project, pageVer]);
+    return {film, durations, urls, base: fileUrl(project, ""), css, grade: styleSt?.grade?.css};
+  }, [film, durations, proxy?.ready, project, pageVer, styleSt?.grade?.css]);
 
   // ---------------------------------------------------------------- editing
   const apply = useCallback(
@@ -413,6 +436,49 @@ export default function EditorPage({params}: {params: {project: string}}) {
     if (total > 0) zoomTo((w - 140) / total);
   };
 
+  // 风格参考: put the ticked parts of the card on the film (one undo step for the film's part)
+  const applyStyle = async (a: StyleApply) => {
+    const card = styleSt?.card;
+    if (!film || !card) return;
+    try {
+      let next = film;
+      const done: string[] = [];
+      if (a.pace) {
+        setPaceOn(true);
+        done.push(tx("剪辑节奏"));
+      }
+      if (a.captions && card.captions && "style" in card.captions) {
+        const c = card.captions;
+        const r = await captionsPages(project, {style: c.style, y: c.y, size: c.size});
+        if (r.pages.length) next = setCaptions(next, durations, r.src, r.pages);
+        setCapStyled(true);
+        done.push(r.pages.length ? tx("字幕样式") : tx("字幕样式（识别字幕后用上）"));
+      }
+      if (a.grade !== null) {
+        setStyleSt(await styleGrade(project, a.grade));
+        done.push(tx("调色"));
+      }
+      if (a.music) {
+        const m = await styleMusic(project, a.music);
+        next = setStyleMusic(next, durations, m.src, m.duration);
+        setCredit(m.credit);
+        done.push(tx("音乐"));
+      }
+      if (next !== film) apply(next, {op: "style", card: card.id, ...a});
+      setStatus(tx("已应用：{what}（记得保存）", {what: done.join(" · ")}));
+    } catch (e) {
+      setStatus(tx("应用失败：{e}", {e: String(e)}));
+    }
+  };
+  const undoStyle = async (k: keyof StyleApply) => {
+    if (k === "pace") setPaceOn(false);
+    if (k === "grade") setStyleSt(await styleGrade(project, 0));
+    if (k === "music" && film) {
+      apply(setStyleMusic(film, durations, null), {op: "style-music-off"});
+      setCredit(null);
+    }
+  };
+
   const panels: Record<TabKey, React.ReactNode> = {
     notes: (
       <NotesPanel
@@ -489,6 +555,34 @@ export default function EditorPage({params}: {params: {project: string}}) {
         }}
         onDecide={decide}
         odds={odds}
+      />
+    ),
+    style: (
+      <StylePanel
+        project={project}
+        state={styleSt}
+        applied={{pace, captions: capStyled, grade: styleSt?.grade?.strength ?? null, music: film ? styleMusicSrc(film) : null}}
+        paceCount={suggestions.filter((sg) => sg.rule === "pace").length}
+        uploading={styleUploading}
+        credit={credit}
+        onUpload={async (file, keep) => {
+          setStyleUploading(true);
+          try {
+            setStyleSt(await styleUpload(project, file, keep));
+          } catch (e) {
+            setStatus(tx("上传失败：{e}", {e: String(e)}));
+          } finally {
+            setStyleUploading(false);
+          }
+        }}
+        onUse={async (id) => setStyleSt(await styleUse(project, id))}
+        onDelete={async (id) => {
+          await styleDelete(id);
+          setStyleSt(await styleState(project));
+        }}
+        onApply={applyStyle}
+        onUndo={undoStyle}
+        onShowPace={() => setTab(TABS.findIndex((t) => t.key === "suggest"))}
       />
     ),
     keys: <Shortcuts />,
@@ -832,7 +926,7 @@ function fitted(w: number, h: number, bw: number, bh: number): {width: number; h
   return {width: Math.floor(w * k), height: Math.floor(h * k)};
 }
 
-type TabKey = "notes" | "sound" | "captions" | "beauty" | "suggest" | "keys";
+type TabKey = "notes" | "sound" | "captions" | "beauty" | "suggest" | "style" | "keys";
 /** The tool rail: `label` under the icon, `title` on top of the open panel. */
 const TABS: {key: TabKey; icon: LucideIcon; label: string; title: string}[] = [
   {key: "notes", icon: Tag, label: "标注", title: "标注"},
@@ -840,6 +934,7 @@ const TABS: {key: TabKey; icon: LucideIcon; label: string; title: string}[] = [
   {key: "captions", icon: CaptionsIcon, label: "字幕", title: "识别字幕"},
   {key: "beauty", icon: Sparkles, label: "美颜", title: "美颜"},
   {key: "suggest", icon: Lightbulb, label: "建议", title: "建议"},
+  {key: "style", icon: Palette, label: "风格", title: "风格参考"},
   {key: "keys", icon: Keyboard, label: "快捷键", title: "快捷键"},
 ];
 const TAB_NOTES = TABS.findIndex((t) => t.key === "notes");

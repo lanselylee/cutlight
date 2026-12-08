@@ -290,3 +290,60 @@ export async function pageSave(project: string, src: string, spec: PageSpec): Pr
     )
   ).json();
 }
+
+// ---------------------------------------------------------------- 风格参考
+
+export type StyleCard = {
+  id: string;
+  name: string;
+  created: number;
+  duration: number;
+  rhythm: {shots: number; avg: number; median: number; p90: number; bars: number[]; shape: string; onbeat: number | null};
+  transitions: {hard: number; dissolve: number; flash: number; count: number};
+  captions: {style: string; y: number; size: number; fill?: string; stroke?: string | null; plate?: string | null; font?: string; motion?: string} | {error: string} | null;
+  grade: {palette: string[]; words: string[]} | null;
+  music: {bpm: number; mood: string} | null;
+  matches: {track: string; similar: number; bpm: number; artist: string}[];
+  thumb: string | null;
+  kept: string | null;
+};
+export type StyleJob = {running: boolean; step: string; steps: string[]; error: string | null; started: number; finished: number | null; file: string};
+export type StyleState = {card: StyleCard | null; grade: {strength: number; css: string; card: string} | null; job: StyleJob | null};
+
+const styleUrl = (project: string, tail = "") => `${EDITOR_API}/${encodeURIComponent(project)}/style${tail}`;
+const post = (body: unknown) => ({method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+
+export async function styleState(project: string): Promise<StyleState> {
+  return (await ok(await fetch(styleUrl(project), {cache: "no-store"}))).json();
+}
+
+export async function styleCards(): Promise<StyleCard[]> {
+  return (await ok(await fetch(`${EDITOR_API}/style/cards`, {cache: "no-store"}))).json();
+}
+
+export const styleThumb = (id: string) => `${EDITOR_API}/style/cards/${encodeURIComponent(id)}/thumb`;
+
+/** Sends the video and starts learning its style in the background; poll styleState until job.running is false. */
+export async function styleUpload(project: string, file: File, keep: boolean): Promise<StyleState> {
+  const q = new URLSearchParams({filename: file.name, keep: keep ? "true" : "false"});
+  return (await ok(await fetch(`${styleUrl(project, "/upload")}?${q}`, {method: "POST", headers: {"Content-Type": "application/octet-stream"}, body: file}))).json();
+}
+
+export async function styleUse(project: string, card: string): Promise<StyleState> {
+  return (await ok(await fetch(styleUrl(project, "/use"), post({card})))).json();
+}
+
+export async function styleDelete(card: string): Promise<void> {
+  await ok(await fetch(`${EDITOR_API}/style/cards/${encodeURIComponent(card)}`, {method: "DELETE"}));
+}
+
+/** 0 turns the colour off. */
+export async function styleGrade(project: string, strength: number): Promise<StyleState> {
+  return (await ok(await fetch(styleUrl(project, "/grade"), post({strength})))).json();
+}
+
+export async function styleMusic(project: string, track: string): Promise<{src: string; duration: number; credit: string | null}> {
+  return (await ok(await fetch(styleUrl(project, "/music"), post({track})))).json();
+}
+
+export const styleTrackUrl = (track: string) => `${EDITOR_API}/style/library/${encodeURIComponent(track)}`;

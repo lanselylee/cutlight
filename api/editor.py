@@ -15,7 +15,7 @@ import threading
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, Body, FastAPI, HTTPException
+from fastapi import APIRouter, Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse
 
 try:
@@ -627,6 +627,159 @@ def captions_pages(name: str, req: dict = Body(...)) -> dict:
             d[k] = req[k]
     CAP.save(p, d)
     return {"src": d.get("src"), "pages": CAP.write_pages(p, d)}
+
+
+# ---------------------------------------------------------------- 风格参考: learn a style from a video the person likes
+
+try:
+    from api import style_ref as SR
+except ImportError:
+    import style_ref as SR  # type: ignore
+
+CARDS = Path(os.environ.get("AICUT_STYLE_CARDS", PROJECTS_ROOT.parent / "StyleCards"))
+STYLE = ".film/aicut-style.json"   # {"card": id, "grade": {"strength": 0-100, "css": "..."} | null}
+GRADE_LUT = ".film/aicut-grade.cube"
+_style_jobs: dict[str, dict] = {}
+
+
+def _card_dir(cid: str) -> Path:
+    d = (CARDS / cid).resolve()
+    if d.parent != CARDS.resolve() or not (d / "card.json").is_file():
+        raise HTTPException(404, f"no style card {cid!r}")
+    return d
+
+
+def _style_settings(p: Path) -> dict:
+    f = p / STYLE
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
+
+@router.get("/style/cards")
+def style_cards() -> list[dict]:
+    return SR.list_cards(CARDS)
+
+
+@router.get("/style/cards/{cid}/thumb")
+def style_thumb(cid: str) -> FileResponse:
+    f = _card_dir(cid) / "thumb.jpg"
+    if not f.is_file():
+        raise HTTPException(404, "no thumbnail")
+    return FileResponse(f)
+
+
+@router.get("/style/library/{track}")
+def style_library_track(track: str) -> FileResponse:
+    """A library track, for 试听 before it is put in the film."""
+    f = (SR.LIBRARY / f"{track}.mp3").resolve()
+    if f.parent != SR.LIBRARY.resolve() or not f.is_file():
+        raise HTTPException(404, "no such track")
+    return FileResponse(f, media_type="audio/mpeg")
+
+
+@router.delete("/style/cards/{cid}")
+def style_delete(cid: str) -> dict:
+    shutil.rmtree(_card_dir(cid))
+    return {"ok": True}
+
+
+@router.get("/{name}/style")
+def style_state(name: str) -> dict:
+    p = project_dir(name)
+    s = _style_settings(p)
+    card = None
+    if s.get("card"):
+        try:
+            card = json.loads((_card_dir(s["card"]) / "card.json").read_text(encoding="utf-8"))
+        except HTTPException:
+            card = None
+    return {"card": card, "grade": s.get("grade"), "job": _style_jobs.get(name)}
+
+
+@router.post("/{name}/style/upload")
+async def style_upload(name: str, request: Request, filename: str = "reference.mp4", keep: bool = False) -> dict:
+    """The video is the request body (streamed to disk). Learns its style in the background; poll GET .../style."""
+    p = project_dir(name)
+    if _style_jobs.get(name, {}).get("running"):
+        raise HTTPException(409, "正在分析另一个视频")
+    ext = Path(filename).suffix.lower()
+    if ext not in VIDEO_EXT:
+        raise HTTPException(400, "只支持 MP4 / MOV / M4V / MKV / WEBM")
+    tmp = p / ".film" / "aicut-style-upload" / f"ref{ext}"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    with tmp.open("wb") as out:
+        async for chunk in request.stream():
+            out.write(chunk)
+    job = {"running": True, "step": SR.STEPS[0], "steps": SR.STEPS, "error": None, "started": time.time(), "finished": None, "file": filename}
+    _style_jobs[name] = job
+
+    def run() -> None:
+        try:
+            card = SR.analyze(tmp, CARDS, env=secrets(), keep=keep, name=Path(filename).stem,
+                              progress=lambda s: job.update(step=s))
+            st = _style_settings(p)
+            st["card"] = card["id"]
+            (p / STYLE).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as e:
+            job["error"] = str(e)[-600:]
+        finally:
+            shutil.rmtree(tmp.parent, ignore_errors=True)  # the reference itself is not kept here
+            job["running"] = False
+            job["finished"] = time.time()
+
+    threading.Thread(target=run, daemon=True).start()
+    return style_state(name)
+
+
+@router.post("/{name}/style/use")
+def style_use(name: str, req: dict = Body(...)) -> dict:
+    """{card}: make a saved card this project's reference."""
+    p = project_dir(name)
+    _card_dir(str(req["card"]))
+    st = _style_settings(p)
+    st["card"] = str(req["card"])
+    (p / STYLE).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    return style_state(name)
+
+
+@router.post("/{name}/style/grade")
+def style_grade(name: str, req: dict = Body(...)) -> dict:
+    """{strength 0-100}: colour the footage toward the current card (0 = off). The export uses the LUT; the answer
+    carries a CSS filter that looks roughly the same, for the preview."""
+    p = project_dir(name)
+    st = _style_settings(p)
+    strength = float(min(100, max(0, float(req.get("strength", 0)))))
+    lut = p / GRADE_LUT
+    if strength <= 0 or not st.get("card"):
+        lut.unlink(missing_ok=True)
+        st["grade"] = None
+    else:
+        d = _card_dir(st["card"])
+        if not (d / "profile.json").is_file():
+            raise HTTPException(400, "这张风格卡没有调色信息")
+        html = (p / "film.html").read_text(encoding="utf-8")
+        footage = [p / s for s in dict.fromkeys(media_in(html)) if Path(s).suffix.lower() in VIDEO_EXT and (p / s).is_file()]
+        if not footage:
+            raise HTTPException(400, "片子里没有视频素材")
+        g = SR.grade_lut(d, footage[:6], lut, strength / 100)
+        st["grade"] = {"strength": strength, "css": g["css"], "card": st["card"], "v": int(time.time())}
+    (p / STYLE).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    return style_state(name)
+
+
+
+@router.post("/{name}/style/music")
+def style_music(name: str, req: dict = Body(...)) -> dict:
+    """{track}: copies a library track into the project; answers with its path, length and the credit it needs."""
+    try:
+        from api import music as MU
+    except ImportError:
+        import music as MU  # type: ignore
+    p = project_dir(name)
+    try:
+        src = MU.track_file(p, str(req["track"]))
+    except FileNotFoundError as e:
+        raise HTTPException(404, str(e))
+    return {"src": src, "duration": SR.duration_of(p / src), "credit": SR.credit_of(str(req["track"]))}
 
 
 app = FastAPI(title="AICUT editor API")

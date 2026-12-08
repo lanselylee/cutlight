@@ -20,7 +20,7 @@ export type Features = {
 
 export type Habits = Record<string, {accepted: number; ignored: number}>;
 
-export type Rule = "learned" | "static" | "silent" | "midline";
+export type Rule = "learned" | "static" | "silent" | "midline" | "pace";
 
 export type Action = {label: string; run: (f: Film, d: Durations) => Film};
 
@@ -35,7 +35,7 @@ export type Suggestion = {
   actions: Action[];
 };
 
-export const RULE_NAMES: Record<Rule, string> = {learned: "按你的习惯", static: "构图长时间不变", silent: "没人说话、一直在走", midline: "切在一句话中间"};
+export const RULE_NAMES: Record<Rule, string> = {learned: "按你的习惯", static: "构图长时间不变", silent: "没人说话、一直在走", midline: "切在一句话中间", pace: "参考节奏"};
 
 const BASE = {
   static: 8, // seconds of one framing, nobody talking, before it is too long
