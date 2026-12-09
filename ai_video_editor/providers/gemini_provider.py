@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import time
 from pathlib import Path
 from typing import Any
@@ -19,8 +20,12 @@ from ai_video_editor.providers.openai_provider import (
 )
 
 _RETRYABLE_CODES = {503}
-_MAX_RETRIES = 4
+# Gemini's "high demand" 503s can come in sustained runs, not just brief blips —
+# a single /api/analyze request chains 3 of these calls (inspect, motion, transitions),
+# so each one needs enough retry budget on its own to not sink the whole request.
+_MAX_RETRIES = 7
 _RETRY_BASE_DELAY_SECONDS = 2.0
+_RETRY_MAX_DELAY_SECONDS = 20.0
 
 
 def _gemini_schema(schema: Any) -> Any:
@@ -68,7 +73,8 @@ def _generate_content_with_retry(client, *, model: str, contents: list[Any], con
                     "Check billing/quota on aistudio.google.com, or run without --ai."
                 ) from exc
             if code in _RETRYABLE_CODES and attempt < _MAX_RETRIES:
-                time.sleep(_RETRY_BASE_DELAY_SECONDS * (2**attempt))
+                delay = min(_RETRY_BASE_DELAY_SECONDS * (2**attempt), _RETRY_MAX_DELAY_SECONDS)
+                time.sleep(delay + random.uniform(0, delay * 0.25))
                 continue
             raise VideoEditorError(f"Gemini API error: {exc}") from exc
 

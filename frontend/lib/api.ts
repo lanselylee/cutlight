@@ -164,13 +164,37 @@ export type UnmatchedFontItem = {
   status?: string;
 };
 
-export async function analyzeVideo(file: File): Promise<AnalyzeResponse> {
+export type AiProvider = "gemini" | "openai";
+
+export type AnalyzeJobStatus = {
+  status: "running" | "done" | "error";
+  step_index: number;
+  step_total: number;
+  step_id: string | null;
+  message: string;
+  progress: number;
+  result?: AnalyzeResponse | null;
+  error?: string | null;
+};
+
+export async function startAnalyzeJob(file: File, provider?: AiProvider): Promise<{job_id: string}> {
   const formData = new FormData();
   formData.append("file", file);
-  const response = await fetch(`${API_BASE_URL}/api/analyze`, {
+  if (provider) {
+    formData.append("provider", provider);
+  }
+  const response = await fetch(`${API_BASE_URL}/api/analyze/start`, {
     method: "POST",
     body: formData
   });
+  if (!response.ok) {
+    throw new Error(await readApiError(response));
+  }
+  return response.json();
+}
+
+export async function getAnalyzeJobStatus(jobId: string): Promise<AnalyzeJobStatus> {
+  const response = await fetch(`${API_BASE_URL}/api/analyze/status/${jobId}`);
   if (!response.ok) {
     throw new Error(await readApiError(response));
   }

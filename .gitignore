@@ -9,3 +9,6 @@ templates/**/audio/
 opening-title.png
 frontend/node_modules/
 frontend/.next/
+
+# third-party / generated music beds: not redistributed
+asset_library/music/*.mp3

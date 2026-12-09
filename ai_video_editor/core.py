@@ -907,7 +907,7 @@ def extract_template(
         scene_cuts = [item["at"] for item in beat_sync_map]
     audio_events = detect_audio_events(reference_video)
     hard_cut = float(scene_cuts[0]) if scene_cuts else 3.39
-    slots = _template_slots(scene_cuts, metadata["duration"])
+    slots = _template_slots(scene_cuts, metadata["duration"], inspection_data)
     template = {
         "template_id": name,
         "version": 1,
@@ -922,23 +922,7 @@ def extract_template(
             "fps": 30,
         },
         "assets": {
-            "library_components": [
-                "perspective_gallery_intro",
-                "douyin_ui_overlay",
-                "dark_album_background",
-                "ios_lock_music_card",
-                "text_pop",
-                "text_static",
-                "text_fade_slide_up",
-                "text_pop_shadow",
-                "gradient_sticker_pop",
-                "dark_album_lockscreen",
-                "text_slide_from_left",
-                "text_slide_from_right",
-                "lower_third_slide",
-                "bottom_reveal_overlay",
-                "flash_transition",
-            ],
+            "library_components": [],
             "audio": "audio/reference_audio.m4a",
             "reports": {
                 "inspection": "reports/inspection.json",
@@ -989,6 +973,10 @@ def extract_template(
             "motion_summary": motion_data.get("inspection", {}).get("summary", ""),
         },
     }
+    library_components = _referenced_library_components(template)
+    if "perspective_gallery_intro" not in library_components:
+        library_components.append("perspective_gallery_intro")
+    template["assets"]["library_components"] = library_components
     template_path = template_root / "template.json"
     template_path.write_text(json.dumps(template, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {
@@ -1440,12 +1428,15 @@ def _font_candidates_for_text(text: str) -> list[dict[str, Any]]:
         preferred_categories = ["bold_caption", "vlog_caption", "system_ui"]
 
     presets = load_font_library().get("presets", [])
+    # Score every preset in the (small) library rather than pre-filtering to the
+    # top 3 by category guess — the category heuristic is a coarse prior and
+    # was silently excluding presets that would have visually matched better.
     ranked = sorted(
         presets,
         key=lambda preset: preferred_categories.index(preset.get("category")) if preset.get("category") in preferred_categories else 99,
     )
     candidates = []
-    for preset in ranked[:3]:
+    for preset in ranked:
         font_path = _first_available_font_path(preset.get("font_stack", []))
         candidates.append(
             {
@@ -4194,245 +4185,81 @@ def _reference_video_from_recipe(recipe: dict[str, Any]) -> Path | None:
     return Path(reference_video).expanduser() if reference_video else None
 
 
-def _template_slots(scene_cuts: list[float], duration: float) -> list[dict[str, Any]]:
-    boundaries = [0.0] + [float(cut) for cut in scene_cuts[:6]] + [duration]
+def _parse_time_window(text: str) -> tuple[float, float] | None:
+    match = re.search(r"([\d.]+)\s*s?\s*[-–—]\s*([\d.]+)\s*s?", text or "")
+    if not match:
+        return None
+    try:
+        start, end = float(match.group(1)), float(match.group(2))
+    except ValueError:
+        return None
+    return (start, end) if end > start else None
+
+
+def _expected_content_for_window(
+    start: float, end: float, materials: list[dict[str, Any]]
+) -> str:
+    best: tuple[float, dict[str, Any]] | None = None
+    for material in materials:
+        window = _parse_time_window(str(material.get("time_window", "")))
+        if not window:
+            continue
+        overlap = min(end, window[1]) - max(start, window[0])
+        if overlap > 0 and (best is None or overlap > best[0]):
+            best = (overlap, material)
+    if best is None:
+        return "video segment"
+    material = best[1]
+    return str(material.get("description") or material.get("material_type") or "video segment")
+
+
+def _template_slots(
+    scene_cuts: list[float], duration: float, inspection_data: dict[str, Any] | None = None
+) -> list[dict[str, Any]]:
+    opening_end = round(float(scene_cuts[0]) if scene_cuts else min(3.39, duration), 2)
+    boundaries = sorted({0.0, opening_end, *(round(float(cut), 2) for cut in scene_cuts), round(duration, 2)})
+    boundaries = [b for b in boundaries if 0.0 <= b <= round(duration, 2)]
+    materials = (inspection_data or {}).get("inspection", {}).get("text_and_image_materials", [])
+
     slots = [
         {
             "id": "opening_gallery_slide",
             "type": "video",
             "start": 0.0,
-            "end": round(boundaries[1] if len(boundaries) > 1 else 3.39, 2),
+            "end": opening_end,
             "replaceable": True,
-            "expected_content": "gallery screen recording or generated gallery grid",
+            "expected_content": _expected_content_for_window(0.0, opening_end, materials),
             "fit": "cover",
-        },
-        {
-            "id": "lock_screen_background",
-            "type": "image_or_video",
-            "start": round(boundaries[1] if len(boundaries) > 1 else 3.39, 2),
-            "end": round(boundaries[2] if len(boundaries) > 2 else 5.09, 2),
-            "replaceable": True,
-            "expected_content": "lock screen or still background for time/music card",
-            "fit": "cover",
-        },
-        {
-            "id": "main_scene_01",
-            "type": "video",
-            "start": round(boundaries[2] if len(boundaries) > 2 else 5.09, 2),
-            "end": round(boundaries[4] if len(boundaries) > 4 else 6.49, 2),
-            "replaceable": True,
-            "expected_content": "selfie, body detail, or lifestyle clip",
-            "fit": "cover",
-        },
-        {
-            "id": "lyric_scene_01",
-            "type": "video",
-            "start": round(boundaries[4] if len(boundaries) > 4 else 6.49, 2),
-            "end": round(boundaries[6] if len(boundaries) > 6 else 9.03, 2),
-            "replaceable": True,
-            "expected_content": "clip that can carry Baby / You lyric overlay",
-            "fit": "cover",
-        },
-        {
-            "id": "lyric_scene_02",
-            "type": "video",
-            "start": round(boundaries[6] if len(boundaries) > 6 else 9.03, 2),
-            "end": round(min(duration, 12.48), 2),
-            "replaceable": True,
-            "expected_content": "clip that can carry When I'm lyric overlay",
-            "fit": "cover",
-        },
+        }
     ]
+    remaining = [b for b in boundaries if b > opening_end]
+    scene_index = 2
+    for start, end in zip([opening_end, *remaining], remaining):
+        slots.append(
+            {
+                "id": f"scene_{scene_index:02d}",
+                "type": "video",
+                "start": round(start, 2),
+                "end": round(end, 2),
+                "replaceable": True,
+                "expected_content": _expected_content_for_window(start, end, materials),
+                "fit": "cover",
+            }
+        )
+        scene_index += 1
     return [slot for slot in slots if slot["end"] > slot["start"]]
 
 
 def _template_text_layers(slots: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
-    slot_map = {slot["id"]: slot for slot in (slots or [])}
-    lock_start = float(slot_map.get("lock_screen_background", {}).get("start", 2.7))
-    lock_end = float(slot_map.get("lock_screen_background", {}).get("end", 3.39))
-    lyric_01_start = float(slot_map.get("lyric_scene_01", {}).get("start", 6.49))
-    lyric_01_end = float(slot_map.get("lyric_scene_01", {}).get("end", 8.56))
-    lyric_02_start = float(slot_map.get("lyric_scene_02", {}).get("start", 9.03))
-    lyric_02_end = float(slot_map.get("lyric_scene_02", {}).get("end", 12.48))
-    return [
-        {
-            "id": "douyin_brand",
-            "text": "抖音",
-            "start": 0.0,
-            "end": 3.39,
-            "target_slot": "opening_gallery_slide",
-            "replaceable": False,
-            "effect_ref": "text_static",
-            "style": {"font_size": 30, "color": "#ffffff", "position": {"x": 16, "y": 44}, "shadow": True},
-            "animation": {"type": "static"},
-        },
-        {
-            "id": "douyin_account",
-            "text": "抖音号: 35705215096",
-            "start": 0.0,
-            "end": 3.39,
-            "target_slot": "opening_gallery_slide",
-            "replaceable": False,
-            "effect_ref": "text_static",
-            "style": {"font_size": 22, "color": "#ffffff", "position": {"x": 12, "y": 92}, "shadow": True},
-            "animation": {"type": "static"},
-        },
-        {
-            "id": "lock_time",
-            "text": "02:31",
-            "start": round(lock_start, 2),
-            "end": round(lock_end, 2),
-            "target_slot": "lock_screen_background",
-            "replaceable": True,
-            "effect_ref": "text_fade_slide_up",
-            "style": {"font_size": 150, "color": "#f1f1f4", "position": {"x": "center", "y": 62}},
-            "animation": {"type": "fade_slide_up", "duration": 0.38, "distance": 58},
-        },
-        {
-            "id": "lock_date",
-            "text": "12月1日周一",
-            "start": round(lock_start, 2),
-            "end": round(lock_end, 2),
-            "target_slot": "lock_screen_background",
-            "replaceable": True,
-            "effect_ref": "text_fade_slide_up",
-            "style": {"font_size": 32, "color": "#e9e9ee", "position": {"x": "center", "y": 36}},
-            "animation": {"type": "fade_slide_up", "duration": 0.38, "distance": 42},
-        },
-        {
-            "id": "music_card",
-            "text": "luther\nKendrick Lamar & SZA",
-            "start": round(lock_start, 2),
-            "end": round(lock_end, 2),
-            "target_slot": "lock_screen_background",
-            "replaceable": True,
-            "effect_ref": "text_fade_slide_up",
-            "style": {"type": "rounded_music_card", "theme": "dark_ios", "position": {"x": 24, "y": "bottom-238"}},
-            "animation": {"type": "fade_slide_up", "duration": 0.42, "distance": 64},
-        },
-        {
-            "id": "lyric_baby",
-            "text": "Baby",
-            "start": round(lyric_01_start, 2),
-            "end": round(lyric_01_end, 2),
-            "target_slot": "lyric_scene_01",
-            "replaceable": True,
-            "effect_ref": "text_slide_from_left",
-            "style": {"font_size": 54, "color": "#ffdc36", "position": {"x": 96, "y": 120}, "shadow": True},
-            "animation": {"type": "slide_from_left", "duration": 0.42, "distance": 168},
-        },
-        {
-            "id": "lyric_you",
-            "text": "You",
-            "start": round(lyric_01_start, 2),
-            "end": round(lyric_01_end, 2),
-            "target_slot": "lyric_scene_01",
-            "replaceable": True,
-            "effect_ref": "text_slide_from_right",
-            "style": {"font_size": 54, "color": "#ffffff", "position": {"x": "right-220", "y": 188}, "shadow": True},
-            "animation": {"type": "slide_from_right", "duration": 0.42, "distance": 168},
-        },
-        {
-            "id": "lyric_when_im",
-            "text": "When I'm",
-            "start": round(lyric_02_start, 2),
-            "end": round(lyric_02_end, 2),
-            "target_slot": "lyric_scene_02",
-            "replaceable": True,
-            "effect_ref": "text_slide_from_left",
-            "style": {"font_size": 54, "color": "#ffdc36", "position": {"x": 92, "y": 132}, "shadow": True},
-            "animation": {"type": "slide_from_left", "duration": 0.42, "distance": 168},
-        },
-    ]
+    # Real per-video text comes from the OCR pipeline (inspect_text_layers ->
+    # import_text_layers_to_template), not from a fixed placeholder set here.
+    return []
 
 
 def _template_material_layers(slots: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
-    slot_map = {slot["id"]: slot for slot in (slots or [])}
-    lock_start = float(slot_map.get("lock_screen_background", {}).get("start", 3.39))
-    lock_end = float(slot_map.get("lock_screen_background", {}).get("end", 3.92))
-    main_scene = slot_map.get("main_scene_01", {})
-    lyric_scene = slot_map.get("lyric_scene_01", {})
-    sticker_start = float(main_scene.get("end", 5.09)) - 0.28
-    sticker_end = float(lyric_scene.get("start", 6.49))
-    main_start = float(main_scene.get("start", 3.92))
-    main_end = float(main_scene.get("end", 5.09))
-    lyric_02 = slot_map.get("lyric_scene_02", {})
-    lyric_02_start = float(lyric_02.get("start", 8.56))
-    return [
-        {
-            "id": "dark_album_lockscreen_background",
-            "type": "dark_album_background",
-            "component": "dark_album_background",
-            "start": round(lock_start, 2),
-            "end": round(lock_end, 2),
-            "target_slot": "lock_screen_background",
-            "replaceable": False,
-            "effect_ref": "dark_album_lockscreen",
-            "style": {
-                "base_color": "#111419",
-                "album_card_size": 560,
-                "grain": True,
-                "opacity": 0.98,
-            },
-            "animation": {"type": "static"},
-        },
-        {
-            "id": "main_lower_third",
-            "type": "rounded_label",
-            "start": round(main_start + 0.08, 2),
-            "end": round(min(main_end, main_start + 1.1), 2),
-            "target_slot": "main_scene_01",
-            "replaceable": True,
-            "text": "daily reset",
-            "effect_ref": "lower_third_slide",
-            "style": {
-                "x": "center",
-                "y": "bottom-190",
-                "width": 360,
-                "height": 76,
-                "font_size": 30,
-            },
-            "animation": {"type": "slide_from_bottom", "duration": 0.34, "distance": 120},
-        },
-        {
-            "id": "scene_beat_sticker",
-            "type": "gradient_circle",
-            "start": round(sticker_start, 2),
-            "end": round(sticker_end, 2),
-            "target_slot": "main_scene_01",
-            "replaceable": True,
-            "effect_ref": "gradient_sticker_pop",
-            "style": {
-                "x": "center",
-                "y": 390,
-                "diameter": 210,
-                "colors": ["#8b5cf6", "#fb7185"],
-            },
-            "animation": {"type": "pop_in", "duration": 0.18},
-        },
-        {
-            "id": "lyric_bottom_reveal",
-            "type": "bottom_reveal",
-            "start": round(max(lyric_02_start - 0.38, 0.0), 2),
-            "end": round(lyric_02_start + 0.58, 2),
-            "target_slot": "lyric_scene_01",
-            "replaceable": True,
-            "effect_ref": "bottom_reveal_overlay",
-            "style": {"color": "#0f172a", "height": 390, "opacity": 0.78},
-            "animation": {"type": "bottom_reveal", "duration": 0.52},
-        },
-        {
-            "id": "beat_flash_transition",
-            "type": "flash_overlay",
-            "start": round(sticker_end, 2),
-            "end": round(sticker_end + 0.16, 2),
-            "target_slot": "lyric_scene_01",
-            "replaceable": False,
-            "effect_ref": "flash_transition",
-            "style": {"color": "#ffffff", "opacity": 0.72},
-            "animation": {"type": "flash", "duration": 0.16},
-        },
-    ]
+    # No analysis-backed source for decorative overlays yet — leave empty rather
+    # than fabricate content tied to one specific reference edit.
+    return []
 
 
 def _template_required_assets(slots: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
@@ -4449,58 +4276,15 @@ def _template_required_assets(slots: list[dict[str, Any]] | None = None) -> list
                 "notes": slot.get("expected_content", ""),
             }
         )
-    required.extend(
-        [
-            {
-                "id": "perspective_gallery_intro",
-                "kind": "effect_component",
-                "source": "builtin",
-                "required": True,
-                "can_ai_generate": False,
-                "notes": "Built-in component for the opening gallery perspective motion.",
-            },
-            {
-                "id": "douyin_ui_overlay",
-                "kind": "overlay_component",
-                "source": "builtin",
-                "required": True,
-                "can_ai_generate": False,
-                "notes": "Built-in fixed UI overlay matched to the reference opening.",
-            },
-            {
-                "id": "dark_album_background",
-                "kind": "generated_background",
-                "source": "builtin",
-                "required": True,
-                "can_ai_generate": True,
-                "generation_prompt": "vertical dark iPhone lock screen background, monochrome album cover in center, moody grain texture, no readable text",
-                "notes": "Generated fallback for a lockscreen album background when the reference asset cannot be extracted cleanly.",
-            },
-            {
-                "id": "lower_third_slide",
-                "kind": "effect_component",
-                "source": "builtin",
-                "required": True,
-                "can_ai_generate": False,
-                "notes": "Built-in lower-third slide-in title component.",
-            },
-            {
-                "id": "bottom_reveal_overlay",
-                "kind": "effect_component",
-                "source": "builtin",
-                "required": True,
-                "can_ai_generate": False,
-                "notes": "Built-in bottom mask/reveal component for wave-like or foreground cover effects.",
-            },
-            {
-                "id": "flash_transition",
-                "kind": "effect_component",
-                "source": "builtin",
-                "required": True,
-                "can_ai_generate": False,
-                "notes": "Built-in quick flash overlay for beat cuts.",
-            },
-        ]
+    required.append(
+        {
+            "id": "perspective_gallery_intro",
+            "kind": "effect_component",
+            "source": "builtin",
+            "required": True,
+            "can_ai_generate": False,
+            "notes": "Built-in component for the opening gallery perspective motion.",
+        }
     )
     return required
 
