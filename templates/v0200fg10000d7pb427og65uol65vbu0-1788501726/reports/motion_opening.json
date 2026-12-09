@@ -1,0 +1,95 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788501726-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788501726/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 1.6,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6
+  ],
+  "inspection": {
+    "summary": "The analyzed segment (0s–1.6s) primarily features static visual layers with the exception of an animated text overlay and a hard cut to a new scene at the very end. There are no obvious swipe, scroll, slide, zoom, or camera moves in the two initial video layers, but a compositing change and text overlay motion do occur. The final transition at 1.6s is a hard cut to a new layer with a different subject and background.",
+    "time_range": "0s to 1.6s",
+    "dominant_motion": {
+      "motion_type": "Overlay text animation and hard cut transition",
+      "direction": "Text overlays fade in; hard cut at end",
+      "speed_curve": "Text fades in quickly at start, then remains static; abrupt cut at 1.6s",
+      "perspective_or_transform": "2D layer compositing; no perspective/3D movement detected",
+      "confidence": 0.95
+    },
+    "segments": [
+      {
+        "time_window": "0s to 1.4s",
+        "visual_state": "Static split-screen images (left: storefront, right: hand with shells at beach). Overlaid text animates in.",
+        "motion": "Text overlays fade in smoothly, with center text ('Xiamen') appearing after side texts ('March' and 'tour'). Video/image layers are static.",
+        "overlays": [
+          "Top left: Douyin watermark",
+          "Top left: Account and label text",
+          "Lower left: 'March'",
+          "Lower right: 'tour'",
+          "Center: 'Xiamen' fades in last"
+        ],
+        "recreate_notes": "Use static background split-screen images. Animate text overlays: side text ('March', 'tour') quickly cross-fade in, then center text 'Xiamen' cross-fades in after a slight delay, all finishing by ~1s.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "1.4s to 1.6s",
+        "visual_state": "Abrupt transition to a new scene: woman in a car windowed over a lighter, blurry outdoor background.",
+        "motion": "Hard cut; the entire scene/layer content changes instantly.",
+        "overlays": [
+          "Same top overlays",
+          "Same side overlays",
+          "New text overlay: 'welcome to my vlog' with emoji and flower sticker"
+        ],
+        "recreate_notes": "At 1.6s, perform a hard cut to a new layer with the car scene and update text overlays. Keep prior text but add new centered and sticker elements.",
+        "confidence": 1.0
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "16:9",
+      "source_layer": "Two images/videos, split vertically 50/50",
+      "start_transform": "Both sources static; overlays opacity 0",
+      "end_transform": "Both sources static; overlays full opacity (except 'welcome to my vlog', which appears after hard cut)",
+      "recommended_duration": 1.6,
+      "easing": "Overlay text: ease-in opacity fade; hard cut transition with no easing",
+      "overlay_layers": [
+        "Text: 'March' (lower left)",
+        "Text: 'tour' (lower right)",
+        "Text: 'Xiamen' (center)",
+        "After cut: 'welcome to my vlog' (center), stickers"
+      ]
+    },
+    "implementation_plan": [
+      "Prepare two video/image layers split vertically (left: storefront, right: hand/beach).",
+      "Add text overlays: 'March' lower left, 'tour' lower right, both fade in from 0s to ~0.3s.",
+      "Animate 'Xiamen' text center fade-in starting slightly after side overlays (~0.2s or 0.4s), complete by ~1s.",
+      "At frame 8 (1.6s), hard cut to third video layer (woman in car) framed within a background.",
+      "After hard cut, add/animate new text ('welcome to my vlog') and sticker overlays over the car scene."
+    ],
+    "limitations": [
+      "Uncertainty about the precise timing and duration for each text fade; based on visual inference, but minor mismatch is possible.",
+      "The content of new overlays at 1.6s is partially inferred due to motion blur.",
+      "No evidence of zoom, camera, or parallax/perspective motion—analysis limited to observed frame-to-frame changes.",
+      "Audio cues, if any, are not considered here."
+    ]
+  }
+}

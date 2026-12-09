@@ -1,0 +1,132 @@
+{
+  "name": "reference-1781910704-1781910717-1788499216",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788499216/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    3.4,
+    3.933333,
+    6.533333,
+    6.633333,
+    8.0,
+    9.4,
+    9.433333
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.71,
+    1.8,
+    2.3,
+    3.0,
+    3.4,
+    3.93,
+    6.53,
+    8.0,
+    9.4
+  ],
+  "inspection": {
+    "summary": "The reference video features a visually dynamic opening with a clear sliding/rotational effect, along with several text overlays and transitions. Elements such as on-screen text materials and graphical overlays are visible, particularly between scene cuts. There is strong evidence of at least one sophisticated transition effect and various overlays.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0.00 - 2.30",
+      "description": "A vertical, almost 3D-looking, multicolored striped bar slides or rotates in perspective from left to right. The shape and angle gradually shift horizontally and rotate along the Z-axis.",
+      "implementation_guess": "CSS/Canvas 3D transform or FFmpeg with 'perspective' and 'rotate' filter(s); essentially, animate translation and rotation along at least one axis. Could be implemented using a changing affine matrix over time.",
+      "confidence": 0.95
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0.00 - 3.00",
+        "material_type": "text",
+        "description": "White Chinese characters in the upper left, along with a numerical identifier. These remain visible in the same spot for several seconds.",
+        "motion": "Static relative to the frame, overlays main graphics.",
+        "implementation_guess": "Static text overlay via editor, ffmpeg drawtext, or CSS absolute positioning.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.00 - 3.40",
+        "material_type": "text and image overlay",
+        "description": "Overlay with time ('02:31'), date, and phone music notification (shows song and artists), similar to a mobile lock screen.",
+        "motion": "Appears on top of main content, likely fades/slides in.",
+        "implementation_guess": "Composite PNG or layered text using editor or ffmpeg overlay/drawtext filters.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "6.53 - 8.00",
+        "material_type": "text",
+        "description": "Faded-out text overlays on the left and right ('Baby', 'You'), with an alpha fade.",
+        "motion": "Text appears already motionless, possibly fades in/out.",
+        "implementation_guess": "Editor or ffmpeg drawtext with alpha/opacity animation.",
+        "confidence": 0.85
+      },
+      {
+        "time_window": "8.00 - 9.40",
+        "material_type": "text",
+        "description": "Text appears in the upper portion: 'When I'm.'",
+        "motion": "Appears static, may have simple fade.",
+        "implementation_guess": "Static text, fade-in/out on timeline renderer.",
+        "confidence": 0.8
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "3.40",
+        "transition_type": "abrupt cut",
+        "description": "Cut from main geometric animation to a lock-screen style overlay.",
+        "implementation_guess": "Hard cut, timeline split.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.93",
+        "transition_type": "fade/crossfade overlay",
+        "description": "Scene switches from full-card main view to a semi-transparent overlay with rounded corners and a dark background, partially revealing previous colors underneath.",
+        "implementation_guess": "Overlay/crossfade in timeline, possibly with shape mask and alpha ramp.",
+        "confidence": 0.85
+      },
+      {
+        "time_window": "6.53",
+        "transition_type": "crossfade or sliding cut",
+        "description": "Transition from color test pattern to a version with a lighter background.",
+        "implementation_guess": "Alpha fade or dissolve, or slide transition along vertical axis.",
+        "confidence": 0.75
+      },
+      {
+        "time_window": "8.00",
+        "transition_type": "cut with text appearance",
+        "description": "Text-only scene appears abruptly with centered yellow/white text.",
+        "implementation_guess": "Timeline hard cut followed by text opacity ramp.",
+        "confidence": 0.8
+      }
+    ],
+    "style_rules": [
+      "Prominent use of bold, colorful geometric patterns in the opening.",
+      "White/yellow sans-serif text for overlay.",
+      "Regular interval of scene changes/cuts around major content or overlay changes.",
+      "Overlay elements styled after OS or app notifications."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "To recreate the sliding 3D effect: Use FFmpeg's perspective and rotate filters, or 3D transform capabilities in more advanced motion graphics tools.",
+      "Overlay text/stickers: Use ffmpeg drawtext for dynamic positioning, timeline editor for fade-in/out and timing.",
+      "Lock screen overlay: Prepare mask/semiopaque background, composite with text overlays.",
+      "Timeline scene cuts: Hard cut at detected scene changes; add crossfades/alpha fades as needed.",
+      "Final text overlays: Animate opacity for simple fade transitions."
+    ],
+    "limitations": [
+      "Exact speed and smoothness of motion cannot be fully determined from sampled frames—continuous frames would better confirm motion and effect details.",
+      "Assumptions on fade/crossfade are based on visual juxtaposition and standard editing conventions; not all animations can be confirmed without more intermediate frames.",
+      "Some overlays may originate from recorded mobile screens, which may introduce extra animations not native to the edit."
+    ]
+  }
+}

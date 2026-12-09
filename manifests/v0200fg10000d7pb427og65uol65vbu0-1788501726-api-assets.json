@@ -1,0 +1,398 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788501726-api-assets",
+  "assets_dir": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119",
+  "order_mode": "filename",
+  "asset_count": 39,
+  "assets": [
+    {
+      "slot": 1,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/01_IMG_0681.MOV",
+      "filename": "01_IMG_0681.MOV",
+      "duration": 2.501667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 2,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/02_IMG_0693-1.mov",
+      "filename": "02_IMG_0693-1.mov",
+      "duration": 5.265,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 3,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/03_IMG_6818.MOV",
+      "filename": "03_IMG_6818.MOV",
+      "duration": 44.41,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 4,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/04_IMG_6830.MOV",
+      "filename": "04_IMG_6830.MOV",
+      "duration": 5.671667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 5,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/05_IMG_6817.MOV",
+      "filename": "05_IMG_6817.MOV",
+      "duration": 19.636667,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 6,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/06_IMG_6830.MOV",
+      "filename": "06_IMG_6830.MOV",
+      "duration": 5.671667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 7,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/07_IMG_6819.MOV",
+      "filename": "07_IMG_6819.MOV",
+      "duration": 15.965,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 8,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/08_IMG_6828.MOV",
+      "filename": "08_IMG_6828.MOV",
+      "duration": 9.7,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 9,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/09_IMG_6821.MOV",
+      "filename": "09_IMG_6821.MOV",
+      "duration": 24.838333,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 10,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/10_IMG_0683.MOV",
+      "filename": "10_IMG_0683.MOV",
+      "duration": 2.7,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 11,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/11_IMG_6822.MOV",
+      "filename": "11_IMG_6822.MOV",
+      "duration": 18.201667,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 12,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/12_IMG_6827.MOV",
+      "filename": "12_IMG_6827.MOV",
+      "duration": 4.7,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 13,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/13_ScreenRecording_06-19-2026-17-35-45_1.MP4",
+      "filename": "13_ScreenRecording_06-19-2026-17-35-45_1.MP4",
+      "duration": 7.117052,
+      "width": 1320,
+      "height": 2868,
+      "aspect_ratio": "1320:2868",
+      "has_audio": true
+    },
+    {
+      "slot": 14,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/14_IMG_0693-1.mov",
+      "filename": "14_IMG_0693-1.mov",
+      "duration": 5.265,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 15,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/15_IMG_0681.MOV",
+      "filename": "15_IMG_0681.MOV",
+      "duration": 2.501667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 16,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/16_copy_C53F903C-3864-4D4E-955C-B8045F8F6664.MOV",
+      "filename": "16_copy_C53F903C-3864-4D4E-955C-B8045F8F6664.MOV",
+      "duration": 193.839002,
+      "width": 3840,
+      "height": 2160,
+      "aspect_ratio": "3840:2160",
+      "has_audio": true
+    },
+    {
+      "slot": 17,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/17_IMG_6830.MOV",
+      "filename": "17_IMG_6830.MOV",
+      "duration": 5.671667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 18,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/18_IMG_6820.MOV",
+      "filename": "18_IMG_6820.MOV",
+      "duration": 93.188333,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 19,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/19_IMG_6962.MOV",
+      "filename": "19_IMG_6962.MOV",
+      "duration": 10.971667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 20,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/20_IMG_6853.MOV",
+      "filename": "20_IMG_6853.MOV",
+      "duration": 24.158333,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 21,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/21_IMG_6853.MOV",
+      "filename": "21_IMG_6853.MOV",
+      "duration": 24.158333,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 22,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/22_IMG_6773.MOV",
+      "filename": "22_IMG_6773.MOV",
+      "duration": 11.57,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 23,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/23_IMG_6757.MOV",
+      "filename": "23_IMG_6757.MOV",
+      "duration": 7.668333,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 24,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/24_IMG_6843.MOV",
+      "filename": "24_IMG_6843.MOV",
+      "duration": 2.831667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 25,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/25_IMG_0693.MOV",
+      "filename": "25_IMG_0693.MOV",
+      "duration": 5.265,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 26,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/26_IMG_0683.MOV",
+      "filename": "26_IMG_0683.MOV",
+      "duration": 2.7,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 27,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/27_IMG_0693-1.mov",
+      "filename": "27_IMG_0693-1.mov",
+      "duration": 5.265,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 28,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/28_IMG_6694.MOV",
+      "filename": "28_IMG_6694.MOV",
+      "duration": 7.466667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 29,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/29_IMG_6750.MOV",
+      "filename": "29_IMG_6750.MOV",
+      "duration": 14.133333,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 30,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/30_IMG_6747.MOV",
+      "filename": "30_IMG_6747.MOV",
+      "duration": 5.533333,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 31,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/31_IMG_6774.MOV",
+      "filename": "31_IMG_6774.MOV",
+      "duration": 8.806667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 32,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/32_IMG_6962.MOV",
+      "filename": "32_IMG_6962.MOV",
+      "duration": 10.971667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 33,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/33_IMG_6691.MOV",
+      "filename": "33_IMG_6691.MOV",
+      "duration": 9.431667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 34,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/34_IMG_6687.MOV",
+      "filename": "34_IMG_6687.MOV",
+      "duration": 6.036667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 35,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/35_IMG_6660.MOV",
+      "filename": "35_IMG_6660.MOV",
+      "duration": 4.133333,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 36,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/36_IMG_6692.MOV",
+      "filename": "36_IMG_6692.MOV",
+      "duration": 4.866667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 37,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/37_IMG_0683.MOV",
+      "filename": "37_IMG_0683.MOV",
+      "duration": 2.7,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 38,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/38_IMG_6747.MOV",
+      "filename": "38_IMG_6747.MOV",
+      "duration": 5.533333,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 39,
+      "path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788501726/1788510119/39_IMG_0681.MOV",
+      "filename": "39_IMG_0681.MOV",
+      "duration": 2.501667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    }
+  ]
+}

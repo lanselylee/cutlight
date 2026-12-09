@@ -1,0 +1,10 @@
+[
+ {"key": "plain",   "name": "素白圆体", "font": "AicutRoundSoft", "weight": 400, "fill": "#ffffff", "shadow": true, "track": 0.06},
+ {"key": "outline", "name": "白字黑边", "font": "AicutRound", "weight": 700, "fill": "#ffffff", "stroke": "#222222", "strokeW": 0.16, "track": 0.04},
+ {"key": "cream",   "name": "奶油底", "font": "AicutRoundSoft", "weight": 400, "fill": "#6b4e3d", "plate": "#fff7e8", "plateAlpha": 0.92, "track": 0.06},
+ {"key": "pink",    "name": "粉色综艺", "font": "AicutBubble", "weight": 700, "fill": "#ffffff", "stroke": "#f08aa0", "strokeW": 0.2, "track": 0.03},
+ {"key": "diary",   "name": "手写日记", "font": "HanziPen", "weight": 400, "fill": "#ffffff", "shadow": true, "track": 0.04},
+ {"key": "yellow",  "name": "黄字描边", "font": "AicutRound", "weight": 700, "fill": "#ffe066", "stroke": "#5b3a1e", "strokeW": 0.18, "track": 0.03},
+ {"key": "bar",     "name": "简约黑条", "font": "AicutSans", "weight": 400, "fill": "#ffffff", "plate": "#000000", "plateAlpha": 0.45, "radius": 0.18, "track": 0.04},
+ {"key": "serif",   "name": "文艺衬线", "font": "AicutSerif", "weight": 400, "fill": "#ffffff", "shadow": true, "track": 0.12}
+]

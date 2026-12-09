@@ -40,6 +40,11 @@ FONTS = {  # family used by the pages -> (system collection, face index)
     "HanziPen": ("/System/Library/AssetsV2/com_apple_MobileAsset_Font7/*/AssetData/Hanzipen.ttc", 2),  # SC Bold
     "AicutDisplay": ("/System/Library/Fonts/Supplemental/Futura.ttc", 4),  # Futura Condensed ExtraBold
     "AicutSans": ("/System/Library/Fonts/Avenir Next.ttc", 5),  # Avenir Next Medium
+    "AicutSerif": ("/System/Library/Fonts/Supplemental/Songti.ttc", 3),  # Songti SC Light, film titles in Chinese
+    "AicutDidot": ("/System/Library/Fonts/Supplemental/Didot.ttc", 0),  # Didot, film titles in Latin
+    "AicutBubble": ("/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf", None),  # inflated glass letters
+    "AicutRound": ("/System/Library/AssetsV2/com_apple_MobileAsset_Font7/*/AssetData/Yuanti.ttc", 2),  # Yuanti SC Bold, variety telops
+    "AicutRoundSoft": ("/System/Library/AssetsV2/com_apple_MobileAsset_Font7/*/AssetData/Yuanti.ttc", 0),  # Yuanti SC Regular, plain white captions
 }
 LIB = "_aicut"  # where a project keeps its copy of the effect scripts and fonts
 
@@ -59,6 +64,9 @@ def ensure_fonts(dst: Path) -> None:
         found = sorted(glob(pattern))
         if not found:
             raise FileNotFoundError(f"font for {fam}: {pattern}")
+        if idx is None:  # a single-face file, copied as it is
+            shutil.copyfile(found[0], out)
+            continue
         TTCollection(found[0]).fonts[idx].save(str(out))
 
 
@@ -76,6 +84,11 @@ PAGE = """<!doctype html>
 @font-face {{ font-family: "HanziPen"; src: url("../{lib}/fonts/HanziPen.ttf"); }}
 @font-face {{ font-family: "AicutDisplay"; src: url("../{lib}/fonts/AicutDisplay.ttf"); }}
 @font-face {{ font-family: "AicutSans"; src: url("../{lib}/fonts/AicutSans.ttf"); }}
+@font-face {{ font-family: "AicutSerif"; src: url("../{lib}/fonts/AicutSerif.ttf"); }}
+@font-face {{ font-family: "AicutDidot"; src: url("../{lib}/fonts/AicutDidot.ttf"); }}
+@font-face {{ font-family: "AicutRound"; src: url("../{lib}/fonts/AicutRound.ttf"); }}
+@font-face {{ font-family: "AicutRoundSoft"; src: url("../{lib}/fonts/AicutRoundSoft.ttf"); }}
+@font-face {{ font-family: "AicutBubble"; src: url("../{lib}/fonts/AicutBubble.ttf"); }}
 html, body {{ margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }}
 </style></head>
 <body>
@@ -159,6 +172,8 @@ def build(project: Path) -> dict:
         old.unlink()  # pages are generated; the plan is the source
 
     report = {"placed": 0, "dropped": []}
+    # moves the person made in the editor (dragging a caption on the picture) survive a rebuild
+    moved = {c.id: c.attrs["data-move"] for s in f.sections for c in s.clips if c.attrs.get("data-move")}
 
     def clip_for(entry: dict, tag: str, src: str, length: float | None, extra: dict) -> F.Clip | None:
         a = anchor(entry, f, d)
@@ -168,12 +183,17 @@ def build(project: Path) -> dict:
         cid, off, at = a
         report["placed"] += 1
         attrs = {"data-attach": f"{cid}@{r3(off)}", **extra}
+        if entry["id"] in moved and tag == "iframe":
+            attrs["data-move"] = moved[entry["id"]]
         return F.Clip(tag, entry["id"], src, 0.0, r3(length) if length is not None else None, r3(at), 1.0, attrs)
 
     titles, doodles, sounds = [], [], []
-    for e in plan.get("titles", []):
-        spec = {k: v for k, v in e.items() if k not in ("id", "src", "clip", "offset")}
-        rel = write_page(project, e["id"], "TITLE", "title.js", spec)
+    for e in plan.get("titles", []):  # title.js, or another effect script with the same contract ("script": "variety.js")
+        spec = {k: v for k, v in e.items() if k not in ("id", "src", "clip", "offset", "script")}
+        for key in ("image", "photo", "photo2", "avatar"):  # pages live in fx/, project paths are from the project folder
+            if key in spec:
+                spec[key] = "../" + spec[key]
+        rel = write_page(project, e["id"], "TITLE", e.get("script", "title.js"), spec)
         c = clip_for(e, "iframe", rel, e["dur"], {})
         if c:
             titles.append(c)

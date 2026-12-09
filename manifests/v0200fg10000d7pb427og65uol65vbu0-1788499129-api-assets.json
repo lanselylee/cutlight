@@ -1,0 +1,18 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788499129-api-assets",
+  "assets_dir": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788499129/1788499385",
+  "order_mode": "filename",
+  "asset_count": 1,
+  "assets": [
+    {
+      "slot": 1,
+      "path": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788499129/1788499385/01_v0200fg10000d7pb427og65uol65vbu0.mov",
+      "filename": "01_v0200fg10000d7pb427og65uol65vbu0.mov",
+      "duration": 67.74668,
+      "width": 1280,
+      "height": 720,
+      "aspect_ratio": "1280:720",
+      "has_audio": true
+    }
+  ]
+}

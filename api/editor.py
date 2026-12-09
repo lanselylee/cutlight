@@ -15,7 +15,7 @@ import threading
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, Body, FastAPI, HTTPException
+from fastapi import APIRouter, Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse
 
 try:
@@ -78,7 +78,26 @@ def write_film(name: str, html: str = Body(..., media_type="text/html")) -> dict
     tmp = film.with_suffix(".html.tmp")
     tmp.write_text(html, encoding="utf-8")
     os.replace(tmp, film)
-    return {"saved": True, "backup": f"{HISTORY_DIR}/{stamp}.html"}
+    return {"saved": True, "backup": f"{HISTORY_DIR}/{stamp}.html", "stamp": film.stat().st_mtime_ns}
+
+
+SKIP_DIRS = {".film", "_aicut", "exports", "node_modules"}
+
+
+@router.get("/{name}/stamp")
+def film_stamp(name: str) -> dict:
+    """When film.html, its pages and the style settings last changed, so the editor can pick up edits made by an
+    agent or a script (anything that writes the files) without being reloaded. Cheap: only stat calls."""
+    p = project_dir(name)
+    pages: dict[str, int] = {}
+    for f in p.rglob("*.html"):
+        rel = f.relative_to(p)
+        if rel.parts[0] in SKIP_DIRS or rel.name == "film.html":
+            continue
+        pages[rel.as_posix()] = f.stat().st_mtime_ns
+    style = p / ".film" / "aicut-style.json"
+    return {"film": (p / "film.html").stat().st_mtime_ns, "pages": pages,
+            "style": style.stat().st_mtime_ns if style.is_file() else 0}
 
 
 @router.get("/{name}/files/{path:path}")
@@ -245,6 +264,16 @@ def proxy_path(p: Path, src: str) -> Path:
     return p / PROXY_DIR / (src.replace("/", "__") + ".mp4")
 
 
+def proxy_fresh(p: Path, src: str) -> bool:
+    """A proxy counts only if it is newer than its source: a source replaced in place (a beauty pass, a re-export)
+    must not keep playing its old picture."""
+    q = proxy_path(p, src)
+    try:
+        return q.is_file() and q.stat().st_mtime >= inside(p, src).stat().st_mtime
+    except (OSError, HTTPException):
+        return False
+
+
 def make_proxy(src: Path, dst: Path) -> None:
     """Small H.264 with a keyframe every 10 frames: cheap to decode and quick to seek, so cuts do not flash."""
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -260,8 +289,10 @@ def make_proxy(src: Path, dst: Path) -> None:
 def proxies(name: str) -> dict:
     p = project_dir(name)
     srcs = media_in((p / "film.html").read_text(encoding="utf-8"))
-    ready = {s: f"{PROXY_DIR}/{proxy_path(p, s).name}" for s in srcs if proxy_path(p, s).is_file()}
-    return {"ready": ready, "missing": [s for s in srcs if s not in ready], "job": _jobs.get(name)}
+    ready = {s: f"{PROXY_DIR}/{proxy_path(p, s).name}" for s in srcs if proxy_fresh(p, s)}
+    # the proxy's age, for the page to put on its URL: a rebuilt proxy (same name) must not come from the browser cache
+    versions = {s: int(proxy_path(p, s).stat().st_mtime) for s in ready}
+    return {"ready": ready, "versions": versions, "missing": [s for s in srcs if s not in ready], "job": _jobs.get(name)}
 
 
 @router.post("/{name}/proxies")
@@ -269,7 +300,7 @@ def build_proxies(name: str) -> dict:
     p = project_dir(name)
     if _jobs.get(name, {}).get("running"):
         return {"job": _jobs[name]}
-    todo = [s for s in media_in((p / "film.html").read_text(encoding="utf-8")) if not proxy_path(p, s).is_file()]
+    todo = [s for s in media_in((p / "film.html").read_text(encoding="utf-8")) if not proxy_fresh(p, s)]
     job = {"running": True, "done": 0, "total": len(todo), "current": None, "error": None}
     _jobs[name] = job
 
@@ -406,6 +437,399 @@ def cutmap(name: str) -> dict:
                   "toward_keep": [[habit_model.WHY[habit_model.USED[i]], round(float(m.w[i]), 2)] for i in order[::-1] if m.w[i] < 0]},
         "evaluation": habit_model.evaluate(rs),
     }
+
+
+
+# ---------------------------------------------------------------- 美颜: sliders, a still to judge them, the full pass
+
+try:
+    from api import beauty as BE
+except ImportError:
+    import beauty as BE  # type: ignore
+
+_beauty_jobs: dict[str, dict] = {}
+
+
+def _beauty_params(req: dict, p: Path) -> "BE.Params":
+    prm = BE.load_params(p)
+    for k in ("slim", "eyes", "smooth", "white", "ref", "circles", "folds", "fill", "dehaze", "clear"):
+        if k in req:
+            setattr(prm, k, float(min(100, max(0, float(req[k])))))
+    return prm
+
+
+@router.get("/{name}/beauty")
+def beauty_state(name: str) -> dict:
+    p = project_dir(name)
+    f = p / BE.SETTINGS
+    d = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    prm = BE.load_params(p)
+    ref = p / ".film" / "aicut-beauty-ref.json"
+    return {"params": {k: getattr(prm, k) for k in ("slim", "eyes", "smooth", "white", "ref", "circles", "folds", "fill", "dehaze", "clear")}, "applied": d.get("applied"),
+            "job": _beauty_jobs.get(name), "ref": json.loads(ref.read_text(encoding="utf-8")) if ref.is_file() else None}
+
+
+@router.post("/{name}/beauty/ref")
+def beauty_ref(name: str, req: dict = Body(...)) -> dict:
+    """照参考图: {orig, edited} as data URLs (the untouched photo and the person's retouched copy of it). Learns the
+    face reshape between them and keeps it for the 「照参考图」 slider; answers with the state plus a check image."""
+    import base64
+    try:
+        from api import beauty_ref as BR
+    except ImportError:
+        import beauty_ref as BR  # type: ignore
+    p = project_dir(name)
+    d = p / ".film" / "beauty-ref"
+    d.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for k in ("orig", "edited"):
+        url = str(req.get(k) or "")
+        if "," not in url:
+            raise HTTPException(400, f"缺少照片：{k}")
+        head, data = url.split(",", 1)
+        ext = ".png" if "png" in head else ".jpg"
+        f = d / f"{k}{ext}"
+        f.write_bytes(base64.b64decode(data))
+        paths.append(f)
+    try:
+        res = BR.fit(paths[0], paths[1])
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    BR.save(p, res, paths[0].relative_to(p), paths[1].relative_to(p))
+    BR.check_image(res, p / ".film" / "beauty-samples" / "ref-check.jpg")
+    return {**beauty_state(name), "check": ".film/beauty-samples/ref-check.jpg", "v": int(time.time() * 1000)}
+
+
+@router.post("/{name}/beauty/preview")
+def beauty_preview(name: str, req: dict = Body(...)) -> dict:
+    """Before | after of the face at footage second `t`, with the sliders as they are now (not saved)."""
+    p = project_dir(name)
+    prm = _beauty_params(req, p)
+    out = p / ".film" / "beauty-samples" / "preview.jpg"
+    try:
+        r = BE.preview(p, float(req["t"]), prm, out)
+    except Exception as e:  # a frame that cannot be read: say so in the panel
+        raise HTTPException(500, str(e)[-400:])
+    return {**r, "path": f".film/beauty-samples/preview.jpg", "v": int(time.time() * 1000)}
+
+
+@router.post("/{name}/beauty/apply")
+def beauty_apply(name: str, req: dict = Body(...)) -> dict:
+    """Saves the sliders and redoes the whole footage in the background (minutes); the page polls GET .../beauty."""
+    p = project_dir(name)
+    if _beauty_jobs.get(name, {}).get("running"):
+        return beauty_state(name)
+    prm = _beauty_params(req, p)
+    BE.save_params(p, prm)
+    job = {"running": True, "done": 0, "total": 0, "error": None, "started": time.time(), "finished": None}
+    _beauty_jobs[name] = job
+
+    def progress(n: int, total: int) -> None:
+        job["done"], job["total"] = n, total
+
+    def run() -> None:
+        try:
+            res = BE.run(p, prm, progress)
+            # the film plays the beauty copy: point any clip still on the original at it
+            orig = BE.original_of(p).relative_to(p).as_posix()
+            film = p / "film.html"
+            html = film.read_text(encoding="utf-8")
+            if f'src="{orig}"' in html:
+                film.write_text(html.replace(f'src="{orig}"', f'src="{res["out"]}"'), encoding="utf-8")
+        except Exception as e:
+            job["error"] = str(e)[-600:]
+        finally:
+            job["running"] = False
+            job["finished"] = time.time()
+
+    threading.Thread(target=run, daemon=True).start()
+    return beauty_state(name)
+
+
+# ---------------------------------------------------------------- 文字: a page's own settings (text, size, font, look)
+
+PAGE_SPEC = re.compile(r"<script>window\.([A-Z]+) = (\{.*?\});</script>", re.S)
+
+
+def _page_file(p: Path, src: str) -> Path:
+    f = (p / src).resolve()
+    if p.resolve() not in f.parents or f.suffix != ".html" or not f.is_file():
+        raise HTTPException(404, "no such page")
+    return f
+
+
+@router.get("/{name}/page")
+def page_spec(name: str, src: str) -> dict:
+    """The settings a page was written with (window.TITLE / SUB / ... = {...})."""
+    f = _page_file(project_dir(name), src)
+    m = PAGE_SPEC.search(f.read_text(encoding="utf-8"))
+    if not m:
+        raise HTTPException(400, "这个效果没有可改的设置")
+    return {"var": m.group(1), "spec": json.loads(m.group(2))}
+
+
+@router.post("/{name}/page")
+def page_save(name: str, req: dict = Body(...)) -> dict:
+    """{src, spec}: rewrites the page with new settings, and keeps them in .film/aicut-fx.json too (same id), so a
+    later rebuild of the effects does not undo them. Answers with a version for the editor to reload the page."""
+    p = project_dir(name)
+    f = _page_file(p, str(req["src"]))
+    html = f.read_text(encoding="utf-8")
+    m = PAGE_SPEC.search(html)
+    if not m:
+        raise HTTPException(400, "这个效果没有可改的设置")
+    spec = req["spec"]
+    body = json.dumps(spec, ensure_ascii=False)
+    f.write_text(html[:m.start()] + f"<script>window.{m.group(1)} = {body};</script>" + html[m.end():], encoding="utf-8")
+    plan = p / ".film" / "aicut-fx.json"
+    pid = f.stem
+    if plan.is_file() and f.parent.name == "fx":
+        d = json.loads(plan.read_text(encoding="utf-8"))
+        for e in d.get("titles", []):
+            if e.get("id") == pid:
+                for k, v in spec.items():
+                    if isinstance(v, str) and v.startswith("../"):
+                        continue  # paths in a page are from fx/; the plan keeps project paths
+                    e[k] = v
+        plan.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"ok": True, "v": int(time.time() * 1000)}
+
+
+# ---------------------------------------------------------------- 识别字幕 (speech → subtitle lines, 字幕样式 library)
+
+try:
+    from api import captions as CAP
+except ImportError:
+    import captions as CAP  # type: ignore
+
+_caption_jobs: dict[str, dict] = {}
+
+
+@router.get("/{name}/captions")
+def captions_state(name: str) -> dict:
+    p = project_dir(name)
+    return {**CAP.load(p), "styles": CAP.styles(), "job": _caption_jobs.get(name)}
+
+
+@router.post("/{name}/captions/recognize")
+def captions_recognize(name: str) -> dict:
+    """Recognise the voice in the background (about half a minute); the page polls GET .../captions."""
+    p = project_dir(name)
+    if _caption_jobs.get(name, {}).get("running"):
+        return captions_state(name)
+    job = {"running": True, "error": None, "started": time.time(), "finished": None}
+    _caption_jobs[name] = job
+
+    def run() -> None:
+        try:
+            CAP.recognize(p, fix=True, env=secrets())
+        except subprocess.CalledProcessError as e:
+            job["error"] = (e.stderr or str(e))[-600:]
+        except Exception as e:
+            job["error"] = str(e)[-600:]
+        finally:
+            job["running"] = False
+            job["finished"] = time.time()
+
+    threading.Thread(target=run, daemon=True).start()
+    return captions_state(name)
+
+
+@router.post("/{name}/captions/pages")
+def captions_pages(name: str, req: dict = Body(...)) -> dict:
+    """{lines?, style?, size?, y?, replace?}: saves them and writes one page per line; answers with the pages (footage
+    seconds) for the editor to lay on the film."""
+    p = project_dir(name)
+    d = CAP.load(p)
+    for k in ("lines", "style", "size", "y", "replace"):
+        if k in req:
+            d[k] = req[k]
+    CAP.save(p, d)
+    return {"src": d.get("src"), "pages": CAP.write_pages(p, d)}
+
+
+# ---------------------------------------------------------------- 风格参考: learn a style from a video the person likes
+
+try:
+    from api import style_ref as SR
+except ImportError:
+    import style_ref as SR  # type: ignore
+
+CARDS = Path(os.environ.get("AICUT_STYLE_CARDS", PROJECTS_ROOT.parent / "StyleCards"))
+STYLE = ".film/aicut-style.json"   # {"card": id, "grade": {"strength": 0-100, "css": "..."} | null}
+GRADE_LUT = ".film/aicut-grade.cube"
+_style_jobs: dict[str, dict] = {}
+
+
+def _card_dir(cid: str) -> Path:
+    d = (CARDS / cid).resolve()
+    if d.parent != CARDS.resolve() or not (d / "card.json").is_file():
+        raise HTTPException(404, f"no style card {cid!r}")
+    return d
+
+
+def _style_settings(p: Path) -> dict:
+    f = p / STYLE
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+
+
+@router.get("/style/cards")
+def style_cards() -> list[dict]:
+    return SR.list_cards(CARDS)
+
+
+@router.get("/style/cards/{cid}/thumb")
+def style_thumb(cid: str) -> FileResponse:
+    f = _card_dir(cid) / "thumb.jpg"
+    if not f.is_file():
+        raise HTTPException(404, "no thumbnail")
+    return FileResponse(f)
+
+
+@router.get("/style/library/{track}")
+def style_library_track(track: str) -> FileResponse:
+    """A library track, for 试听 before it is put in the film."""
+    f = (SR.LIBRARY / f"{track}.mp3").resolve()
+    if f.parent != SR.LIBRARY.resolve() or not f.is_file():
+        raise HTTPException(404, "no such track")
+    return FileResponse(f, media_type="audio/mpeg")
+
+
+@router.delete("/style/cards/{cid}")
+def style_delete(cid: str) -> dict:
+    shutil.rmtree(_card_dir(cid))
+    return {"ok": True}
+
+
+@router.get("/{name}/style")
+def style_state(name: str) -> dict:
+    p = project_dir(name)
+    s = _style_settings(p)
+    card = None
+    if s.get("card"):
+        try:
+            card = json.loads((_card_dir(s["card"]) / "card.json").read_text(encoding="utf-8"))
+        except HTTPException:
+            card = None
+    return {"card": card, "grade": s.get("grade"), "job": _style_jobs.get(name)}
+
+
+@router.post("/{name}/style/upload")
+async def style_upload(name: str, request: Request, filename: str = "reference.mp4", keep: bool = False) -> dict:
+    """The video is the request body (streamed to disk). Learns its style in the background; poll GET .../style."""
+    p = project_dir(name)
+    if _style_jobs.get(name, {}).get("running"):
+        raise HTTPException(409, "正在分析另一个视频")
+    ext = Path(filename).suffix.lower()
+    if ext not in VIDEO_EXT:
+        raise HTTPException(400, "只支持 MP4 / MOV / M4V / MKV / WEBM")
+    tmp = p / ".film" / "aicut-style-upload" / f"ref{ext}"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    with tmp.open("wb") as out:
+        async for chunk in request.stream():
+            out.write(chunk)
+    job = {"running": True, "step": SR.STEPS[0], "steps": SR.STEPS, "error": None, "started": time.time(), "finished": None, "file": filename}
+    _style_jobs[name] = job
+
+    def run() -> None:
+        try:
+            card = SR.analyze(tmp, CARDS, env=secrets(), keep=keep, name=Path(filename).stem,
+                              progress=lambda s: job.update(step=s))
+            st = _style_settings(p)
+            st["card"] = card["id"]
+            (p / STYLE).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as e:
+            job["error"] = str(e)[-600:]
+        finally:
+            shutil.rmtree(tmp.parent, ignore_errors=True)  # the reference itself is not kept here
+            job["running"] = False
+            job["finished"] = time.time()
+
+    threading.Thread(target=run, daemon=True).start()
+    return style_state(name)
+
+
+@router.post("/{name}/style/use")
+def style_use(name: str, req: dict = Body(...)) -> dict:
+    """{card}: make a saved card this project's reference."""
+    p = project_dir(name)
+    _card_dir(str(req["card"]))
+    st = _style_settings(p)
+    st["card"] = str(req["card"])
+    (p / STYLE).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    return style_state(name)
+
+
+@router.post("/{name}/style/grade")
+def style_grade(name: str, req: dict = Body(...)) -> dict:
+    """{strength 0-100}: colour the footage toward the current card (0 = off). The export uses the LUT; the answer
+    carries a CSS filter that looks roughly the same, for the preview."""
+    p = project_dir(name)
+    st = _style_settings(p)
+    strength = float(min(100, max(0, float(req.get("strength", 0)))))
+    lut = p / GRADE_LUT
+    if strength <= 0 or not st.get("card"):
+        lut.unlink(missing_ok=True)
+        st["grade"] = None
+    else:
+        d = _card_dir(st["card"])
+        if not (d / "profile.json").is_file():
+            raise HTTPException(400, "这张风格卡没有调色信息")
+        html = (p / "film.html").read_text(encoding="utf-8")
+        footage = [p / s for s in dict.fromkeys(media_in(html)) if Path(s).suffix.lower() in VIDEO_EXT and (p / s).is_file()]
+        if not footage:
+            raise HTTPException(400, "片子里没有视频素材")
+        g = SR.grade_lut(d, footage[:6], lut, strength / 100)
+        st["grade"] = {"strength": strength, "css": g["css"], "card": st["card"], "v": int(time.time())}
+    (p / STYLE).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    return style_state(name)
+
+
+
+@router.post("/{name}/style/music")
+def style_music(name: str, req: dict = Body(...)) -> dict:
+    """{track}: copies a library track into the project; answers with its path, length and the credit it needs."""
+    try:
+        from api import music as MU
+    except ImportError:
+        import music as MU  # type: ignore
+    p = project_dir(name)
+    try:
+        src = MU.track_file(p, str(req["track"]))
+    except FileNotFoundError as e:
+        raise HTTPException(404, str(e))
+    return {"src": src, "duration": SR.duration_of(p / src), "credit": SR.credit_of(str(req["track"]))}
+
+
+# ---------------------------------------------------------------- the person's own music
+
+AUDIO_EXT = {".mp3", ".m4a", ".wav", ".aac", ".flac", ".ogg"}
+
+
+@router.post("/{name}/music/upload")
+async def music_upload(name: str, request: Request, filename: str) -> dict:
+    """A track the person brings (the body, streamed), copied to assets/music/; answers with its path and length.
+    They are responsible for having the right to use it."""
+    p = project_dir(name)
+    ext = Path(filename).suffix.lower()
+    if ext not in AUDIO_EXT:
+        raise HTTPException(400, "只支持 MP3 / M4A / WAV / AAC / FLAC / OGG")
+    stem = re.sub(r"[^\w\-. ]+", "_", Path(filename).stem).strip(" .") or "music"
+    folder = p / "assets" / "music"
+    folder.mkdir(parents=True, exist_ok=True)
+    out, i = folder / f"{stem}{ext}", 2
+    while out.exists():
+        out, i = folder / f"{stem}-{i}{ext}", i + 1
+    tmp = out.with_name(out.name + ".part")
+    with tmp.open("wb") as fh:
+        async for chunk in request.stream():
+            fh.write(chunk)
+    duration = SR.duration_of(tmp)
+    if duration <= 0:
+        tmp.unlink(missing_ok=True)
+        raise HTTPException(400, "读不出这个音频文件")
+    os.replace(tmp, out)
+    return {"src": out.relative_to(p).as_posix(), "duration": round(duration, 3)}
 
 
 app = FastAPI(title="AICUT editor API")

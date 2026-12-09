@@ -1,0 +1,4 @@
+#!/bin/sh
+# cutlight <command> …  — run from anywhere; see `cutlight -h` and AGENTS.md
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m api.cli "$@"

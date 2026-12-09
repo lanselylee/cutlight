@@ -1,0 +1,104 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788499129-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788499129/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 1.6,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6
+  ],
+  "inspection": {
+    "summary": "This sequence primarily features a subtle fade-in and cross-dissolve of text overlays, with the background split-screen remaining static until a sudden hard cut transition at the very end to a new shot. There is no evidence of camera motion, swiping, sliding, or 3D movement between 0s and 1.4s. At 1.6s, a new image drops in with a hard cut and additional overlays appear.",
+    "time_range": "0s to 1.6s",
+    "dominant_motion": {
+      "motion_type": "Fade (cross-dissolve), then hard cut",
+      "direction": "None (fade is opacity, hard cut is temporal)",
+      "speed_curve": "Text: smooth/ease opacity-in over ~0-0.6s. Hard cut at 1.4-1.6s.",
+      "perspective_or_transform": "Opacity keyframes for overlays; non-spatial cut for whole layer switch.",
+      "confidence": 0.95
+    },
+    "segments": [
+      {
+        "time_window": "0s-0.6s",
+        "visual_state": "Split-screen: storefront left, hand-with-shells on beach right",
+        "motion": "No scene movement. Text overlays ('March', 'tour', 'Xiamen') fade in smoothly.",
+        "overlays": [
+          "TikTok watermark and username (top left)",
+          "'March', 'tour' (side text)",
+          "'Xiamen' (center script)"
+        ],
+        "recreate_notes": "Fade-in text overlays with sequenced opacity from 0% to 100% (0-0.6s). Background and other overlays remain static.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "0.6s-1.4s",
+        "visual_state": "Split-screen persists, all text overlays now fully visible.",
+        "motion": "No visible background or object movement. Text and background are static.",
+        "overlays": [
+          "TikTok watermark and username",
+          "'March', 'tour'",
+          "'Xiamen'"
+        ],
+        "recreate_notes": "No further motion; hold all layers static through this interval.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "1.4s-1.6s",
+        "visual_state": "Sudden switch to new shot: woman in car (windowed frame), sea/road background. Extra overlays: 'welcome to my vlog', graphics.",
+        "motion": "Hard cut: old composition replaced with new image and overlays. No transition effect, just instant change.",
+        "overlays": [
+          "All previous overlays except 'Xiamen' replaced or repositioned",
+          "'welcome to my vlog' text",
+          "Flower/footprint/stickers"
+        ],
+        "recreate_notes": "At 1.4-1.6s, instantly switch all source layers; overlay new text and sticker layers at appropriate positions.",
+        "confidence": 0.95
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "16:9 (1280x720)",
+      "source_layer": "Two-image split (left: storefront, right: hand at beach) for 0-1.4s; full-frame car shot for 1.6s+",
+      "start_transform": "Both initial images are fully visible, statically composited split-screen.",
+      "end_transform": "At 1.6s, replace with new central image (woman in car) with background overlays.",
+      "recommended_duration": 1.6,
+      "easing": "Linear hold on background; smooth ease in for text overlays (opacity ramp on text: 0-0.6s)",
+      "overlay_layers": [
+        "TikTok watermark & username (top left, persistent, fades with scene change)",
+        "Text overlays ('March', 'tour', 'Xiamen') fade in 0-0.6s, hold through 1.4s",
+        "At 1.6s: add new text/graphic overlays centered on new shot"
+      ]
+    },
+    "implementation_plan": [
+      "Create a split-screen with two static images, left and right.",
+      "Overlay persistent TikTok watermark/username (top left).",
+      "Animate opacity of three text overlays ('March', 'tour', center script) from 0% to 100% between 0-0.6s.",
+      "Hold all overlays and background static through 1.4s.",
+      "At 1.4s-1.6s, make a hard cut to a new shot/image, replacing all previous background and most overlays.",
+      "Add new text ('welcome to my vlog') and sticker/graphic layers, positioned over new car footage."
+    ],
+    "limitations": [
+      "Frame sample gaps may miss minor micro-transitions, but no movement is visible between frames.",
+      "Uncertainty about precise font animation parameters; inferred as standard ease-in fade based on smooth reveal.",
+      "Hard cut may mask any subtle transition effect at cut point, but no dissolve or motion-blur is visible."
+    ]
+  }
+}

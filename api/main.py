@@ -1,13 +1,15 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import re
 import shutil
 import subprocess
 import time
+import uuid
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Callable
 
 from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -60,51 +62,68 @@ app.add_middleware(
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".m4v", ".avi", ".mkv"}
 FONT_EXTENSIONS = {".ttf", ".otf", ".ttc"}
 
+_ANALYZE_STEPS: list[tuple[str, str]] = [
+    ("transitions", "Detecting cuts and transition evidence..."),
+    ("ai_inspect", "Calling AI to analyze the opening effect and on-screen materials..."),
+    ("ai_motion", "Analyzing the opening segment's motion..."),
+    ("recipe", "Building the opening effect recipe..."),
+    ("ai_transitions", "Classifying each transition with AI..."),
+    ("beat_grid", "Detecting the music beat grid..."),
+    ("extract_template", "Extracting the template timeline and audio..."),
+    ("color_grade", "Learning the color grade..."),
+    ("ocr", "Reading on-screen text (OCR)..."),
+    ("import_text", "Merging detected text into the template..."),
+    ("match_library", "Matching against the effect library..."),
+]
+_ANALYZE_STEP_TOTAL = len(_ANALYZE_STEPS)
+_ANALYZE_JOBS: dict[str, dict] = {}
 
-@app.post("/api/analyze")
-async def analyze_video(
-    file: Annotated[UploadFile, File(...)],
-    provider: Annotated[str, Form()] = os.environ.get("AI_VIDEO_EDITOR_PROVIDER", "openai"),
-    model: Annotated[str | None, Form()] = None,
+ProgressCallback = Callable[[int, int, str, str], None]
+
+
+def _analyze_pipeline(
+    template_id: str,
+    upload_path: Path,
+    provider: str,
+    resolved_model: str,
+    on_progress: ProgressCallback | None = None,
 ) -> dict:
-    if not _is_video_filename(file.filename):
-        raise HTTPException(status_code=400, detail="Please upload a video file.")
-    if provider not in AI_PROVIDERS:
-        raise HTTPException(status_code=400, detail=f"provider must be one of {sorted(AI_PROVIDERS)}.")
-    resolved_model = model or _default_model_for_provider(provider)
+    def _step(index: int) -> None:
+        if on_progress:
+            step_id, message = _ANALYZE_STEPS[index - 1]
+            on_progress(index, _ANALYZE_STEP_TOTAL, step_id, message)
 
-    template_id = _safe_id(f"{Path(file.filename or 'reference').stem}-{int(time.time())}")
-    upload_path = _api_tmp_dir("uploads") / template_id / _safe_filename(file.filename or "reference.mp4")
-    await _save_upload(file, upload_path)
+    _step(1)
+    transition_evidence = inspect_transition_points(upload_path)
+    source_files = _run_ai_template_inputs(
+        template_id, upload_path, transition_evidence, provider, resolved_model, step=_step
+    )
+    _step(7)
+    extracted = extract_template(
+        template_id,
+        upload_path,
+        source_files["inspection_report"],
+        source_files["motion_report"],
+        source_files["recipe"],
+        source_files["transition_report"],
+        source_files["beat_report"],
+    )
+    _step(8)
+    color_profile = learn_color_grade(template_id, upload_path)
+    _attach_color_profile(Path(extracted["template_path"]), color_profile["profile_path"])
 
-    try:
-        transition_evidence = inspect_transition_points(upload_path)
-        source_files = _run_ai_template_inputs(
-            template_id, upload_path, transition_evidence, provider, resolved_model
-        )
-        extracted = extract_template(
-            template_id,
-            upload_path,
-            source_files["inspection_report"],
-            source_files["motion_report"],
-            source_files["recipe"],
-            source_files["transition_report"],
-            source_files["beat_report"],
-        )
-        color_profile = learn_color_grade(template_id, upload_path)
-        _attach_color_profile(Path(extracted["template_path"]), color_profile["profile_path"])
-
-        text_analysis = inspect_text_layers(template_id, upload_path, max_frames=22, min_confidence=45.0)
-        imported_text = import_text_layers_to_template(
-            Path(extracted["template_path"]),
-            Path(text_analysis["report_path"]),
-            min_confidence=58.0,
-            enable_imported_layers=False,
-        )
-        template = json.loads(Path(extracted["template_path"]).read_text(encoding="utf-8"))
-        match = match_template_library(Path(extracted["template_path"]))
-    except VideoEditorError as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    _step(9)
+    text_analysis = inspect_text_layers(template_id, upload_path, max_frames=22, min_confidence=45.0)
+    _step(10)
+    imported_text = import_text_layers_to_template(
+        Path(extracted["template_path"]),
+        Path(text_analysis["report_path"]),
+        min_confidence=58.0,
+        enable_imported_layers=True,
+    )
+    template = json.loads(Path(extracted["template_path"]).read_text(encoding="utf-8"))
+    _step(11)
+    match = match_template_library(Path(extracted["template_path"]))
 
     return {
         "template_id": template_id,
@@ -122,6 +141,89 @@ async def analyze_video(
             "look": describe_profile_look(color_profile["profile"]),
         },
     }
+
+
+def _run_analyze_job(job_id: str, template_id: str, upload_path: Path, provider: str, resolved_model: str) -> None:
+    def on_progress(step_index: int, step_total: int, step_id: str, message: str) -> None:
+        _ANALYZE_JOBS[job_id].update(
+            {
+                "status": "running",
+                "step_index": step_index,
+                "step_total": step_total,
+                "step_id": step_id,
+                "message": message,
+                # step_index is the step about to start, so base progress on steps
+                # already completed (step_index - 1) — otherwise a slow final step
+                # (e.g. match_template_library, which can take over a minute) would
+                # show 100% while still visibly running.
+                "progress": round((step_index - 1) / step_total * 100),
+            }
+        )
+
+    try:
+        result = _analyze_pipeline(template_id, upload_path, provider, resolved_model, on_progress=on_progress)
+        _ANALYZE_JOBS[job_id].update({"status": "done", "result": result, "progress": 100})
+    except VideoEditorError as exc:
+        _ANALYZE_JOBS[job_id].update({"status": "error", "error": str(exc)})
+    except Exception as exc:  # defensive: a background thread must never fail silently
+        _ANALYZE_JOBS[job_id].update({"status": "error", "error": f"Unexpected error: {exc}"})
+
+
+async def _start_analyze_upload(file: UploadFile, provider: str, model: str | None) -> tuple[str, Path, str, str]:
+    if not _is_video_filename(file.filename):
+        raise HTTPException(status_code=400, detail="Please upload a video file.")
+    if provider not in AI_PROVIDERS:
+        raise HTTPException(status_code=400, detail=f"provider must be one of {sorted(AI_PROVIDERS)}.")
+    resolved_model = model or _default_model_for_provider(provider)
+
+    template_id = _safe_id(f"{Path(file.filename or 'reference').stem}-{int(time.time())}")
+    upload_path = _api_tmp_dir("uploads") / template_id / _safe_filename(file.filename or "reference.mp4")
+    await _save_upload(file, upload_path)
+    return template_id, upload_path, provider, resolved_model
+
+
+@app.post("/api/analyze")
+async def analyze_video(
+    file: Annotated[UploadFile, File(...)],
+    provider: Annotated[str, Form()] = os.environ.get("AI_VIDEO_EDITOR_PROVIDER", "openai"),
+    model: Annotated[str | None, Form()] = None,
+) -> dict:
+    template_id, upload_path, provider, resolved_model = await _start_analyze_upload(file, provider, model)
+    try:
+        return _analyze_pipeline(template_id, upload_path, provider, resolved_model)
+    except VideoEditorError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/api/analyze/start")
+async def start_analyze_job(
+    file: Annotated[UploadFile, File(...)],
+    provider: Annotated[str, Form()] = os.environ.get("AI_VIDEO_EDITOR_PROVIDER", "openai"),
+    model: Annotated[str | None, Form()] = None,
+) -> dict:
+    template_id, upload_path, provider, resolved_model = await _start_analyze_upload(file, provider, model)
+
+    job_id = uuid.uuid4().hex
+    _ANALYZE_JOBS[job_id] = {
+        "status": "running",
+        "step_index": 0,
+        "step_total": _ANALYZE_STEP_TOTAL,
+        "step_id": None,
+        "message": "Starting...",
+        "progress": 0,
+        "result": None,
+        "error": None,
+    }
+    asyncio.create_task(asyncio.to_thread(_run_analyze_job, job_id, template_id, upload_path, provider, resolved_model))
+    return {"job_id": job_id}
+
+
+@app.get("/api/analyze/status/{job_id}")
+async def get_analyze_job_status(job_id: str) -> dict:
+    job = _ANALYZE_JOBS.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail=f"Unknown job: {job_id}")
+    return job
 
 
 @app.post("/api/render")
@@ -320,7 +422,12 @@ def _run_ai_template_inputs(
     transition_evidence: dict,
     provider: str,
     model: str,
+    step: Callable[[int], None] | None = None,
 ) -> dict[str, Path]:
+    def _step(index: int) -> None:
+        if step:
+            step(index)
+
     metadata = probe_video(reference_video)
     duration = float(metadata["duration"])
     transition_times = transition_evidence.get("recommended_transition_times") or transition_evidence.get("transition_times") or []
@@ -331,7 +438,9 @@ def _run_ai_template_inputs(
     # a frame past the last decodable frame and fail. Keep a small buffer before the true end.
     hard_cut = min(hard_cut, max(duration - 0.15, 0.1))
 
+    _step(2)
     inspection = inspect_reference_video(template_id, reference_video, model, provider)
+    _step(3)
     motion = inspect_motion_segment(
         f"{template_id}-opening",
         reference_video,
@@ -341,10 +450,12 @@ def _run_ai_template_inputs(
         model,
         provider,
     )
+    _step(4)
     recipe = create_opening_recipe_from_report(
         f"{template_id}-opening-gallery-slide",
         Path(motion["report_path"]),
     )
+    _step(5)
     transitions = classify_transitions(
         f"{template_id}",
         reference_video,
@@ -352,6 +463,7 @@ def _run_ai_template_inputs(
         model=model,
         provider=provider,
     )
+    _step(6)
     try:
         beats = detect_beat_grid(template_id, reference_video)
         beat_report = Path(beats["report_path"])

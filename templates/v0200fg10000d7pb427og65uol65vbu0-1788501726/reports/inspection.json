@@ -1,0 +1,158 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788501726",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788501726/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    1.6,
+    2.733333,
+    5.7,
+    6.6,
+    8.4,
+    9.166667,
+    10.466667,
+    11.233333,
+    12.3,
+    14.033333,
+    15.433333,
+    16.766667,
+    18.166667,
+    21.05,
+    21.066667,
+    23.4,
+    26.333333,
+    27.766667,
+    29.333333,
+    30.566667,
+    32.166667,
+    33.066667,
+    34.733333,
+    36.866667,
+    39.566667,
+    42.7,
+    44.0,
+    46.333333,
+    47.7,
+    49.5,
+    51.133333,
+    53.866667,
+    54.933333,
+    55.766667,
+    57.966667,
+    60.6,
+    61.966667,
+    64.8
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.6,
+    1.8,
+    2.3,
+    2.73,
+    3.0,
+    5.7,
+    16.77,
+    32.17,
+    48.39
+  ],
+  "inspection": {
+    "summary": "The sampled frames show a stylized, collage-like opening with split-screen video, moving overlays, and prominent text graphics. There is evident use of slide-in/out transitions and animated text/images. Several visual overlays (titles, watermark, and stickers) appear in the early part of the video. While scene changes (hard cuts) are visible at expected points, sliding/motion effects are primarily evident in the opening seconds and the overlay entrance/exit.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0-1.6s",
+      "description": "The reference video opens with a split-screen effect (left and right), showing different scenes simultaneously. Overlays appear to fade or slide in: 'March', 'Xiamen', and 'tour' text animate onto the screen. By around 1.6s, framing changes and overlays are established.",
+      "implementation_guess": "CSS/Canvas: Two divs/videos side-by-side, use CSS 'transform: translateX/Y' and opacity transitions for sliding & fade-in. FFmpeg: Overlay filter with multiple video inputs, using x and y params to animate slides; use 'fade' and 'overlay' with expressions for coordinated appearance.",
+      "confidence": 0.95
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0-1.8s",
+        "material_type": "Text overlay",
+        "description": "'March', 'Xiamen', and 'tour' – stylized central and side-aligned texts. They fade and/or slide into place.",
+        "motion": "Text likely animates (fades/slides) in as video opens and settles.",
+        "implementation_guess": "Keyframe-based animation (opacity/position). FFmpeg drawtext filter with enable/between(t) for fade/slide timing.",
+        "confidence": 0.93
+      },
+      {
+        "time_window": "1.6-2.73s",
+        "material_type": "Image & text overlay",
+        "description": "White-framed floating photo crops the main subject over a background beach/water scene, with handwritten-style text ('welcome to my vlog') and stickers (e.g., flip-flop icon, flower in LR). Background is blurred.",
+        "motion": "Photo appears to pop or slide in, text and stickers fade/slide.",
+        "implementation_guess": "Overlay effect with animated scaling/translation. FFmpeg: overlay+a blur on base layer, overlay photo/text/stickers as additional alpha-chan images.",
+        "confidence": 0.94
+      },
+      {
+        "time_window": "2.73-5.7s",
+        "material_type": "Text overlay",
+        "description": "'March', 'Xiamen', 'tour' in consistent, persistent overlay style across scenes.",
+        "motion": "Static after initial entrance.",
+        "implementation_guess": "Persistent text overlay track.",
+        "confidence": 0.89
+      },
+      {
+        "time_window": "0-48.39s (visible in all sampled frames)",
+        "material_type": "Watermark/logo",
+        "description": "TikTok/抖音 watermark and username ID, persistent in upper left.",
+        "motion": "Static overlay.",
+        "implementation_guess": "Permanent image/text overlay in export or platform.",
+        "confidence": 1.0
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "1.6s",
+        "transition_type": "Scene cut & overlay transition",
+        "description": "From split-screen to single photo pop-in with blurred background; white photo border animates in. Text and sticker overlays appear.",
+        "implementation_guess": "Fade/crossfade or slide transitions for layered elements. In FFmpeg, overlay and fade/slide effects between layers.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "2.73s",
+        "transition_type": "Scene cut; split to split (different shot)",
+        "description": "Hand/foot beach shot replaces car shot, likely with a hard cut, overlays remain.",
+        "implementation_guess": "Simple cut in timeline.",
+        "confidence": 0.8
+      },
+      {
+        "time_window": "5.7s",
+        "transition_type": "Scene cut",
+        "description": "Switch to new indoor scene, overlays change/disappear.",
+        "implementation_guess": "Timeline hard cut.",
+        "confidence": 0.8
+      }
+    ],
+    "style_rules": [
+      "Use split-screens and animated overlays for dynamic opening sequences.",
+      "Faded/sliding-in text overlays set a consistent, aesthetic title/theme style.",
+      "Persistent watermark required for platform ID.",
+      "Occasional use of stickers/icons to accentuate mood."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "For split-screen intro: Use FFmpeg's overlay and crop filters to position two videos side-by-side.",
+      "For sliding title/text: Use drawtext filter with position animated by expressions tied to time (t), or layer with CSS transitions in web context.",
+      "For popping-in photo overlay: Export photo as alpha PNG, overlay with scale/position animated (overlay x/y and enable options in FFmpeg).",
+      "For blurred background: Apply boxblur or gblur to background track before overlaying the photo/text.",
+      "Transitions: Use fade or overlay filter's 'short' transition period (e.g., fade in over 0.2s).",
+      "Persistent watermark: Composite with overlay filter for duration."
+    ],
+    "limitations": [
+      "No explicit visible 'sliding' motion (pixel by pixel) between frames due to low sampling rate; effect inferred from layout and overlay changes.",
+      "Detailed timing of slide/fade effects relies on frame adjacency—shorter sampling intervals would confirm exact motion curves.",
+      "Some transitions (e.g., cut vs. animated slide-out) not confirmable, but hard cuts are evident.",
+      "Openings and overlay entrance effects are interpreted based on appearance/disappearance between frames."
+    ]
+  }
+}

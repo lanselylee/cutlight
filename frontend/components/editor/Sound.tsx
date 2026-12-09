@@ -1,5 +1,9 @@
 "use client";
 import {CleanMode, SeparateState} from "@/lib/film/api";
+import {tx} from "@/lib/i18n";
+import {useRef} from "react";
+import {LoaderCircle, Music, RotateCcw, Trash2, Upload} from "lucide-react";
+import {Button, ErrorText, Hint, Progress, Section, Segmented, Slider} from "./ui";
 
 export const MODES: [CleanMode, string, string][] = [
   ["voice", "人声降噪", "保留说话声，压掉风声、空调、人群底噪（RNNoise 神经网络）"],
@@ -22,75 +26,102 @@ type Props = {
   onRestore: (all: boolean) => void;
   onSeparate: () => void;
   onVolume: (kind: "voice" | "music", v: number) => void;
+  bg: {name: string; volume: number} | null; // the background track under the whole film
+  bgBusy: boolean;
+  onBgFile: (f: File) => void;
+  onBgVolume: (v: number) => void;
+  onBgRemove: () => void;
 };
 
 export function SoundPanel(p: Props) {
   const job = p.sep?.job;
+  const pick = useRef<HTMLInputElement>(null);
   return (
-    <div className="space-y-2 border-t border-neutral-800 pt-3">
-      <div className="text-sm font-medium text-white">🎙 声音</div>
-      <div className="flex gap-1">
-        {MODES.map(([m, label, hint]) => (
-          <button
-            key={m}
-            title={hint}
-            onClick={() => p.onMode(m)}
-            className={`rounded px-2 py-0.5 ${p.mode === m ? "bg-sky-500 text-black" : "bg-neutral-700 hover:bg-neutral-600"}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="text-neutral-500">{MODES.find(([m]) => m === p.mode)?.[2]}</div>
-      <label className="flex items-center gap-2">
-        <span className="text-neutral-400">强度</span>
-        <input type="range" min={10} max={100} step={10} value={p.strength} onChange={(e) => p.onStrength(Number(e.target.value))} className="flex-1 accent-sky-400" />
-        <span className="w-8 tabular-nums">{p.strength}</span>
-      </label>
-      <div className="flex flex-wrap gap-1">
-        <button
-          disabled={!p.selected || !!p.busy}
-          onClick={() => p.onApply(false)}
-          className="rounded bg-sky-600 px-2 py-0.5 text-white hover:bg-sky-500 disabled:opacity-40"
-          title="先在选中的片段上试听"
-        >
-          应用到选中{p.selected ? `（${p.selected}）` : ""}
-        </button>
-        <button disabled={!!p.busy} onClick={() => p.onApply(true)} className="rounded bg-sky-800 px-2 py-0.5 text-white hover:bg-sky-700 disabled:opacity-40">
-          应用到全部片段
-        </button>
-        <button disabled={!!p.busy} onClick={() => p.onRestore(!p.selected)} className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600 disabled:opacity-40">
-          恢复原声{p.selected ? "（选中）" : "（全部）"}
-        </button>
-      </div>
-      {p.selected > 0 && <div className="text-neutral-400">选中片段现在：{p.current}</div>}
-      {p.busy && <div className="text-sky-300">{p.busy}</div>}
+    <>
+      <Section
+        title={tx("背景音乐")}
+        right={
+          <Button size="xs" icon={p.bgBusy ? LoaderCircle : Upload} disabled={p.bgBusy} onClick={() => pick.current?.click()}>
+            {tx(p.bg ? "换一首" : "上传曲子")}
+          </Button>
+        }
+      >
+        <input
+          ref={pick}
+          type="file"
+          accept=".mp3,.m4a,.wav,.aac,.flac,.ogg,audio/*"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) p.onBgFile(f);
+          }}
+        />
+        {p.bg ? (
+          <>
+            <div className="flex items-center gap-2 rounded-md bg-ed-raised px-2.5 py-1.5 text-[12px]">
+              <Music size={13} className="shrink-0 text-monet-water" />
+              <span className="min-w-0 flex-1 truncate text-ed-text" title={p.bg.name}>
+                {p.bg.name}
+              </span>
+              <Button size="xs" variant="ghost" icon={Trash2} tip={tx("去掉背景音乐")} onClick={p.onBgRemove} />
+            </div>
+            <Slider label={tx("音量")} value={Math.round(p.bg.volume * 100)} min={0} max={150} step={5} onChange={(x) => p.onBgVolume(x / 100)} format={(x) => `${x}%`} tint="#6f9fc0" />
+          </>
+        ) : (
+          <Hint>{tx("铺在整条片子下面，开头淡入、结尾淡出。风格参考里选的曲子也放在这里。")}</Hint>
+        )}
+        <Hint>{tx("自己上传的曲子，请确认你有使用权（自己做的、买了授权的，或免版税曲库）。")}</Hint>
+      </Section>
 
-      <div className="mt-2 space-y-1.5 rounded bg-neutral-800/60 p-2">
-        <div className="flex items-center justify-between">
-          <span className="text-neutral-200">人声 / 音乐分离</span>
-          <button disabled={!!job?.running || !!p.busy} onClick={p.onSeparate} className="rounded bg-neutral-700 px-2 py-0.5 hover:bg-neutral-600 disabled:opacity-40">
-            分离全部片段
-          </button>
+      <Section title={tx("降噪")}>
+        <Segmented options={MODES.map(([m, label, hint]) => [m, tx(label), tx(hint)])} value={p.mode} onChange={p.onMode} />
+        <Hint>{tx(MODES.find(([m]) => m === p.mode)?.[2] ?? "")}</Hint>
+        <Slider label={tx("强度")} value={p.strength} min={10} max={100} step={10} onChange={p.onStrength} tint="#6f9fc0" />
+        <div className="grid grid-cols-2 gap-1.5">
+          <Button variant="primary" disabled={!p.selected || !!p.busy} onClick={() => p.onApply(false)} tip={tx("先在选中的片段上试听")}>
+            {tx("应用到选中")}
+            {p.selected ? ` · ${p.selected}` : ""}
+          </Button>
+          <Button disabled={!!p.busy} onClick={() => p.onApply(true)}>
+            {tx("应用到全部片段")}
+          </Button>
         </div>
-        {job?.running && (
-          <div className="text-sky-300">
-            分离中 {job.done}/{job.total}…（每分钟素材大约要半分钟）
+        <Button variant="ghost" icon={RotateCcw} disabled={!!p.busy} onClick={() => p.onRestore(!p.selected)}>
+          {tx(p.selected ? "恢复原声（选中）" : "恢复原声（全部）")}
+        </Button>
+        {p.selected > 0 && (
+          <div className="flex items-center justify-between rounded-md bg-ed-raised px-2.5 py-1.5 text-[12px]">
+            <span className="text-ed-mute">{tx("选中片段现在：")}</span>
+            <span className="text-ed-text">{p.current}</span>
           </div>
         )}
-        {job?.error && <div className="break-all text-red-400">分离出错：{job.error}</div>}
+        {p.busy && (
+          <div className="flex items-center gap-2 text-[12px] text-monet-water">
+            <LoaderCircle size={13} className="animate-spin" />
+            {p.busy}
+          </div>
+        )}
+      </Section>
+
+      <Section
+        title={tx("人声 / 音乐分离")}
+        right={
+          <Button size="xs" disabled={!!job?.running || !!p.busy} onClick={p.onSeparate}>
+            {tx("分离全部片段")}
+          </Button>
+        }
+      >
+        {job?.running && <Progress value={job.total ? job.done / job.total : 0} tint="#6f9fc0" label={tx("分离中 {done}/{total}…（每分钟素材大约要半分钟）", {done: job.done, total: job.total})} />}
+        {job?.error && <ErrorText>{tx("分离出错：{e}", {e: job.error})}</ErrorText>}
         {(["voice", "music"] as const).map((k) => {
           const v = k === "voice" ? p.voiceVol : p.musicVol;
           return v === null ? null : (
-            <label key={k} className="flex items-center gap-2">
-              <span className="w-8 text-neutral-400">{k === "voice" ? "人声" : "音乐"}</span>
-              <input type="range" min={0} max={150} step={5} value={Math.round(v * 100)} onChange={(e) => p.onVolume(k, Number(e.target.value) / 100)} className="flex-1 accent-sky-400" />
-              <span className="w-10 tabular-nums">{Math.round(v * 100)}%</span>
-            </label>
+            <Slider key={k} label={tx(k === "voice" ? "人声" : "音乐")} value={Math.round(v * 100)} min={0} max={150} step={5} onChange={(x) => p.onVolume(k, x / 100)} format={(x) => `${x}%`} tint="#6f9fc0" />
           );
         })}
-        <div className="text-neutral-500">把视频里的说话声和背景音乐拆成两条，各自调音量；音乐拉到 0 就是去掉音乐。</div>
-      </div>
-    </div>
+        <Hint>{tx("把视频里的说话声和背景音乐拆成两条，各自调音量；音乐拉到 0 就是去掉音乐。")}</Hint>
+      </Section>
+    </>
   );
 }

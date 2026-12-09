@@ -1,0 +1,120 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-2-1788568343",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-2-1788568343/v0200fg10000d7pb427og65uol65vbu0-2.MOV",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "metadata": {
+    "duration": 20.835026,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    1.6,
+    2.733333,
+    5.7,
+    6.6,
+    8.4,
+    9.166667,
+    10.466667,
+    11.233333,
+    12.3,
+    14.033333,
+    15.433333,
+    16.766667,
+    18.166667
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.6,
+    1.8,
+    2.3,
+    2.73,
+    2.98,
+    3.0,
+    5.7,
+    9.17,
+    14.03
+  ],
+  "inspection": {
+    "summary": "Vlog travel montage featuring split-screen compositions, picture-in-picture framed overlays, minimalist white typography ('March Xiamen tour'), and pastel decorative stickers.",
+    "opening_effect": {
+      "detected": false,
+      "time_window": "0.0s - 1.6s",
+      "description": "Static 50/50 dual vertical split-screen with text fading in; no physical sliding motion observed.",
+      "implementation_guess": "ffmpeg hstack filter combining two cropped 640x720 video streams.",
+      "confidence": 0.85
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0.35s - 1.6s",
+        "material_type": "text",
+        "description": "White title text 'March Xiamen tour' across the horizontal center, featuring cursive font for 'Xiamen'.",
+        "motion": "Opacity fade-in from 0.0s to 0.35s, remains static through 1.4s.",
+        "implementation_guess": "drawtext filter with alpha='if(lt(t,0.35),t/0.35,1)'",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "1.6s - 2.3s",
+        "material_type": "sticker",
+        "description": "Pastel pink subtitle '* welcome to my vlog', cyan flip-flops, and a pink flower sticker on frame corner.",
+        "motion": "Static overlay anchored to the PIP frame.",
+        "implementation_guess": "PNG overlay with transparency positioned using overlay filter coordinates.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "2.73s - 3.0s",
+        "material_type": "text",
+        "description": "Lower-right subtitle '* welcome to my vlog' with cyan flip-flop graphic.",
+        "motion": "Static overlay.",
+        "implementation_guess": "drawtext and image overlay positioned at bottom right.",
+        "confidence": 0.9
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "1.4s - 1.6s",
+        "transition_type": "hard_cut",
+        "description": "Direct cut from split-screen montage to PIP framed shot over beach background.",
+        "implementation_guess": "Timeline cut / concat filter.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "2.3s - 2.73s",
+        "transition_type": "hard_cut",
+        "description": "Direct cut from car PIP to vertical split-screen POV beach shot.",
+        "implementation_guess": "Timeline cut / concat filter.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "5.7s",
+        "transition_type": "hard_cut",
+        "description": "Direct cut to full-screen indoor cafe medium close-up.",
+        "implementation_guess": "Timeline cut / concat filter.",
+        "confidence": 0.95
+      }
+    ],
+    "style_rules": [
+      "Consistent centered watermark text 'Xiamen' in cursive script throughout montage.",
+      "Alternating layout between 50/50 split vertical screens and centered PIP windows.",
+      "Soft, pastel color grading suited for lifestyle and travel vlogging.",
+      "Minimalist margins and pastel typography overlays."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "Generate 50/50 split-screen: ffmpeg -i left.mp4 -i right.mp4 -filter_complex '[0:v]crop=iw/2:ih:0:0,scale=640:720[l];[1:v]crop=iw/2:ih:0:0,scale=640:720[r];[l][r]hstack[out]' -map '[out]'",
+      "Render PIP window: ffmpeg -i bg.mp4 -i fg.mp4 -filter_complex '[1:v]scale=800:500[pip];[0:v][pip]overlay=(W-w)/2:(H-h)/2[v]' -map '[v]'",
+      "Burn subtitles and sticker overlays via overlay and drawtext filters."
+    ],
+    "limitations": [
+      "Sub-second animation curves cannot be confirmed due to coarse sampling interval between cuts.",
+      "Subtle background zooms or camera pans may exist within clips that appear static across static frames."
+    ]
+  }
+}

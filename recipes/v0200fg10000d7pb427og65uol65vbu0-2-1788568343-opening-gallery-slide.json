@@ -1,0 +1,79 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-2-1788568343-opening-gallery-slide",
+  "type": "opening_effect",
+  "version": 1,
+  "source_report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/v0200fg10000d7pb427og65uol65vbu0-2-1788568343-opening-motion.json",
+  "summary": "Split-screen layout featuring a storefront on the left and a hand holding shells at the beach on the right, accompanied by a text overlay fade-in, terminating in a hard cut to a framed inset clip.",
+  "canvas": {
+    "width": 16,
+    "height": 9,
+    "aspect": "16:9"
+  },
+  "duration": 1.6,
+  "timeline": [
+    {
+      "id": "photo_grid_scene",
+      "type": "photo_grid_3d",
+      "start": 0.0,
+      "end": 1.4,
+      "motion": {
+        "kind": "hard cut",
+        "direction": "none",
+        "easing": "Linear for opacity fade; Step for cut",
+        "start_transform": {},
+        "end_transform": {},
+        "raw_start_transform": "Opacity: 0% for text; Scale: 100%, Position: center for video panels",
+        "raw_end_transform": "Hard cut to centered picture-in-picture card (~65% scale) at 1.5s"
+      },
+      "layers": [
+        {
+          "id": "photo_grid",
+          "type": "generated_grid",
+          "rows": 5,
+          "columns": 4,
+          "gap": 14
+        },
+        {
+          "id": "grid_ui",
+          "type": "ui_overlay",
+          "items": [
+            "bottom app bar",
+            "grid labels/numbers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock_screen_scene",
+      "type": "lock_screen_overlay",
+      "start": 1.4,
+      "end": 1.6,
+      "transition": "hard_cut",
+      "layers": [
+        {
+          "id": "lock_background",
+          "type": "image_or_video_background",
+          "motion": "subtle_scale_or_position_shift"
+        },
+        {
+          "id": "lock_ui",
+          "type": "ui_overlay",
+          "items": [
+            "clock/date",
+            "music widget"
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_plan": [
+    "Place two video sources side by side with a 50/50 vertical crop split on tracks 1 and 2.",
+    "Add 'March', 'Xiamen', and 'tour' text horizontally across the middle and keyframe opacity from 0% at 0.0s to 100% at 0.4s.",
+    "At approximately 1.5s, slice all layers and execute a hard cut to the next composition.",
+    "In the new scene, scale the new video down into a central window and layer background and decorative graphic elements."
+  ],
+  "limitations": [
+    "Exact cut point falls between sample frames 1.4s and 1.6s.",
+    "Subtle hand movement in the live video is organic camera sway rather than timeline transformation."
+  ]
+}

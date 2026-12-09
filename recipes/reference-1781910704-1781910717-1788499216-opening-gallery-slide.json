@@ -1,0 +1,82 @@
+{
+  "name": "reference-1781910704-1781910717-1788499216-opening-gallery-slide",
+  "type": "opening_effect",
+  "version": 1,
+  "source_report": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788499216-opening-motion.json",
+  "summary": "The segment shows a large, colorful geometric graphic undergoing a perspective (3D-like) transformation that slides the entire graphic leftward and slightly tilts it, before hard-cutting to a UI overlay at the end. UI text overlays fade in overlaying the moving graphic starting at frame 15, increasing in opacity and prominence toward the end of the segment.",
+  "canvas": {
+    "width": 9,
+    "height": 16,
+    "aspect": "9:16"
+  },
+  "duration": 3.0,
+  "timeline": [
+    {
+      "id": "photo_grid_scene",
+      "type": "photo_grid_3d",
+      "start": 0.0,
+      "end": 3.0,
+      "motion": {
+        "kind": "3D/perspective transform + slide",
+        "direction": "predominantly leftward with slight rotation/tilt",
+        "easing": "Ease-in (moderate acceleration out of start, slows before cut)",
+        "start_transform": {
+          "perspective": true
+        },
+        "end_transform": {},
+        "raw_start_transform": "Slightly rightward in 3D perspective, minor tilt",
+        "raw_end_transform": "Planar graphic slides left, tilts further; by 3.2s it's cropped off-screen left"
+      },
+      "layers": [
+        {
+          "id": "photo_grid",
+          "type": "generated_grid",
+          "rows": 5,
+          "columns": 4,
+          "gap": 14
+        },
+        {
+          "id": "grid_ui",
+          "type": "ui_overlay",
+          "items": [
+            "bottom app bar",
+            "grid labels/numbers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock_screen_scene",
+      "type": "lock_screen_overlay",
+      "start": 3.0,
+      "end": 3.4,
+      "transition": "hard_cut",
+      "layers": [
+        {
+          "id": "lock_background",
+          "type": "image_or_video_background",
+          "motion": "subtle_scale_or_position_shift"
+        },
+        {
+          "id": "lock_ui",
+          "type": "ui_overlay",
+          "items": [
+            "UI card top (clock/date, fade+slide in from 2.8s to 3.2s)"
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_plan": [
+    "Place main colored bar graphic in center, tilt using 3D perspective tools",
+    "Animate position X from right to left while increasing tilt from 0s to 3.0s using ease-in curve",
+    "Overlay static white text watermark at top left over all frames",
+    "At 2.8s start fading in clock/date (top) and song info (bottom) – animate opacity and slight upwards (top) and downwards (bottom) position for a slide/fade effect",
+    "At 3.4s, hard cut to a blurred/muted version of the bar graphic inside a rounded rect UI box centered on dark background"
+  ],
+  "limitations": [
+    "Exact 3D/transformation values must be nailed by iterative visual tuning (rotation, perspective)",
+    "Overlay/fade timing may vary slightly; recommend fine-tuning to user preference",
+    "Graphic specifics (colors, stripes, shapes) may need to be recreated or sourced"
+  ]
+}

@@ -8,6 +8,7 @@
  */
 import {Clip, Durations, Film, clips, isMuted, length, mainTrack} from "./model";
 import {cutRange, speedRange, trim} from "./ops";
+import {tx, txList} from "../i18n";
 
 export type Features = {
   step: number;
@@ -19,7 +20,7 @@ export type Features = {
 
 export type Habits = Record<string, {accepted: number; ignored: number}>;
 
-export type Rule = "learned" | "static" | "silent" | "midline";
+export type Rule = "learned" | "static" | "silent" | "midline" | "pace";
 
 export type Action = {label: string; run: (f: Film, d: Durations) => Film};
 
@@ -34,7 +35,7 @@ export type Suggestion = {
   actions: Action[];
 };
 
-export const RULE_NAMES: Record<Rule, string> = {learned: "按你的习惯", static: "构图长时间不变", silent: "没人说话、一直在走", midline: "切在一句话中间"};
+export const RULE_NAMES: Record<Rule, string> = {learned: "按你的习惯", static: "构图长时间不变", silent: "没人说话、一直在走", midline: "切在一句话中间", pace: "参考节奏"};
 
 const BASE = {
   static: 8, // seconds of one framing, nobody talking, before it is too long
@@ -98,11 +99,11 @@ function forClip(c: Clip, f: Features, d: Durations, h: Habits): Suggestion[] {
         clip: c.id,
         from,
         to,
-        title: `同一构图 ${(s1 - s0).toFixed(0)} 秒`,
-        detail: `${fmt(from)}–${fmt(to)} 画面几乎不变、没人说话。留前 ${KEEP_STATIC} 秒就够了。`,
+        title: tx("同一构图 {s} 秒", {s: (s1 - s0).toFixed(0)}),
+        detail: tx("{from}–{to} 画面几乎不变、没人说话。留前 {keep} 秒就够了。", {from: fmt(from), to: fmt(to), keep: KEEP_STATIC}),
         actions: [
-          {label: `只留 ${KEEP_STATIC} 秒`, run: (g, dd) => cutRange(g, dd, keepTo, to)},
-          {label: "其余 4× 加速", run: (g, dd) => speedRange(g, dd, keepTo, to, 4)},
+          {label: tx("只留 {keep} 秒", {keep: KEEP_STATIC}), run: (g, dd) => cutRange(g, dd, keepTo, to)},
+          {label: tx("其余 4× 加速"), run: (g, dd) => speedRange(g, dd, keepTo, to, 4)},
         ],
       });
     }
@@ -123,11 +124,11 @@ function forClip(c: Clip, f: Features, d: Durations, h: Habits): Suggestion[] {
         clip: c.id,
         from,
         to,
-        title: `${(s1 - s0).toFixed(0)} 秒没人说话，一直在走`,
-        detail: `${fmt(from)}–${fmt(to)} 只有赶路的画面。加速能保留"在走"的感觉又不拖。`,
+        title: tx("{s} 秒没人说话，一直在走", {s: (s1 - s0).toFixed(0)}),
+        detail: tx("{from}–{to} 只有赶路的画面。加速能保留“在走”的感觉又不拖。", {from: fmt(from), to: fmt(to)}),
         actions: [
-          {label: "2× 加速", run: (g, dd) => speedRange(g, dd, from, to, 2)},
-          {label: "删掉", run: (g, dd) => cutRange(g, dd, from, to)},
+          {label: tx("2× 加速"), run: (g, dd) => speedRange(g, dd, from, to, 2)},
+          {label: tx("删掉"), run: (g, dd) => cutRange(g, dd, from, to)},
         ],
       });
     }
@@ -149,11 +150,11 @@ function forClip(c: Clip, f: Features, d: Durations, h: Habits): Suggestion[] {
         clip: c.id,
         from: ft - 0.5,
         to: target,
-        title: "结尾切在一句话中间",
-        detail: `${fmt(ft)} 这句话还没说完。延长 ${(b + 0.15 - t).toFixed(1)} 秒让它说完，或者提前到这句开始前。`,
+        title: tx("结尾切在一句话中间"),
+        detail: tx("{at} 这句话还没说完。延长 {s} 秒让它说完，或者提前到这句开始前。", {at: fmt(ft), s: (b + 0.15 - t).toFixed(1)}),
         actions: [
-          {label: "延长到说完", run: (g, dd) => trim(g, dd, c.id, "out", target)},
-          {label: "提前到这句之前", run: (g, dd) => trim(g, dd, c.id, "out", ft - (t - a + 0.1) / c.speed)},
+          {label: tx("延长到说完"), run: (g, dd) => trim(g, dd, c.id, "out", target)},
+          {label: tx("提前到这句之前"), run: (g, dd) => trim(g, dd, c.id, "out", ft - (t - a + 0.1) / c.speed)},
         ],
       });
     }
@@ -164,9 +165,9 @@ function forClip(c: Clip, f: Features, d: Durations, h: Habits): Suggestion[] {
         clip: c.id,
         from: ft,
         to: ft + 0.5,
-        title: "开头切在一句话中间",
-        detail: `${fmt(ft)} 这句话 ${(t - a).toFixed(1)} 秒前就开始了。从这句开头切进来更完整。`,
-        actions: [{label: "从这句开头开始", run: (g, dd) => trim(g, dd, c.id, "in", ft - (t - a + 0.1) / c.speed)}],
+        title: tx("开头切在一句话中间"),
+        detail: tx("{at} 这句话 {s} 秒前就开始了。从这句开头切进来更完整。", {at: fmt(ft), s: (t - a).toFixed(1)}),
+        actions: [{label: tx("从这句开头开始"), run: (g, dd) => trim(g, dd, c.id, "in", ft - (t - a + 0.1) / c.speed)}],
       });
     }
   }
@@ -230,11 +231,11 @@ export function learned(film: Film, d: Durations, odds: Record<string, ClipOdds>
         clip: c.id,
         from,
         to,
-        title: `你可能会删这 ${(s1 - s0).toFixed(0)} 秒（${Math.round(mean * 100)}%）`,
-        detail: `${fmt(from)}–${fmt(to)}。根据你以前的删改：${why.length ? why.join("、") : "这类画面你常删"}。`,
+        title: tx("你可能会删这 {s} 秒（{p}%）", {s: (s1 - s0).toFixed(0), p: Math.round(mean * 100)}),
+        detail: tx("{from}–{to}。根据你以前的删改：{why}。", {from: fmt(from), to: fmt(to), why: why.length ? txList(why.map((w) => tx(w))) : tx("这类画面你常删")}),
         actions: [
-          {label: "删掉", run: (g, dd) => cutRange(g, dd, from, to)},
-          {label: "2× 加速", run: (g, dd) => speedRange(g, dd, from, to, 2)},
+          {label: tx("删掉"), run: (g, dd) => cutRange(g, dd, from, to)},
+          {label: tx("2× 加速"), run: (g, dd) => speedRange(g, dd, from, to, 2)},
         ],
       });
     }

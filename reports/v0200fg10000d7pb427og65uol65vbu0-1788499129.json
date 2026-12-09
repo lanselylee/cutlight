@@ -1,0 +1,151 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788499129",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788499129/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    1.6,
+    2.733333,
+    5.7,
+    6.6,
+    8.4,
+    9.166667,
+    10.466667,
+    11.233333,
+    12.3,
+    14.033333,
+    15.433333,
+    16.766667,
+    18.166667,
+    21.05,
+    21.066667,
+    23.4,
+    26.333333,
+    27.766667,
+    29.333333,
+    30.566667,
+    32.166667,
+    33.066667,
+    34.733333,
+    36.866667,
+    39.566667,
+    42.7,
+    44.0,
+    46.333333,
+    47.7,
+    49.5,
+    51.133333,
+    53.866667,
+    54.933333,
+    55.766667,
+    57.966667,
+    60.6,
+    61.966667,
+    64.8
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.6,
+    1.8,
+    2.3,
+    2.73,
+    3.0,
+    5.7,
+    16.77,
+    32.17,
+    48.39
+  ],
+  "inspection": {
+    "summary": "The reference video opens with a creative split-screen effect, overlays of text and some graphics, and several transitions between clips. Overlays include location text, time/month indicators, and some decorative items. Transitions are direct cuts, sliding/animated overlays, and dissolves. Sampled frames reveal several key effects but cannot fully confirm the motion of some transitions.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0s – 1.6s",
+      "description": "Split-screen layout combining two different scenes: a storefront and a hand holding shells at the beach. Animated text overlays ('March', 'tour', 'Xiamen') fade in (possibly slide partially). The text appears in a stylized and staged way over both sides.",
+      "implementation_guess": "Timeline-based renderer: place two video tracks side by side; overlay each with transparent PNG or text layers, opacity keyframed up. CSS/Canvas: use flex/grid to arrange two video tags side by side, place absolutely positioned text with CSS transitions for fade-in. FFmpeg: horizontally stack two clips, overlay drawtext filters with fade-in expressions for each text.",
+      "confidence": 0.95
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0s – 2.73s",
+        "material_type": "text overlay",
+        "description": "Text overlays: 'March' (top left), 'tour' (top right), 'Xiamen' (center, calligraphy style), fade in gradually. Decorative font for 'Xiamen'.",
+        "motion": "Fading in at different intervals; not enough samples to determine sliding.",
+        "implementation_guess": "Opacity or alpha animated with keyframes. FFmpeg: drawtext with enable/alpha expression.",
+        "confidence": 0.92
+      },
+      {
+        "time_window": "1.6s – 2.73s",
+        "material_type": "text/image overlay",
+        "description": "'welcome to my vlog' message (pastel pink/blue, in script font) and flip flop emoji; small sticker/graphic (bottom right, flower). Overlays appear over sliding box effect.",
+        "motion": "The 'welcome...' appears with a slide and fade, box appears to animate in.",
+        "implementation_guess": "Layer a semi-transparent rectangle, animate X/Y position and opacity. FFmpeg: overlay image with -filter_complex, use fade and overlay filters. CSS: use keyframes to animate position and opacity.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "entire video",
+        "material_type": "logo/watermark",
+        "description": "Douyin logo and user ID persistent at upper left (except scene 11+ where it appears lower right).",
+        "motion": "Static overlay.",
+        "implementation_guess": "Permanent overlay image in timeline or with FFmpeg overlay.",
+        "confidence": 1.0
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "1.6s – 2.73s",
+        "transition_type": "overlay/slide",
+        "description": "Foreground video (girl in car) appears as boxed window over the background (beach scene)—slide-in and fade combined. Overlays persist.",
+        "implementation_guess": "Animate source rectangle of inserted clip: mask/scale/slide in a timeline tool; CSS: absolute div animating transform and opacity. FFmpeg: overlay filter with 'shortest', or scripted moviebox.",
+        "confidence": 0.85
+      },
+      {
+        "time_window": "2.73s – 5.7s",
+        "transition_type": "crossfade/cut",
+        "description": "Foreground window disappears, underlying background persists until next cut.",
+        "implementation_guess": "Opacity keyframe to disappear window. Timeline tool or blend in FFmpeg.",
+        "confidence": 0.75
+      },
+      {
+        "time_window": "5.7s onward (at each scene cut)",
+        "transition_type": "hard cut",
+        "description": "Standard hard cuts between main shots post-intro.",
+        "implementation_guess": "Timeline cuts or direct concat in FFmpeg.",
+        "confidence": 0.98
+      }
+    ],
+    "style_rules": [
+      "Soft pastel tone overlays with generous padding.",
+      "Script or decorative font for title/city/location.",
+      "Text overlays fade in with gentle easing.",
+      "Logo/watermark blended into corner.",
+      "Frequent use of boxed cut-ins (picture-in-picture effect)."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "Arrange main clips in timeline; for split-screen: use hstack or mask to place two videos side by side.",
+      "Overlay text using drawtext filter with enable/alpha to animate opacity. Use script/handwriting font.",
+      "To create a sliding box: composite box video on top, animate its position from off-canvas to center with overlay+x/y, plus fade-in.",
+      "Overlay image or PNG for stickers/graphics, fade them in with alpha keyframes.",
+      "Normal cuts for most transitions post-intro.",
+      "Permanently overlay Douyin logo and user ID."
+    ],
+    "limitations": [
+      "Sampled frames can confirm presence of overlays and effects, but cannot fully determine the speed/timing of transitions or duration of fading/sliding.",
+      "Cannot confirm if any motion blur or easing functions are used in timed effects.",
+      "Color grading, shadow, and subtle opacity changes are inferred but not precisely measurable from still frames.",
+      "No clear evidence of sliding video transitions after the opening section—most later transitions seem to be straight cuts per scene cut list."
+    ]
+  }
+}

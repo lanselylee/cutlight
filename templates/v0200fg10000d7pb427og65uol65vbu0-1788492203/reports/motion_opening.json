@@ -1,0 +1,88 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788492203-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788492203/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 1.6,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6
+  ],
+  "inspection": {
+    "summary": "The sequence shows a short motion graphic transition from a static split-screen scene to a new image overlay. Most of the motion occurs at the very end, shifting to a new visual context. There is also animated text composited over the footage.",
+    "time_range": "0s to 1.6s",
+    "dominant_motion": {
+      "motion_type": "layer transition and overlay fade/slide",
+      "direction": "outgoing static split-screen, incoming centered overlay",
+      "speed_curve": "Quick ease-in transition at the end, otherwise static",
+      "perspective_or_transform": "Flat 2D crossfade/slide, no 3D/perspective",
+      "confidence": 0.9
+    },
+    "segments": [
+      {
+        "time_window": "0s - 1.4s",
+        "visual_state": "Static split-screen with overlay text animating on top",
+        "motion": "No background motion; text overlays fade/animate in (center and sides)",
+        "overlays": [
+          "TikTok watermark (upper left)",
+          "Text overlays: 'March' (left), 'Xiamen' (center), 'tour' (right)"
+        ],
+        "recreate_notes": "Use a horizontal split-screen of two static video frames; overlay text fades in sequentially or with soft pop-on motion.",
+        "confidence": 0.98
+      },
+      {
+        "time_window": "1.4s - 1.6s",
+        "visual_state": "Static background replaced by a new image overlay (person in a car), with animated text and graphics.",
+        "motion": "Sudden appearance of new photo/video layer; outgoing overlays fade/slide out, new overlays fade/slide in.",
+        "overlays": [
+          "Text overlays remain, plus new center-aligned text 'welcome to my vlog', small illustrated graphics (flower, sandals) appear"
+        ],
+        "recreate_notes": "Animates old split-screen out and new image in, using a quick crossfade or slide; overlays animate in with alpha and/or position change.",
+        "confidence": 0.95
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "16:9 (1280x720)",
+      "source_layer": "Split-screen video (left: storefront, right: hand with shells on beach)",
+      "start_transform": "Static split-screen, text overlays animate in (opacity/position)",
+      "end_transform": "Crossfade or slide into new image layer (centered, rectangle), old split-screen fades out, new overlays animate in above",
+      "recommended_duration": 1.6,
+      "easing": "ease-in/ease-out for text and overlay transitions; fast ease for scene transition",
+      "overlay_layers": [
+        "Upper-left watermark",
+        "Text overlays (March, Xiamen, tour, welcome to my vlog)",
+        "Decorative graphics (flower, sandals)"
+      ]
+    },
+    "implementation_plan": [
+      "Layer 1: Set up split-screen footage, static for first 1.4s.",
+      "Layer 2: Animate text overlays using opacity and slight position changes; time their pop-in to overlap slightly for a dynamic feel.",
+      "At 1.4s: Crossfade or quick slide old split-screen out, bring in new rectangular image overlay (maximized center or smaller with clear background).",
+      "New overlays (welcome text, icons) animate in during/after the transition.",
+      "Maintain overall timing close to reference: main transition occurs quickly at ~1.4s mark."
+    ],
+    "limitations": [
+      "Exact text animation timing and style is indirectly inferred; may need adjustment for matching original.",
+      "Precise motion of transition (crossfade vs. slide) is interpreted from frames; subtle movement, if present, may require trial in editing timeline.",
+      "Audio-based cues are not analyzed and could impact the perceived effect."
+    ]
+  }
+}

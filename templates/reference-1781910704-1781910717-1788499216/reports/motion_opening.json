@@ -1,0 +1,99 @@
+{
+  "name": "reference-1781910704-1781910717-1788499216-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788499216/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 3.4,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    2.8,
+    3.0,
+    3.2,
+    3.4
+  ],
+  "inspection": {
+    "summary": "The segment shows a large, colorful geometric graphic undergoing a perspective (3D-like) transformation that slides the entire graphic leftward and slightly tilts it, before hard-cutting to a UI overlay at the end. UI text overlays fade in overlaying the moving graphic starting at frame 15, increasing in opacity and prominence toward the end of the segment.",
+    "time_range": "0s to 3.4s",
+    "dominant_motion": {
+      "motion_type": "3D/perspective transform + slide",
+      "direction": "predominantly leftward with slight rotation/tilt",
+      "speed_curve": "Smooth, ease-in toward 3.0s, then a hard cut at 3.4s",
+      "perspective_or_transform": "Planar surface rotates and slides left, as if moving in 3D space",
+      "confidence": 0.95
+    },
+    "segments": [
+      {
+        "time_window": "0.0s - 3.0s",
+        "visual_state": "Large color bars graphic occupies most of the canvas, slightly tilted in 3D space.",
+        "motion": "Smooth perspective slide left and a slight 3D rotation; graphic remains single layer, background is static black.",
+        "overlays": [
+          "Top-left watermark text (white, constant position)"
+        ],
+        "recreate_notes": "Animate a solid/graphic layer with 3D rotation and position change; add static overlay text in the top-left.",
+        "confidence": 0.99
+      },
+      {
+        "time_window": "3.0s - 3.4s",
+        "visual_state": "UI overlays (clock, date, song info) fade and slide in over the colored graphic, then abruptly transition to a muted, semi-transparent blurred box.",
+        "motion": "UI overlay fades in (opacity up, vertical slide), then a hard cut transition to new UI box at 3.4s.",
+        "overlays": [
+          "Top overlay (clock, date)",
+          "Bottom overlay (song info)",
+          "Faint background blur"
+        ],
+        "recreate_notes": "Fade in+slide UI text layers at top and bottom, then instant cut to blurred UI box on black background.",
+        "confidence": 0.97
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "9:16 (vertical, 720x1280)",
+      "source_layer": "Single graphic or color bar layer",
+      "start_transform": "Slightly rightward in 3D perspective, minor tilt",
+      "end_transform": "Planar graphic slides left, tilts further; by 3.2s it's cropped off-screen left",
+      "recommended_duration": 3.0,
+      "easing": "Ease-in (moderate acceleration out of start, slows before cut)",
+      "overlay_layers": [
+        "Static watermark text (top left, start to end)",
+        "UI card top (clock/date, fade+slide in from 2.8s to 3.2s)",
+        "UI card bottom (song info, fade+slide in from 2.8s to 3.2s)",
+        "Instant hard cut to blurred UI box at 3.4s"
+      ]
+    },
+    "implementation_plan": [
+      "Place main colored bar graphic in center, tilt using 3D perspective tools",
+      "Animate position X from right to left while increasing tilt from 0s to 3.0s using ease-in curve",
+      "Overlay static white text watermark at top left over all frames",
+      "At 2.8s start fading in clock/date (top) and song info (bottom) – animate opacity and slight upwards (top) and downwards (bottom) position for a slide/fade effect",
+      "At 3.4s, hard cut to a blurred/muted version of the bar graphic inside a rounded rect UI box centered on dark background"
+    ],
+    "limitations": [
+      "Exact 3D/transformation values must be nailed by iterative visual tuning (rotation, perspective)",
+      "Overlay/fade timing may vary slightly; recommend fine-tuning to user preference",
+      "Graphic specifics (colors, stripes, shapes) may need to be recreated or sourced"
+    ]
+  }
+}

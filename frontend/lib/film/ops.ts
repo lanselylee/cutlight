@@ -138,6 +138,32 @@ export function split(f: Film, d: Durations, id: string, t: number): Film {
   return reflow(out, d);
 }
 
+/**
+ * Cut a clip off the main track (a badge, a sticker, a music bed) in two at film time t. The second half picks up its
+ * file or page clock where the first stops, and is attached to the main clip under t, so each half can then be
+ * deleted or moved on its own. Page clips are told their stretch (film.clip), so each half bows in and out.
+ */
+export function splitLayer(f: Film, d: Durations, id: string, t: number): Film {
+  const mi = mainTrack(f);
+  const ti = f.tracks.findIndex((tr, i) => i !== mi && clips(tr).some((c) => c.id === id));
+  if (ti < 0) return f;
+  const c = clips(f.tracks[ti]).find((x) => x.id === id)!;
+  const local = t - c.at;
+  if (local <= EPS || local >= length(c, d) - EPS) return f;
+  const cut = r3(c.in + local * c.speed);
+  const end = c.out ?? d[c.src] ?? null;
+  const under = clipAt(f, d, t);
+  let second: Clip = {...c, id: uniqueId(f, c.id), in: cut, out: end, at: r3(t), attrs: set(c.attrs, "data-mirror", undefined)};
+  second = withAttach(second, under ? {to: under.id, offset: t - under.at} : null);
+  const first: Clip = {...c, out: cut};
+  return {
+    ...f,
+    tracks: f.tracks.map((tr, i) =>
+      i !== ti ? tr : {...tr, items: tr.items.flatMap((it) => (it.kind === "clip" && it.id === id ? [first, second] : [it]))},
+    ),
+  };
+}
+
 /** Remove clips; on the main track the rest closes up and what was attached to them goes too. */
 /** Titles (pages on a `data-aicut="title"` track) mark a place in the story, not a moment of one shot. */
 const isTitle = (f: Film, ti: number, c: Clip) => c.tag === "iframe" && get(f.tracks[ti].attrs, "data-aicut") === "title";
@@ -263,4 +289,105 @@ function isolate(f: Film, d: Durations, t0: number, t1: number): {film: Film; id
   const mid = clipAt(g, d, t0 + EPS)!;
   g = split(g, d, mid.id, end);
   return {film: g, id: clipAt(g, d, t0 + EPS)!.id};
+}
+
+/** Move what a page clip draws (a caption, a badge, a sticker) by dx, dy film pixels; kept as data-move="dx,dy". */
+export function moveLayer(f: Film, id: string, dx: number, dy: number): Film {
+  return mapClips(f, (c) => {
+    if (c.id !== id || c.tag !== "iframe") return c;
+    const [x, y] = String(get(c.attrs, "data-move") ?? "").split(",").map(Number);
+    const nx = Math.round((Number.isFinite(x) ? x : 0) + dx), ny = Math.round((Number.isFinite(y) ? y : 0) + dy);
+    return {...c, attrs: set(c.attrs, "data-move", nx || ny ? `${nx},${ny}` : undefined)};
+  });
+}
+
+export type Dest = {track: number} | {newAt: number}; // onto a track, or onto a new track inserted at that index
+
+/**
+ * Drag a layer (anything off the main track) in time and onto another track, as in 剪映: straight onto a track if it
+ * fits there, onto a new track when it would overlap what is there (or when dropped above / between tracks). It is
+ * attached anew to the main clip under its new start. A layer track left empty goes away.
+ */
+export function moveClip(f: Film, d: Durations, id: string, at: number, dest: Dest): Film {
+  const mi = mainTrack(f);
+  const from = f.tracks.findIndex((tr, i) => i !== mi && clips(tr).some((c) => c.id === id));
+  if (from < 0) return f;
+  const c0 = clips(f.tracks[from]).find((c) => c.id === id)!;
+  const len = length(c0, d);
+  const t = r3(Math.max(0, at));
+  const under = clipAt(f, d, t);
+  const c = withAttach({...c0, at: t, attrs: set(c0.attrs, "data-mirror", undefined)}, under ? {to: under.id, offset: t - under.at} : null);
+  const fits = (ti: number) =>
+    ti !== mi &&
+    ti >= 0 &&
+    ti < f.tracks.length &&
+    clips(f.tracks[ti]).every((o) => o.id === id || o.at + length(o, d) <= t + EPS || o.at >= t + len - EPS);
+  // where it goes, in the tracks as they are now; a clash means a new track just above the one aimed at
+  let insertAt: number | null = null;
+  let onto: number | null = null;
+  if ("track" in dest) {
+    if (fits(dest.track)) onto = dest.track;
+    else insertAt = Math.max(0, Math.min(dest.track, f.tracks.length));
+  } else insertAt = Math.max(0, Math.min(dest.newAt, f.tracks.length));
+  // take it out
+  let tracks: Track[] = f.tracks.map((tr, i) => (i !== from ? tr : {...tr, items: tr.items.filter((it) => !(it.kind === "clip" && it.id === id))}));
+  let between = [...f.between];
+  const put = (tr: Track): Track => {
+    const items = [...tr.items];
+    const k = items.findIndex((it) => it.kind === "clip" && it.at > c.at);
+    items.splice(k < 0 ? items.length : k, 0, c);
+    return {...tr, items};
+  };
+  if (onto !== null) tracks = tracks.map((tr, i) => (i === onto ? put(tr) : tr));
+  else {
+    const kindAttrs = f.tracks[from].attrs.filter(([k]) => k !== "id"); // same kind of layer as where it came from
+    tracks.splice(insertAt!, 0, put({attrs: kindAttrs, items: []}));
+    between.splice(insertAt!, 0, "\n");
+  }
+  // a layer track left with no clips goes (never the main one)
+  const keep = tracks.map((tr) => tr === tracks[mainTrackOf(tracks)] || clips(tr).length > 0);
+  between = between.filter((_, i) => keep[i] ?? true);
+  tracks = tracks.filter((_, i) => keep[i]);
+  return {...f, tracks, between};
+}
+
+const mainTrackOf = (tracks: Track[]) => mainTrack({tracks} as Film);
+
+const CAPTIONS = "captions"; // the 识别字幕 track: <section data-aicut-fx="captions">
+
+export const captionTrack = (f: Film) => f.tracks.findIndex((t) => get(t.attrs, "data-aicut-fx") === CAPTIONS);
+
+/**
+ * Lay subtitle pages on the film (replacing any there): each line goes on the main clips that play its stretch of
+ * the footage `src` (with their own sound: not muted, at normal speed), cut where the film cuts, attached to its clip.
+ * `pages` carry footage seconds; an empty list just takes the subtitles off.
+ */
+export function setCaptions(f: Film, d: Durations, src: string, pages: {id: string; page: string; from: number; to: number}[]): Film {
+  const old = captionTrack(f);
+  let tracks = [...f.tracks];
+  let between = [...f.between];
+  if (old >= 0) {
+    tracks.splice(old, 1);
+    between.splice(old, 1);
+  }
+  if (!pages.length) return {...f, tracks, between};
+  const g: Film = {...f, tracks, between};
+  const main = clips(g.tracks[mainTrack(g)]).filter((c) => c.tag === "video" && c.src === src && !isMuted(c) && c.speed === 1);
+  const items: Clip[] = [];
+  for (const c of main) {
+    const cin = c.in, cout = c.out ?? d[c.src] ?? Infinity;
+    for (const p of pages) {
+      const a = Math.max(p.from, cin), b = Math.min(p.to, cout);
+      if (b - a < 0.25) continue;
+      const at = r3(c.at + (a - cin));
+      items.push({
+        kind: "clip", tag: "iframe", id: `${p.id}-${c.id}`, src: p.page, in: r3(a - p.from), out: r3(b - p.from), at, speed: 1,
+        attrs: [["data-attach", `${c.id}@${r3(at - c.at)}`]],
+      });
+    }
+  }
+  items.sort((x, y) => x.at - y.at);
+  tracks = [{attrs: [["data-aicut-fx", CAPTIONS]], items}, ...tracks];
+  between = ["\n", ...between];
+  return {...f, tracks, between};
 }

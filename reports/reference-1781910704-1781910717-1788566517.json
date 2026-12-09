@@ -1,0 +1,133 @@
+{
+  "name": "reference-1781910704-1781910717-1788566517",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788566517/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    3.4,
+    3.933333,
+    6.533333,
+    6.633333,
+    8.0,
+    9.4,
+    9.433333
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.71,
+    1.8,
+    2.3,
+    3.0,
+    3.4,
+    3.93,
+    6.53,
+    8.0,
+    9.4
+  ],
+  "inspection": {
+    "summary": "The reference video opens with a dynamic, angled sliding panel effect on a test-pattern background, overlaid with persistent top-left watermark text. There are several overlays and transitions throughout, including text overlays and image popups, which sometimes appear suddenly and sometimes with possible fades or cuts. Some transitions between visual states are abrupt (hard cuts), coinciding with detected scene cuts, while others are ambiguous due to limited sampled frames.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0 to ~2.3s",
+      "description": "The video begins with a colorful, geometric test-pattern shape sliding in a 3D-rotated perspective against a black background. The shape appears to move horizontally and/or rotate along the Y axis, giving a sliding/rotational entry.",
+      "implementation_guess": "CSS3/Canvas: Animate a skewed rectangular div (test-pattern graphic) using 'transform: rotateY()' and 'translateX()'. In ffmpeg, use 'rotate' and 'perspective' filters, or create animation in After Effects and render out. Motion can be described by interpolating transform properties over the time window.",
+      "confidence": 0.95
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0 to 9.4s (persistent)",
+        "material_type": "Text overlay (watermark)",
+        "description": "Top-left white text watermark, containing the Douyin logo and a numeric string. Stays present in all early frames and up to at least 9.4s.",
+        "motion": "Static overlay, no evidence of entrance/exit animation.",
+        "implementation_guess": "Layer a static text overlay; in ffmpeg use 'drawtext'. In CSS/Canvas, use fixed position rendering.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.0s–3.4s",
+        "material_type": "Notification/image overlay",
+        "description": "A lock-screen-style overlay appears, showing clock, date, notification, and music info on top of the test pattern.",
+        "motion": "Overlay appears suddenly, likely hard cut.",
+        "implementation_guess": "Composite image overlay; in ffmpeg overlay PNG, in CSS absolute-positioned divs.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "6.53s–8.0s",
+        "material_type": "Text overlays, background change",
+        "description": "Text overlays appear at the top left and right ('Baby', 'You'), plus background shifts from colored/black to light grey.",
+        "motion": "Text overlays possibly fade or cut in. Background changes abruptly (hard cut).",
+        "implementation_guess": "Drawtext with fade in parameter, or just direct overlay at scene cut; background color fill at scene transition.",
+        "confidence": 0.7
+      },
+      {
+        "time_window": "9.4s–end",
+        "material_type": "Text overlays",
+        "description": "Large, center-positioned text lines ('When I'm') on single-color background, sequentially revealed.",
+        "motion": "Text appears sequentially, likely by cut.",
+        "implementation_guess": "Timed text layers; in ffmpeg, 'drawtext' with enable between timestamps.",
+        "confidence": 0.95
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "3.4s",
+        "transition_type": "Hard cut",
+        "description": "Test pattern jumps to a different layout with lock-screen overlay.",
+        "implementation_guess": "Hard cut between sources.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.93s",
+        "transition_type": "Transform jump / abrupt overlay change",
+        "description": "Test pattern shifts again, overlay disappears.",
+        "implementation_guess": "Hard cut or layer visibility toggle.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "6.53s–6.63s",
+        "transition_type": "Background and text abrupt change",
+        "description": "Visual style abruptly shifts from test pattern to grey background with overlaid text.",
+        "implementation_guess": "Scene cut, switch underlying layer and overlay new text.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "8.0s, 9.4s",
+        "transition_type": "Text content change/hard cut",
+        "description": "Text overlays switch out; background may jump to black.",
+        "implementation_guess": "Text layers toggled on/off on timeline.",
+        "confidence": 0.9
+      }
+    ],
+    "style_rules": [
+      "Persistent top-left watermark.",
+      "Opening test-pattern motion utilizes 3D rotation or skew.",
+      "Bright color palette for test pattern; monochrome or muted backgrounds for text sequences.",
+      "Overlay elements are typically sharp and aligned; minimal entry/exits, mostly cut-in.",
+      "Text overlays use strong, readable sans-serif fonts."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "Animate a colored, skewed rectangle using keyframes for rotation and translation (ffmpeg complex_filter with rotate+perspective, or CSS transform).",
+      "Overlay static watermark with drawtext or image overlay.",
+      "At scene cuts, use overlay to introduce or remove lock-screen/notification image.",
+      "Switch backgrounds and text overlays via timeline layer switches.",
+      "For text, use drawtext or CSS text with visibility toggles at key timestamps."
+    ],
+    "limitations": [
+      "Sampled frames do not capture all frames between transitions, so subtle fades or motion blur cannot be definitively confirmed or ruled out.",
+      "Exact scripting or interpolation for rotation/translation not measurable, only inferred from static deltas in frames.",
+      "Audio cues (beats, sound effects) possibly tied to transitions are not evaluated."
+    ]
+  }
+}

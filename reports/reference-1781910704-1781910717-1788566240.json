@@ -1,0 +1,134 @@
+{
+  "name": "reference-1781910704-1781910717-1788566240",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788566240/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    3.4,
+    3.933333,
+    6.533333,
+    6.633333,
+    8.0,
+    9.4,
+    9.433333
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.71,
+    1.8,
+    2.3,
+    3.0,
+    3.4,
+    3.93,
+    6.53,
+    8.0,
+    9.4
+  ],
+  "inspection": {
+    "summary": "The video opens with a dynamic, skewed, color-bar pattern that appears to slide or rotate in 3D space. Overlay text elements and notifications are present, appearing via cut or fade. Several hard cuts and at least one possible non-linear graphical transition are present, with multiple overlays (text, system notification) throughout. The motion and transitions can be inferred from both image sequence and detected scene cuts.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0.0s - ~3.4s",
+      "description": "A color bar or TV test-pattern rectangle object is seen skewed in 3D space, apparently rotating or sliding from left to right across the frame. The black background remains static. This creates a dynamic entrance effect for the initial visual material.",
+      "implementation_guess": "CSS/Canvas/Timeline: Use a skewed div/image with animated translation and/or rotation (transform: rotateY/rotateZ). FFmpeg: Use rotate or perspective/3d effects combined with overlay.",
+      "confidence": 0.9
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0.0s - 3.0s",
+        "material_type": "Text overlay",
+        "description": "White text in the upper left ('抖音' and a numeric code), static for this segment.",
+        "motion": "Static position, always visible.",
+        "implementation_guess": "FFmpeg drawtext or canvas text overlay, static placement.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.0s - 3.93s",
+        "material_type": "Notification, Date/Time, Song overlay",
+        "description": "System-style overlays: large time and date at upper center, song/artist notification at bottom. Some possible opacity/fade/slide, but exact appearance inferred due to few frames.",
+        "motion": "Likely instant or simple fade-in, as seen mid-frame.",
+        "implementation_guess": "FFmpeg overlay filter, possible fade=in; or programmatic overlay in app.",
+        "confidence": 0.8
+      },
+      {
+        "time_window": "6.53s - 8.0s",
+        "material_type": "Text overlay, lyric or caption",
+        "description": "'Baby' (yellow) and 'You' (white), scattered in upper left and right. Appears over grayscale/brightened background.",
+        "motion": "Fades/cuts in immediately after scene cut.",
+        "implementation_guess": "FFmpeg drawtext with color per word, or app timeline text overlay.",
+        "confidence": 0.8
+      },
+      {
+        "time_window": "9.4s - end",
+        "material_type": "Text overlay",
+        "description": "\"When I'm\" (yellow) appearing centrally on a black background, following a hard cut.",
+        "motion": "Appears via hard cut with the scene.",
+        "implementation_guess": "Drawtext overlay, no animation.",
+        "confidence": 1.0
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "3.4s",
+        "transition_type": "Hard cut",
+        "description": "Immediate switch from 3D color bar with overlays to a black screen with a rounded rectangle (possibly a card or modal, partly transparent) with color bars partially visible inside.",
+        "implementation_guess": "Timeline cut; simple cut edit.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.93s",
+        "transition_type": "Return/hard or quick graphical cut",
+        "description": "Back to the perspective color bars, but with overlays absent or changed.",
+        "implementation_guess": "Cut edit; possibly a quick dissolve.",
+        "confidence": 0.8
+      },
+      {
+        "time_window": "6.53s",
+        "transition_type": "Hard cut",
+        "description": "Sudden switch to similar scene with now-brightened/washed-out color bars and overlay text; background changes from black to light gray.",
+        "implementation_guess": "Hard cut in editing app.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "8.0s",
+        "transition_type": "Hard cut",
+        "description": "Switches from color bar background with text overlays to black background with yellow caption text.",
+        "implementation_guess": "Cut edit.",
+        "confidence": 1.0
+      }
+    ],
+    "style_rules": [
+      "Uses 3D-sliding or rotating foreground object as opening visual motif.",
+      "Main overlays (text or system notifications) positioned in corners and center, generally on hard cuts.",
+      "Text captions are in yellow and white, with clear, large font.",
+      "Scene transitions favor hard cuts or immediate swaps.",
+      "Overlay graphics and background hues shift abruptly between segments."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "For sliding/rotating intro: Use CSS transform with rotation or FFmpeg perspective/rotate filter on a color bars image, animate from left to right.",
+      "Add static text overlays ('抖音', code) with FFmpeg drawtext or app overlay.",
+      "At target cut points, overlay notification graphics (date/time, music notifications), e.g. compositing system screenshot layers.",
+      "At scene cut, replace or fade in new backgrounds and overlay different text.",
+      "Final captions: simple text overlays on black, with color formatting per word."
+    ],
+    "limitations": [
+      "Motion between frames is only inferred; no true frame-by-frame animation due to sampling.",
+      "Some overlay or transition types could be rapid dissolves/fades. Without more frames or video, can't confirm smoothness of all transitions.",
+      "The nature of the rounded rectangle/modal at 3.4s is unclear (graphic effect vs. app UI). Full animation cannot be confirmed.",
+      "Cannot determine if lyric/caption text animates in, or appears via hard cut."
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "reference-1781910704-1781910717-1788566517-opening-gallery-slide",
+  "type": "opening_effect",
+  "version": 1,
+  "source_report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-opening-motion.json",
+  "summary": "The video segment primarily features a planar 3D transform (perspective rotation) on a single colorful vertical-bar layer, accompanied by sequential UI/text overlays appearing and then a hard-cut or fade-to a new static card in the final frame. Most motion is on the background layer, with UI/text overlays static in screen space. The movement starts and ends smoothly with a non-linear (ease-in/out) speed curve. There’s a clear change in perspective rather than a flat slide or zoom.",
+  "canvas": {
+    "width": 9,
+    "height": 16,
+    "aspect": "9:16"
+  },
+  "duration": 3.4,
+  "timeline": [
+    {
+      "id": "photo_grid_scene",
+      "type": "photo_grid_3d",
+      "start": 0.0,
+      "end": 3.2,
+      "motion": {
+        "kind": "3D/perspective transform (rotation and some translation)",
+        "direction": "Y-axis rotation (right side receding backward, then perspective shifts leftward, then vertical correction), minor translation",
+        "easing": "easeInOut (acceleration/deceleration at ends)",
+        "start_transform": {},
+        "end_transform": {},
+        "raw_start_transform": "Y-rotation ~20° right, minor Z translation, center anchor",
+        "raw_end_transform": "Y-rotation ~-20° left, no Z translation, ending with front plane nearly parallel"
+      },
+      "layers": [
+        {
+          "id": "photo_grid",
+          "type": "generated_grid",
+          "rows": 5,
+          "columns": 4,
+          "gap": 14
+        },
+        {
+          "id": "grid_ui",
+          "type": "ui_overlay",
+          "items": [
+            "Music info bar overlay (bottom, fade/slide in near 3.0s)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock_screen_scene",
+      "type": "lock_screen_overlay",
+      "start": 3.2,
+      "end": 3.4,
+      "transition": "hard_cut",
+      "layers": [
+        {
+          "id": "lock_background",
+          "type": "image_or_video_background",
+          "motion": "subtle_scale_or_position_shift"
+        },
+        {
+          "id": "lock_ui",
+          "type": "ui_overlay",
+          "items": [
+            "Animated top/center clock/date (fade/slide on ~2.5s)",
+            "Music info bar overlay (bottom, fade/slide in near 3.0s)"
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_plan": [
+    "Create or import the main vertical stripe pattern as a 3D-capable layer.",
+    "Set up a Y-axis rotation animation from right-tilted to left-tilted, with non-linear speed curve (easeInOut).",
+    "Keep watermark overlayed in 2D screen space (composited above; no movement).",
+    "At approximately 2.8s, fade/slide in the top clock/date overlay, timed to settle before 3s.",
+    "Shortly after, animate on the lower music info overlay (fade in or vertical slide).",
+    "At 3.4s, cut or fast-fade to a new group: dark card overlay, all previous overlays removed or fully faded.",
+    "Optional: use motion blur to enhance perspective movement realism."
+  ],
+  "limitations": [
+    "Exact tilt angles and timing of overlays’ appearance are estimated from visual clues—review with source if replicating precisely.",
+    "Unclear if overlays animate by fade or slide; fade is likely, but may combine with slight movement.",
+    "Background test pattern details (diagonal artifacts, etc.) should be visually matched if authenticity is required.",
+    "UI overlays are screen-space; linking to 3D plane would violate the visual effect.",
+    "Audio events, if any, are not analyzed here."
+  ]
+}

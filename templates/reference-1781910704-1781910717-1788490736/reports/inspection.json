@@ -1,0 +1,140 @@
+{
+  "name": "reference-1781910704-1781910717-1788490736",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788490736/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    3.4,
+    3.933333,
+    6.533333,
+    6.633333,
+    8.0,
+    9.4,
+    9.433333
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.71,
+    1.8,
+    2.3,
+    3.0,
+    3.4,
+    3.93,
+    6.53,
+    8.0,
+    9.4
+  ],
+  "inspection": {
+    "summary": "The reference video opens with a prominent sliding/rotating effect on a stylized color-bar panel, overlaid by sticker-like watermark text ('抖音' and a number). Gradually, more overlays appear including time, date, and a music track notification. There are multiple transitions: hard cuts, a compositional overlay wipe, and changing backgrounds. Large caption text overlays appear near the end.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0.0–3.0",
+      "description": "An angled rectangular color-bar panel appears to slide and rotate into view against a black background. The angle, position, and interior elements shift smoothly frame-to-frame.",
+      "implementation_guess": "CSS/Canvas: Animate a skewed div/image, applying rotation and translation transforms over time. FFmpeg: Use rotate, crop, and overlay filters in sequence, animating rotation/position parameters frame-by-frame.",
+      "confidence": 0.95
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0.0–3.0",
+        "material_type": "Text",
+        "description": "White semi-transparent watermark text: '抖音' and an ID, top left.",
+        "motion": "Static in placement, but overlays moving background.",
+        "implementation_guess": "Overlay using ffmpeg's drawtext or Canvas render text in fixed (x,y).",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.0–3.4",
+        "material_type": "Text, System overlays",
+        "description": "System-style overlays: time (02:31), date, day, and a music track pop-up ('luther, Kendrick Lamar & SZA').",
+        "motion": "Text overlays fade/slide in; music pop-up likely slides up.",
+        "implementation_guess": "CSS or Canvas: Animate opacity and vertical position. FFmpeg: Overlay with fade/slide using sendcmd filters or fade-in/out masking.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "6.53–8.0",
+        "material_type": "Text over image",
+        "description": "Large caption text ('Baby', 'You') over a light gray background and faded bar pattern.",
+        "motion": "Appears with hard cut; no intra-frame motion detected from samples.",
+        "implementation_guess": "Drawtext at fixed positions, color styling per word.",
+        "confidence": 0.85
+      },
+      {
+        "time_window": "9.4–11.96",
+        "material_type": "Text overlays",
+        "description": "New caption lines appear: ('When I'm'), yellow for emphasis, on black.",
+        "motion": "Appears/disappears via hard cuts. Yellow text is prominent.",
+        "implementation_guess": "Frame-accurate cut and drawtext, or animated text for pop effect.",
+        "confidence": 0.85
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "3.4",
+        "transition_type": "Hard Cut",
+        "description": "Background switches suddenly from detailed colored panel to a soft gray UI card design, possibly simulating a phone notification context.",
+        "implementation_guess": "Timeline hard cut, or ffmpeg concat/demux cut.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "3.93",
+        "transition_type": "Overlay wipe/fade",
+        "description": "Rectangular translucent overlay appears, partially masking the colored panel and introducing a UI card look.",
+        "implementation_guess": "Overlay with fade-in alpha or CSS opacity mask.",
+        "confidence": 0.8
+      },
+      {
+        "time_window": "6.53–6.63",
+        "transition_type": "Hard cut",
+        "description": "Scene switches from color panel to a faded-out/greyed version.",
+        "implementation_guess": "Timeline cut.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "8.0",
+        "transition_type": "Hard cut",
+        "description": "Switch to new background with large text.",
+        "implementation_guess": "Timeline cut.",
+        "confidence": 1.0
+      },
+      {
+        "time_window": "9.4",
+        "transition_type": "Hard cut",
+        "description": "Switch to different large caption text.",
+        "implementation_guess": "Timeline cut.",
+        "confidence": 1.0
+      }
+    ],
+    "style_rules": [
+      "Frequent use of static and semi-static overlays (UI elements, text stickers).",
+      "Animated sliding/rotational entrance for visual focus panel.",
+      "Hard-cut transitions for caption text changes.",
+      "Overlayed system pop-up and highly visible timer/date UI.",
+      "Bright color palette with high contrast between overlays and backgrounds."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "To recreate the sliding/rotating panel: animate overlay position and rotation with overlay+rotate filters (ffmpeg) or keyframes (CSS/Canvas).",
+      "For watermarks and static overlays: use drawtext or overlay with alpha.",
+      "To show UI pop-ups/slides: animate vertical position and alpha (Canvas: transition Y/opacity; ffmpeg: overlay via sendcmd or LUT/alpha mask).",
+      "Hard cuts: simply split timeline at cut points.",
+      "For full-screen text: render text at fixed (x,y) with style (font, color), switch at precise cut timings."
+    ],
+    "limitations": [
+      "No inter-frame motion is directly visible for some overlays due to limited frame samples; fade or slide-in speed for overlays can't be precisely determined.",
+      "Cannot confirm if music notification physically slides or fades in, only position change is inferred.",
+      "Exact text animation (if any) on final captions can't be determined from the frames; only their appearance at specific cuts is confirmed."
+    ]
+  }
+}
