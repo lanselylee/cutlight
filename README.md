@@ -1,215 +1,105 @@
-# AI Video Editor MVP
+# Cutlight · 剪光
 
-一个先给自己用的最小版“风格记忆型 AI 剪辑 Agent”。
+**A video editor whose project is a text file — so you and any AI agent can edit the same film.**
 
-第一版没有复杂 UI，也不依赖云端模型。它做两件事：
+English · [中文](README.zh-CN.md)
 
-1. 从参考视频学习一个可复用的风格 JSON。
-2. 用这个风格 JSON 调用 FFmpeg 自动剪一个原始视频。
+![Cutlight editor: a beat-cut opener with polaroid credit cards, titles, stickers and sound effects on the timeline](docs/images/editor-opener.jpg)
 
-## Requirements
+A Cutlight film is a folder holding `film.html` (the open [OpenFilm](https://github.com/openfilm/openfilm) format) plus
+its media. You watch and fine-tune it in the editor; an agent (Claude Code, Codex, Gemini CLI, Cursor…) edits the
+same file from the terminal with the `cutlight` CLI. The editor watches the project, so every change an agent makes
+shows up within two seconds, as one step you can undo.
 
-- Python 3.10+
-- FFmpeg / FFprobe
-- Pillow，用来生成开场文字 overlay
+## Features
 
-你电脑上已经有：
+- **Agent-native editing.** `bin/cutlight` exposes every tool (recut, opener, titles and stickers, music, captions,
+  colour grade, export) as a command that reads a small JSON plan and rewrites only its own part of `film.html`.
+  [`AGENTS.md`](AGENTS.md) is the manual an agent reads before it starts.
+- **Effects that follow the picture.** Titles, stickers and sound effects are attached to a main-track clip
+  (`data-attach="s07@1.2"`), so when you split, delete or re-cut, they move with their shot instead of drifting.
+- **Learn a style from a video you like.** Drop in a reference video and Cutlight measures its pacing (shot
+  lengths, cuts on the beat), transitions, caption look, colour palette and music mood, then applies them to your
+  film. It learns the style, not the content: the reference is deleted after analysis.
+- **Auto captions** from speech (Whisper, cached), with Gemini fixing misheard words, and eight caption styles.
+- **Sound tools.** Background music with ducking under speech, RNNoise noise reduction, voice / music separation.
+- **Fast local export.** Clips are cut once with hardware encoding and cached; title and sticker pages are drawn
+  frame by frame in headless Chrome with transparency; one FFmpeg pass composites everything and levels the mix to
+  −14 LUFS.
+- **Notes as the brief.** Press <kbd>N</kbd> in the editor to leave a note on the timeline; `cutlight notes` hands
+  it to the agent with the clip that plays there.
+- Bilingual UI (English / 中文), dark and light themes.
 
-- `/opt/homebrew/bin/ffmpeg`
-- `/opt/homebrew/bin/ffprobe`
-- `Pillow 12.1.1`
+## Screenshots
 
-## Usage
+| Style reference | Auto captions |
+|---|---|
+| ![Style reference panel](docs/images/style-reference.jpg) | ![Caption styles](docs/images/captions.jpg) |
 
-在项目目录运行：
+| Title card on the main track | Sound: music, noise reduction, separation |
+|---|---|
+| ![Title card](docs/images/editor-title.jpg) | ![Sound panel](docs/images/sound.jpg) |
+
+## How it works
+
+```
+ agent in a terminal ──► bin/cutlight ──► api/*.py tools ──┐
+                                                           ▼
+                                        <project>/film.html + assets/
+                                                           ▲
+ you in the browser ──► Next.js editor ──► api/editor.py ──┘   (file watch → live reload, undoable)
+```
+
+```html
+<section>                                                   <!-- main track -->
+  <video id="s01" src="assets/rough.MOV#t=12.5,18" at="0"></video>
+  <video id="s02" src="assets/rough.MOV#t=40,52" at="5.5" speed="2" muted></video>
+</section>
+<section data-aicut-fx="titles">                            <!-- owned by `cutlight fx` -->
+  <iframe src="fx/title.html" at="0" data-attach="s01@0.4"></iframe>
+</section>
+```
+
+## Quick start
+
+Requirements: Python 3.10+, Node 18+, FFmpeg.
 
 ```bash
-cd /Users/xiaomengli/ai-video-editor-mvp
+pip install -r requirements.txt
+cp .env.example .env          # optional: GEMINI_API_KEY for caption fixes and style reading
+
+python3 -m uvicorn api.editor:app --port 8001     # editor API
+cd frontend && npm install && npm run dev         # editor at http://localhost:3000/edit
+
+bin/cutlight new ~/Movies/trip.mov --name trip    # a project cut at its shot changes
+bin/cutlight show trip                            # tracks and clips
 ```
 
-学习一个 vlog 风格：
+Projects live in `~/Movies/OpenFilm/Projects/` (set `AICUT_PROJECTS` to change it). Everything except the optional
+Gemini calls runs locally.
 
-```bash
-python3 -m ai_video_editor.cli learn \
-  --name my-vlog \
-  --reference /path/to/reference-edited-vlog.mp4 \
-  --category vlog \
-  --opening-text "spend the day with me" \
-  --max-output-duration 30
-```
+## Commands
 
-用这个风格剪一个原始视频：
+| command | what it does |
+|---|---|
+| `cutlight show <p>` | tracks and clips, with film time and source seconds |
+| `cutlight recut <p>` | rebuild the main track from a cut list |
+| `cutlight opener <p>` | a cold open cut to the beat |
+| `cutlight fx <p>` | titles, doodle stickers and sound effects, each anchored to its shot |
+| `cutlight music <p>` / `bgm <p> <track>` | music cues held to the picture, ducked under speech |
+| `cutlight captions <p>` | subtitles from speech |
+| `cutlight style <p> <video>` | learn a liked video's style |
+| `cutlight grade <p> <0-100>` | colour the footage toward the reference |
+| `cutlight export <p>` | render to `exports/` |
 
-```bash
-python3 -m ai_video_editor.cli edit \
-  --style my-vlog \
-  --input /path/to/raw-video.mp4 \
-  --output /Users/xiaomengli/ai-video-editor-mvp/exports/my-vlog-output.mp4
-```
+## Project layout
 
-查看保存过的风格：
+`api/` tools and the editor API (FastAPI) · `frontend/` the editor (Next.js 14, Remotion player, Tailwind, Vitest) · `api/export.py` the renderer (FFmpeg + Playwright) ·
+`effects/` page scripts and caption styles · `ai_video_editor/` the earlier template engine (reference video →
+reusable style JSON → FFmpeg cut) · `docs/editor-design.md` design notes (Chinese).
 
-```bash
-python3 -m ai_video_editor.cli styles
-```
+## Music and copyright
 
-## OpenAI Style Learning
-
-复制一份本地环境变量文件：
-
-```bash
-cp .env.example .env
-```
-
-然后把 `.env` 里的 `OPENAI_API_KEY` 换成你的 key。
-
-使用 AI 分析参考视频风格：
-
-```bash
-python3 -m ai_video_editor.cli learn \
-  --name my-vlog \
-  --reference /path/to/reference-edited-vlog.mp4 \
-  --category vlog \
-  --opening-text "spend the day with me" \
-  --max-output-duration 30 \
-  --ai
-```
-
-如果你想换模型：
-
-```bash
-python3 -m ai_video_editor.cli learn \
-  --name my-vlog \
-  --reference /path/to/reference-edited-vlog.mp4 \
-  --ai \
-  --model gpt-4.1
-```
-
-详细分析一个参考视频里的开场、素材 overlay、转场：
-
-```bash
-python3 -m ai_video_editor.cli inspect \
-  --name blogger-vlog-effect-test \
-  --reference /path/to/reference-vlog.mp4
-```
-
-分析报告会保存到：
-
-```text
-/Users/xiaomengli/ai-video-editor-mvp/reports/
-```
-
-针对某个时间段做密集运动分析，例如分析开场 0-3 秒：
-
-```bash
-python3 -m ai_video_editor.cli motion-inspect \
-  --name blogger-opening-slide \
-  --reference /path/to/reference-vlog.mp4 \
-  --start 0 \
-  --end 3 \
-  --step 0.2
-```
-
-把 motion 分析报告转换成可复用开场效果 recipe：
-
-```bash
-python3 -m ai_video_editor.cli recipe-from-report \
-  --name blogger-opening-slide \
-  --report reports/blogger-opening-slide-motion.json
-```
-
-Recipe 会保存到：
-
-```text
-/Users/xiaomengli/ai-video-editor-mvp/recipes/
-```
-
-用占位色块渲染 recipe 预览视频：
-
-```bash
-python3 -m ai_video_editor.cli render-recipe-preview \
-  --recipe recipes/blogger-opening-slide.json \
-  --output exports/blogger-opening-slide-preview.mp4 \
-  --fps 24
-```
-
-扫描一个按文件名排序的素材目录：
-
-```bash
-python3 -m ai_video_editor.cli assets-manifest \
-  --name aicute-test \
-  --assets-dir /Users/xiaomengli/Desktop/AICUTE
-```
-
-用真实素材替换 recipe 槽位并渲染：
-
-```bash
-python3 -m ai_video_editor.cli render-template \
-  --recipe recipes/blogger-opening-slide.json \
-  --manifest manifests/aicute-test.json \
-  --output exports/aicute-template-v1.mp4 \
-  --max-clip-duration 3
-```
-
-从已有分析报告和 recipe 生成结构化模板目录：
-
-```bash
-python3 -m ai_video_editor.cli extract-template \
-  --name blogger-vlog-template \
-  --reference /Users/xiaomengli/Desktop/v0d00fg10000d4mh95vog65jl60ifdjg.MP4 \
-  --inspection-report reports/blogger-vlog-effect-test.json \
-  --motion-report reports/blogger-opening-slide-motion.json \
-  --recipe recipes/blogger-opening-slide.json
-```
-
-模板会保存到：
-
-```text
-/Users/xiaomengli/ai-video-editor-mvp/templates/blogger-vlog-template/template.json
-```
-
-根据 `template.json` 的 slots、text layers、audio layers 渲染：
-
-```bash
-python3 -m ai_video_editor.cli render-structured-template \
-  --template templates/blogger-vlog-template/template.json \
-  --manifest manifests/aicute-test.json \
-  --output exports/aicute-structured-template-v4.mp4
-```
-
-## What It Learns Today
-
-现在的本地 MVP 会学习：
-
-- 视频时长、比例、编码信息
-- 参考视频的场景切换数量
-- 估算平均镜头长度
-- 输出比例，竖屏参考片会保存为 `9:16`
-- 固定开场文字，例如 `spend the day with me`
-- 默认色彩滤镜
-- 使用 `--ai` 时，会抽取参考视频帧并让 OpenAI 生成更细的风格 JSON
-
-剪辑导出时会：
-
-- 根据风格规则生成时间线
-- 按估算镜头长度切片
-- 自动裁成 `9:16` 或 `16:9`
-- 添加固定开场文字 overlay
-- 套一个轻微的生活方式色彩滤镜
-- 导出为 `.mp4`
-
-保存位置：
-
-```text
-/Users/xiaomengli/ai-video-editor-mvp/styles/
-```
-
-## Next Steps
-
-接下来最值得加的能力：
-
-1. 接 OpenAI / 视频理解模型，真正分析字幕、转场、构图、动作、镜头类型。
-2. 加 Whisper 自动转字幕。
-3. 把风格 JSON 升级成更细的规则：开场、字幕、转场、调色、音乐卡点。
-4. 做一个很薄的 Web UI，只负责上传、选择风格、预览导出。
-5. 增加人工微调：改开场文字、删某个片段、重新生成时间线。
+The music library is not included in this repository. Cutlight never reuses a reference video's music or footage:
+a melody is copyrighted, a style is not. Tracks by Kevin MacLeod (incompetech.com) are CC BY and need a credit,
+which `cutlight bgm` prints.
