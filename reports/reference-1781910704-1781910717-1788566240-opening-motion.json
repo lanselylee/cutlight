@@ -1,0 +1,110 @@
+{
+  "name": "reference-1781910704-1781910717-1788566240-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788566240/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 3.4,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    2.8,
+    3.0,
+    3.2,
+    3.4
+  ],
+  "inspection": {
+    "summary": "This sequence features a large, colorful geometric plane that undergoes a distinct 3D/perspective rotation and translation from 0 to about 3.2s, culminating in an abrupt hard cut to a new composited UI/dialogue state at 3.4s. Overlay UI and text elements fade in partway through the motion and persist until the end cut.",
+    "time_range": "0s - 3.4s",
+    "dominant_motion": {
+      "motion_type": "3D perspective move combined with planar translation",
+      "direction": "Horizontal left-to-right (plane rotates and shifts rightward with increasing tilt), then hard cut at end",
+      "speed_curve": "Somewhat steady, slight slow down as the rotation completes before the cut",
+      "perspective_or_transform": "Y-axis rotation (perspective skew), planar translation to the right",
+      "confidence": 0.95
+    },
+    "segments": [
+      {
+        "time_window": "0.0s - 2.8s",
+        "visual_state": "Colorful geometric pattern visible, subtle perspective transformation",
+        "motion": "The colored plane rotates on the Y-axis and shifts to the right, giving a 3D card turn effect. No overlays besides watermark.",
+        "overlays": [
+          "Watermark: Top-left"
+        ],
+        "recreate_notes": "Keyframe a 3D Y-axis rotation and rightward planar translation. Start with watermark/logotype static overlay.",
+        "confidence": 0.96
+      },
+      {
+        "time_window": "2.8s - 3.2s",
+        "visual_state": "Plane is nearly edge-on, overlays appear (clock, date, track info at bottom)",
+        "motion": "Rotation finishes, overlays animate/fade-in atop the static geometric plane.",
+        "overlays": [
+          "Watermark: Top-left",
+          "Clock and date (top)",
+          "Music info bar (bottom)"
+        ],
+        "recreate_notes": "Add opacity or Y-position fade-in for overlays, sync with turning completion.",
+        "confidence": 0.93
+      },
+      {
+        "time_window": "3.2s - 3.4s",
+        "visual_state": "Abrupt transition to new dark modal UI with the geometric plane as a blurred/faded background element",
+        "motion": "Hard cut; overlays replaced by modal elements.",
+        "overlays": [
+          "Modal/card overlay",
+          "Dimmed background"
+        ],
+        "recreate_notes": "Immediate cut to new state, overlay modal with reduced opacity background pattern.",
+        "confidence": 0.95
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "720:1280 portrait",
+      "source_layer": "Wide colorful geometric graphic (main plane)",
+      "start_transform": "Centered, slight Y-axis rotation (perspective skew, left edge closer to camera), full size",
+      "end_transform": "Plane rotated more fully on Y-axis, shifted rightward, nearly out of view or edge-on",
+      "recommended_duration": 3.2,
+      "easing": "Cubic in-out (for natural swing, slight anticipation)",
+      "overlay_layers": [
+        "Top-left watermark",
+        "Top clock/date (fade in)",
+        "Bottom music info bar (fade in)",
+        "Modal/card overlay (after hard cut at 3.4s)"
+      ]
+    },
+    "implementation_plan": [
+      "Import background pattern as a 2D or 3D layer in timeline editor.",
+      "Animate 3D Y-axis rotation from slightly left-facing to nearly edge-on while simultaneously translating right.",
+      "Keep overlay watermark static from frame 0.",
+      "At ~2.8s, fade in or slide in top and bottom overlay text/UI layers.",
+      "At 3.4s, hard cut to new composition: dimmed/blurred geometric pattern as a background, modal UI/card overlay on top."
+    ],
+    "limitations": [
+      "Exact values for degrees of rotation, translation distance, and overlay timing may require visual fine-tuning.",
+      "Assumed 3D/perspective effect based on visual cues, as source footage is unavailable for axis confirmation.",
+      "Overlay entry timing slightly ambiguous; allows for slight manual adjustment."
+    ]
+  }
+}

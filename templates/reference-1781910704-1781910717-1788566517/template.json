@@ -1,0 +1,983 @@
+{
+  "template_id": "reference-1781910704-1781910717-1788566517",
+  "version": 1,
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788566517/reference-1781910704-1781910717.mp4",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280"
+  },
+  "timeline": {
+    "duration": 11.966667,
+    "fps": 30
+  },
+  "assets": {
+    "library_components": [
+      "perspective_gallery_intro",
+      "text_fade_slide_up"
+    ],
+    "audio": "audio/reference_audio.m4a",
+    "reports": {
+      "inspection": "reports/inspection.json",
+      "motion_opening": "reports/motion_opening.json"
+    },
+    "recipes": {
+      "opening_gallery_slide": "recipes/opening_gallery_slide.json"
+    },
+    "color_profile": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/color_profiles/reference-1781910704-1781910717-1788566517.json"
+  },
+  "slots": [
+    {
+      "id": "opening_gallery_slide",
+      "type": "video",
+      "start": 0.0,
+      "end": 3.4,
+      "replaceable": true,
+      "expected_content": "A lock-screen-style overlay appears, showing clock, date, notification, and music info on top of the test pattern.",
+      "fit": "cover"
+    },
+    {
+      "id": "scene_02",
+      "type": "video",
+      "start": 3.4,
+      "end": 3.93,
+      "replaceable": true,
+      "expected_content": "video segment",
+      "fit": "cover"
+    },
+    {
+      "id": "scene_03",
+      "type": "video",
+      "start": 3.93,
+      "end": 6.53,
+      "replaceable": true,
+      "expected_content": "video segment",
+      "fit": "cover"
+    },
+    {
+      "id": "scene_04",
+      "type": "video",
+      "start": 6.53,
+      "end": 6.63,
+      "replaceable": true,
+      "expected_content": "Text overlays appear at the top left and right ('Baby', 'You'), plus background shifts from colored/black to light grey.",
+      "fit": "cover"
+    },
+    {
+      "id": "scene_05",
+      "type": "video",
+      "start": 6.63,
+      "end": 8.03,
+      "replaceable": true,
+      "expected_content": "Text overlays appear at the top left and right ('Baby', 'You'), plus background shifts from colored/black to light grey.",
+      "fit": "cover"
+    },
+    {
+      "id": "scene_06",
+      "type": "video",
+      "start": 8.03,
+      "end": 9.4,
+      "replaceable": true,
+      "expected_content": "video segment",
+      "fit": "cover"
+    },
+    {
+      "id": "scene_07",
+      "type": "video",
+      "start": 9.4,
+      "end": 9.43,
+      "replaceable": true,
+      "expected_content": "video segment",
+      "fit": "cover"
+    },
+    {
+      "id": "scene_08",
+      "type": "video",
+      "start": 9.43,
+      "end": 11.97,
+      "replaceable": true,
+      "expected_content": "video segment",
+      "fit": "cover"
+    }
+  ],
+  "required_assets": [
+    {
+      "id": "replacement_for_opening_gallery_slide",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "opening_gallery_slide",
+      "required": true,
+      "can_ai_generate": true,
+      "notes": "A lock-screen-style overlay appears, showing clock, date, notification, and music info on top of the test pattern."
+    },
+    {
+      "id": "replacement_for_scene_02",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "scene_02",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "video segment"
+    },
+    {
+      "id": "replacement_for_scene_03",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "scene_03",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "video segment"
+    },
+    {
+      "id": "replacement_for_scene_04",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "scene_04",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Text overlays appear at the top left and right ('Baby', 'You'), plus background shifts from colored/black to light grey."
+    },
+    {
+      "id": "replacement_for_scene_05",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "scene_05",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Text overlays appear at the top left and right ('Baby', 'You'), plus background shifts from colored/black to light grey."
+    },
+    {
+      "id": "replacement_for_scene_06",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "scene_06",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "video segment"
+    },
+    {
+      "id": "replacement_for_scene_07",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "scene_07",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "video segment"
+    },
+    {
+      "id": "replacement_for_scene_08",
+      "kind": "video",
+      "source": "replacement_manifest",
+      "slot_id": "scene_08",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "video segment"
+    },
+    {
+      "id": "perspective_gallery_intro",
+      "kind": "effect_component",
+      "source": "builtin",
+      "required": true,
+      "can_ai_generate": false,
+      "notes": "Built-in component for the opening gallery perspective motion."
+    }
+  ],
+  "text_layers": [
+    {
+      "id": "ocr_import_01",
+      "text": "Beg",
+      "start": 1.63,
+      "end": 2.16,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 31,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.087,
+            "matched_font_size": 48
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.059,
+            "matched_font_size": 48
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-1.71-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.087
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 486,
+          "y": 644
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 64.01
+      }
+    },
+    {
+      "id": "ocr_import_02",
+      "text": "35705",
+      "start": 2.92,
+      "end": 3.45,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 22,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.878,
+            "match_method": "crop_similarity",
+            "score": 0.878,
+            "matched_font_size": 28
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.782,
+            "match_method": "crop_similarity",
+            "score": 0.782,
+            "matched_font_size": 28
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.714,
+            "match_method": "crop_similarity",
+            "score": 0.714,
+            "matched_font_size": 28
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-3.00-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.878
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 90,
+          "y": 91
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 96.48
+      }
+    },
+    {
+      "id": "ocr_import_03",
+      "text": "Kendrick Lamar & SZA",
+      "start": 2.92,
+      "end": 3.45,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 20,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.081,
+            "matched_font_size": 30
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-3.00-03.png",
+          "match_method": "crop_similarity",
+          "score": 0.081
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 141,
+          "y": 1119
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 85.55
+      }
+    },
+    {
+      "id": "ocr_import_04",
+      "text": "luther",
+      "start": 2.92,
+      "end": 3.45,
+      "target_slot": "opening_gallery_slide",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 26,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.159,
+            "matched_font_size": 41
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.037,
+            "matched_font_size": 41
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-3.00-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.159
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 141,
+          "y": 1081
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 96.48
+      }
+    },
+    {
+      "id": "ocr_import_05",
+      "text": "Baby",
+      "start": 7.92,
+      "end": 8.45,
+      "target_slot": "scene_05",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 59,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.224,
+            "match_method": "crop_similarity",
+            "score": 0.224,
+            "matched_font_size": 72
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.051,
+            "matched_font_size": 82
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.017,
+            "matched_font_size": 72
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-8.00-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.224
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 99,
+          "y": 120
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 96.83
+      }
+    },
+    {
+      "id": "ocr_import_06",
+      "text": "You",
+      "start": 7.92,
+      "end": 8.45,
+      "target_slot": "scene_05",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 47,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.085,
+            "matched_font_size": 68
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-8.00-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.085
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 501,
+          "y": 188
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 96.5
+      }
+    },
+    {
+      "id": "ocr_import_07",
+      "text": "When I'm",
+      "start": 9.32,
+      "end": 9.85,
+      "target_slot": "scene_06",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 47,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.119,
+            "matched_font_size": 60
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-9.40-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.119
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 93,
+          "y": 132
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 82.74
+      }
+    },
+    {
+      "id": "ocr_import_08",
+      "text": "ell",
+      "start": 9.35,
+      "end": 9.88,
+      "target_slot": "scene_06",
+      "replaceable": true,
+      "enabled": true,
+      "effect_ref": "text_fade_slide_up",
+      "style": {
+        "font_size": 18,
+        "font_family": "condensed_impact_title",
+        "font_candidates": [
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/reference-1781910704-1781910717-1788566517/text-9.43-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.0
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 562,
+          "y": 913
+        },
+        "shadow": true
+      },
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "source": {
+        "type": "ocr",
+        "report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566517-text.json",
+        "confidence": 58.53
+      }
+    }
+  ],
+  "material_layers": [],
+  "audio_layers": [
+    {
+      "id": "reference_audio",
+      "type": "music_or_original_audio",
+      "source": "audio/reference_audio.m4a",
+      "start": 0.0,
+      "end": 11.97,
+      "replaceable": false
+    }
+  ],
+  "audio_events": [],
+  "timeline_events": [
+    {
+      "type": "text_appear",
+      "at": 1.63,
+      "layer_id": "ocr_import_01",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 2.92,
+      "layer_id": "ocr_import_02",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 2.92,
+      "layer_id": "ocr_import_03",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 2.92,
+      "layer_id": "ocr_import_04",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 3.4,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "hard_cut",
+      "at": 3.93,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "hard_cut",
+      "at": 6.53,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "hard_cut",
+      "at": 6.63,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 7.92,
+      "layer_id": "ocr_import_05",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 7.92,
+      "layer_id": "ocr_import_06",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 8.03,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "text_appear",
+      "at": 9.32,
+      "layer_id": "ocr_import_07",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "text_appear",
+      "at": 9.35,
+      "layer_id": "ocr_import_08",
+      "animation": {
+        "type": "fade_slide_up",
+        "duration": 0.42,
+        "distance": 56
+      },
+      "effect_ref": "text_fade_slide_up"
+    },
+    {
+      "type": "hard_cut",
+      "at": 9.4,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    },
+    {
+      "type": "hard_cut",
+      "at": 9.43,
+      "snapped_to_audio_peak": null,
+      "audio_strength": null
+    }
+  ],
+  "effects": [
+    {
+      "id": "opening_3d_gallery_slide",
+      "type": "perspective_slide",
+      "target_slot": "opening_gallery_slide",
+      "start": 0.0,
+      "end": 3.4,
+      "recipe": "recipes/opening_gallery_slide.json",
+      "params": {
+        "kind": "3D/perspective transform (rotation and some translation)",
+        "direction": "Y-axis rotation (right side receding backward, then perspective shifts leftward, then vertical correction), minor translation",
+        "easing": "easeInOut (acceleration/deceleration at ends)",
+        "start_transform": {},
+        "end_transform": {},
+        "raw_start_transform": "Y-rotation ~20° right, minor Z translation, center anchor",
+        "raw_end_transform": "Y-rotation ~-20° left, no Z translation, ending with front plane nearly parallel"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "at": 3.4,
+      "type": "hard_cut",
+      "confidence": 0.98,
+      "direction": "none",
+      "duration": 0.04
+    },
+    {
+      "at": 3.93,
+      "type": "hard_cut",
+      "confidence": 0.97,
+      "direction": "none",
+      "duration": 0.04
+    },
+    {
+      "at": 6.53,
+      "type": "hard_cut",
+      "confidence": 0.97,
+      "direction": "none",
+      "duration": 0.04
+    },
+    {
+      "at": 6.63,
+      "type": "hard_cut",
+      "confidence": 0.98,
+      "direction": "none",
+      "duration": 0.04
+    },
+    {
+      "at": 8.03,
+      "type": "hard_cut",
+      "confidence": 0.98,
+      "direction": "none",
+      "duration": 0.04
+    },
+    {
+      "at": 9.4,
+      "type": "hard_cut",
+      "confidence": 0.98,
+      "direction": "none",
+      "duration": 0.04
+    },
+    {
+      "at": 9.43,
+      "type": "hard_cut",
+      "confidence": 0.98,
+      "direction": "none",
+      "duration": 0.04
+    }
+  ],
+  "beat_grid": {
+    "bpm": 117.45,
+    "confidence": 0.5,
+    "reliable": true,
+    "cuts_synced": [
+      {
+        "at": 3.4,
+        "beat_synced": false,
+        "original_at": 3.4
+      },
+      {
+        "at": 3.93,
+        "beat_synced": false,
+        "original_at": 3.93
+      },
+      {
+        "at": 6.53,
+        "beat_synced": false,
+        "original_at": 6.53
+      },
+      {
+        "at": 6.63,
+        "beat_synced": false,
+        "original_at": 6.63
+      },
+      {
+        "at": 8.03,
+        "beat_synced": true,
+        "original_at": 8.0
+      },
+      {
+        "at": 9.4,
+        "beat_synced": false,
+        "original_at": 9.4
+      },
+      {
+        "at": 9.43,
+        "beat_synced": false,
+        "original_at": 9.43
+      }
+    ]
+  },
+  "source_analysis": {
+    "inspection_summary": "The reference video opens with a dynamic, angled sliding panel effect on a test-pattern background, overlaid with persistent top-left watermark text. There are several overlays and transitions throughout, including text overlays and image popups, which sometimes appear suddenly and sometimes with possible fades or cuts. Some transitions between visual states are abrupt (hard cuts), coinciding with detected scene cuts, while others are ambiguous due to limited sampled frames.",
+    "motion_summary": "The video segment primarily features a planar 3D transform (perspective rotation) on a single colorful vertical-bar layer, accompanied by sequential UI/text overlays appearing and then a hard-cut or fade-to a new static card in the final frame. Most motion is on the background layer, with UI/text overlays static in screen space. The movement starts and ends smoothly with a non-linear (ease-in/out) speed curve. There’s a clear change in perspective rather than a flat slide or zoom."
+  }
+}

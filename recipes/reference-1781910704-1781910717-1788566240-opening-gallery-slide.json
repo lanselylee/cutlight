@@ -1,0 +1,82 @@
+{
+  "name": "reference-1781910704-1781910717-1788566240-opening-gallery-slide",
+  "type": "opening_effect",
+  "version": 1,
+  "source_report": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/reports/reference-1781910704-1781910717-1788566240-opening-motion.json",
+  "summary": "This sequence features a large, colorful geometric plane that undergoes a distinct 3D/perspective rotation and translation from 0 to about 3.2s, culminating in an abrupt hard cut to a new composited UI/dialogue state at 3.4s. Overlay UI and text elements fade in partway through the motion and persist until the end cut.",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "aspect": "720:1280"
+  },
+  "duration": 3.2,
+  "timeline": [
+    {
+      "id": "photo_grid_scene",
+      "type": "photo_grid_3d",
+      "start": 0.0,
+      "end": 3.2,
+      "motion": {
+        "kind": "3D perspective move combined with planar translation",
+        "direction": "Horizontal left-to-right (plane rotates and shifts rightward with increasing tilt), then hard cut at end",
+        "easing": "Cubic in-out (for natural swing, slight anticipation)",
+        "start_transform": {
+          "perspective": true
+        },
+        "end_transform": {},
+        "raw_start_transform": "Centered, slight Y-axis rotation (perspective skew, left edge closer to camera), full size",
+        "raw_end_transform": "Plane rotated more fully on Y-axis, shifted rightward, nearly out of view or edge-on"
+      },
+      "layers": [
+        {
+          "id": "photo_grid",
+          "type": "generated_grid",
+          "rows": 5,
+          "columns": 4,
+          "gap": 14
+        },
+        {
+          "id": "grid_ui",
+          "type": "ui_overlay",
+          "items": [
+            "Bottom music info bar (fade in)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock_screen_scene",
+      "type": "lock_screen_overlay",
+      "start": 3.2,
+      "end": 3.4,
+      "transition": "hard_cut",
+      "layers": [
+        {
+          "id": "lock_background",
+          "type": "image_or_video_background",
+          "motion": "subtle_scale_or_position_shift"
+        },
+        {
+          "id": "lock_ui",
+          "type": "ui_overlay",
+          "items": [
+            "Top clock/date (fade in)",
+            "Bottom music info bar (fade in)"
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_plan": [
+    "Import background pattern as a 2D or 3D layer in timeline editor.",
+    "Animate 3D Y-axis rotation from slightly left-facing to nearly edge-on while simultaneously translating right.",
+    "Keep overlay watermark static from frame 0.",
+    "At ~2.8s, fade in or slide in top and bottom overlay text/UI layers.",
+    "At 3.4s, hard cut to new composition: dimmed/blurred geometric pattern as a background, modal UI/card overlay on top."
+  ],
+  "limitations": [
+    "Exact values for degrees of rotation, translation distance, and overlay timing may require visual fine-tuning.",
+    "Assumed 3D/perspective effect based on visual cues, as source footage is unavailable for axis confirmation.",
+    "Overlay entry timing slightly ambiguous; allows for slight manual adjustment."
+  ]
+}

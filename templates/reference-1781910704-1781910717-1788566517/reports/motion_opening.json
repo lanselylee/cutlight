@@ -1,0 +1,124 @@
+{
+  "name": "reference-1781910704-1781910717-1788566517-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788566517/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 3.4,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    2.8,
+    3.0,
+    3.2,
+    3.4
+  ],
+  "inspection": {
+    "summary": "The video segment primarily features a planar 3D transform (perspective rotation) on a single colorful vertical-bar layer, accompanied by sequential UI/text overlays appearing and then a hard-cut or fade-to a new static card in the final frame. Most motion is on the background layer, with UI/text overlays static in screen space. The movement starts and ends smoothly with a non-linear (ease-in/out) speed curve. There’s a clear change in perspective rather than a flat slide or zoom.",
+    "time_range": "0s–3.4s",
+    "dominant_motion": {
+      "motion_type": "3D/perspective transform (rotation and some translation)",
+      "direction": "Y-axis rotation (right side receding backward, then perspective shifts leftward, then vertical correction), minor translation",
+      "speed_curve": "Eased (acceleration and deceleration at start and end)",
+      "perspective_or_transform": "Perspective 3D tilt with planar layer, accompanied by overlays fading in/out",
+      "confidence": 0.9
+    },
+    "segments": [
+      {
+        "time_window": "0s–1.8s",
+        "visual_state": "Single vibrantly colored vertical bar test-pattern fills most of the screen. Appears to be a phone lock screen simulation, with no major text/UI overlays except top-left watermark.",
+        "motion": "Layer rotates on Y axis, creating a perspective foreshortening effect; the left edge moves closer to the front, the right edge recedes, pivots leftwards as time progresses.",
+        "overlays": [
+          "Top-left watermark (static in screen space—likely composited)"
+        ],
+        "recreate_notes": "Parent the main pattern to a 3D layer; animate Y rotation from ~20° right tilt to more left tilt; maintain overlay separately in 2D space.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "1.8s–2.8s",
+        "visual_state": "Perspective effect is accentuated; pattern becomes more angled. UI overlays (clock, date) begin appearing near the top/center in white.",
+        "motion": "Continued Y-axis rotation; overlays fade or slide in (alpha increase or simple slide). Motion slows near end of this segment.",
+        "overlays": [
+          "Top-left watermark",
+          "Top/center clock and date overlay appear"
+        ],
+        "recreate_notes": "Continue 3D Y-rotational transform; keyframe clock/date alpha from 0 to 1 with light position shift.",
+        "confidence": 0.88
+      },
+      {
+        "time_window": "2.8s–3.2s",
+        "visual_state": "Phone lock screen now in most-foreshortened state, overlays fully on, lower music info bar appears at bottom.",
+        "motion": "3D rotation ends; overlays now static. Music info bar animates in quickly at the bottom.",
+        "overlays": [
+          "Top-left watermark",
+          "Top/center clock/date",
+          "Bottom music info bar"
+        ],
+        "recreate_notes": "Pause 3D rotation, animate bottom info bar overlay’s alpha/position.",
+        "confidence": 0.85
+      },
+      {
+        "time_window": "3.2s–3.4s",
+        "visual_state": "Background instantly changes to a dark themed card, with only very faint traces of the prior pattern. All overlays gone or replaced.",
+        "motion": "Hard cut or fast crossfade to new static card image.",
+        "overlays": [
+          "None strongly visible, card UI elements only"
+        ],
+        "recreate_notes": "Use hard cut or ~0.1s fade to replace layers with new static card group.",
+        "confidence": 0.9
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "9:16 vertical (720x1280)",
+      "source_layer": "Planar colorful test-pattern (simulated phone lock screen)",
+      "start_transform": "Y-rotation ~20° right, minor Z translation, center anchor",
+      "end_transform": "Y-rotation ~-20° left, no Z translation, ending with front plane nearly parallel",
+      "recommended_duration": 3.4,
+      "easing": "easeInOut (acceleration/deceleration at ends)",
+      "overlay_layers": [
+        "Static top-left watermark (screen space)",
+        "Animated top/center clock/date (fade/slide on ~2.5s)",
+        "Music info bar overlay (bottom, fade/slide in near 3.0s)",
+        "Final card overlay (hard cut at 3.4s)"
+      ]
+    },
+    "implementation_plan": [
+      "Create or import the main vertical stripe pattern as a 3D-capable layer.",
+      "Set up a Y-axis rotation animation from right-tilted to left-tilted, with non-linear speed curve (easeInOut).",
+      "Keep watermark overlayed in 2D screen space (composited above; no movement).",
+      "At approximately 2.8s, fade/slide in the top clock/date overlay, timed to settle before 3s.",
+      "Shortly after, animate on the lower music info overlay (fade in or vertical slide).",
+      "At 3.4s, cut or fast-fade to a new group: dark card overlay, all previous overlays removed or fully faded.",
+      "Optional: use motion blur to enhance perspective movement realism."
+    ],
+    "limitations": [
+      "Exact tilt angles and timing of overlays’ appearance are estimated from visual clues—review with source if replicating precisely.",
+      "Unclear if overlays animate by fade or slide; fade is likely, but may combine with slight movement.",
+      "Background test pattern details (diagonal artifacts, etc.) should be visually matched if authenticity is required.",
+      "UI overlays are screen-space; linking to 3D plane would violate the visual effect.",
+      "Audio events, if any, are not analyzed here."
+    ]
+  }
+}

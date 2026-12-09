@@ -1,0 +1,111 @@
+{
+  "name": "reference-1781910704-1781910717-1788490736-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788490736/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 11.966667,
+    "width": 720,
+    "height": 1280,
+    "aspect_ratio": "720:1280",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 3.4,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    2.8,
+    3.0,
+    3.2,
+    3.4
+  ],
+  "inspection": {
+    "summary": "The sequence shows a large, colorful geometric shape (possibly a test pattern) undergoing a smooth 3D perspective rotation/slide along with a slight positional translation. Overlays (UI/text) fade in toward the end. The motion resembles either a horizontal or slight diagonal 3D 'page turn' or card rotation that transitions into a fullscreen UI state.",
+    "time_range": "0s to 3.4s",
+    "dominant_motion": {
+      "motion_type": "3D perspective slide/rotation",
+      "direction": "left-to-right (with diagonal/perspective lean)",
+      "speed_curve": "mostly linear but slightly easing into the end (slows down before transition)",
+      "perspective_or_transform": "perspective Y rotation and mild translation",
+      "confidence": 0.95
+    },
+    "segments": [
+      {
+        "time_window": "0s - 2.8s",
+        "visual_state": "Large colorful card fills the frame, visibly angled as if on a 3D plane. Gradual horizontal rotation with some stretch/skew suggesting perspective.",
+        "motion": "Smooth 3D rotation along Y axis, with card moving left to right and gradually shifting its apparent angle.",
+        "overlays": [
+          "Top left text (white; UI watermark)"
+        ],
+        "recreate_notes": "Animate a full-frame layer with Y rotation and a small translation rightward. Keep overlays static.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "2.8s - 3.0s",
+        "visual_state": "Card is nearing the right edge, overlays (time, date, music track) start to appear fading in over top.",
+        "motion": "3D rotation slows; overlays appear with a brief fade-in.",
+        "overlays": [
+          "Top left text",
+          "Top center clock/date",
+          "Bottom music info"
+        ],
+        "recreate_notes": "Continue 3D card motion but animate opacity for overlays from 0 to 1.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "3.0s - 3.4s",
+        "visual_state": "UI overlays are fully visible; main card is about to transition out. Final frame is a near-instant hard cut to a dark/blurred UI element.",
+        "motion": "Card completes exit (could be snap or dissolve); overlays hold. Last image is a hard cut.",
+        "overlays": [
+          "All overlays at full opacity"
+        ],
+        "recreate_notes": "Finish card animation, then hard cut to next UI element.",
+        "confidence": 0.9
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "720:1280",
+      "source_layer": "large card/colorful pattern, full frame",
+      "start_transform": "Y rotation ~-20deg, centered",
+      "end_transform": "Y rotation ~+20deg, translated to right, possibly out of frame",
+      "recommended_duration": 3.4,
+      "easing": "easeOutQuad or linear-to-easeOut near end",
+      "overlay_layers": [
+        "static top left watermark",
+        "fade-in clock/date (top center)",
+        "fade-in music info (bottom, black bar)"
+      ]
+    },
+    "implementation_plan": [
+      "Prepare 'card' as a full-frame layer; position with 3D transform capabilities.",
+      "Set animation keyframes: start with Y rotation (angled to viewer's left), animate to opposite angle with slight translation right.",
+      "Overlay static watermark (top left) at all times.",
+      "At ~2.8s, animate clock/date and music info overlays to fade in to full opacity (0.2–0.4s fade).",
+      "As card finishes exit, either rapidly fade it out, move it off-frame, or cut to next scene (final frame: new UI overlay).",
+      "Ensure all overlay layers are above the main card, and remain static except for opacity."
+    ],
+    "limitations": [
+      "Exact degree of 3D rotation is estimated; fine-tuning required for close match.",
+      "UI overlays/font/placement inferred from visuals; should be matched as closely as possible.",
+      "Transition to final frame (hard cut/dissolve) timing may require minor adjustment if source video uses an effect.",
+      "Speed/ease curves inferred by frame sequence, but may need adjustment for timing feel and smoothness.",
+      "No content audio analysis performed; recommendations are motion/visual only."
+    ]
+  }
+}

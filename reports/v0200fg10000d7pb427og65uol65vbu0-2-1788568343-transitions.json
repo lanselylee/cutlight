@@ -1,0 +1,114 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-2-1788568343",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-2-1788568343/v0200fg10000d7pb427og65uol65vbu0-2.MOV",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "cuts": [
+    1.6,
+    2.73,
+    5.7,
+    6.6,
+    8.4,
+    9.17,
+    10.47,
+    11.23,
+    12.3,
+    14.03,
+    15.43,
+    16.77,
+    18.17
+  ],
+  "transitions": [
+    {
+      "at": 1.6,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 2.73,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 5.7,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 6.6,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 8.4,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 9.17,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 10.47,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 11.23,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 12.3,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 14.03,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 15.43,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 16.77,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 18.17,
+      "type": "hard_cut",
+      "confidence": 0.72,
+      "direction": "none",
+      "duration_estimate": 0.04
+    }
+  ]
+}

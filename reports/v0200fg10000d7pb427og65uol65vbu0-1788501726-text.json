@@ -1,0 +1,4713 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788501726",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788501726/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "engine": {
+    "name": "tesseract",
+    "available": true,
+    "path": "/opt/homebrew/bin/tesseract",
+    "lang": "eng+chi_sim",
+    "min_confidence": 45.0
+  },
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.6,
+    1.8,
+    2.3,
+    2.73,
+    3.0,
+    5.7,
+    9.17,
+    12.3,
+    16.77,
+    21.07,
+    27.77,
+    32.17,
+    36.87,
+    44.0,
+    48.39,
+    54.93,
+    58.07
+  ],
+  "frames": [
+    {
+      "timestamp": 0,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-01-0.00.png",
+      "detections": [
+        {
+          "text": "一 一",
+          "confidence": 73.97,
+          "bbox": {
+            "x": 630,
+            "y": 48,
+            "width": 123,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-0.00-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.92,
+                "match_method": "crop_similarity",
+                "score": 0.968,
+                "matched_font_size": 16
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.902,
+                "match_method": "crop_similarity",
+                "score": 0.902,
+                "matched_font_size": 16
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.8,
+                "match_method": "crop_similarity",
+                "score": 0.8,
+                "matched_font_size": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 0.35,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-02-0.35.png",
+      "detections": []
+    },
+    {
+      "timestamp": 0.7,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-03-0.70.png",
+      "detections": [
+        {
+          "text": "March",
+          "confidence": 95.81,
+          "bbox": {
+            "x": 72,
+            "y": 258,
+            "width": 56,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-0.70-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.379,
+                "match_method": "crop_similarity",
+                "score": 0.379,
+                "matched_font_size": 30
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.251,
+                "match_method": "crop_similarity",
+                "score": 0.251,
+                "matched_font_size": 30
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.183,
+                "matched_font_size": 30
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 1.05,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-04-1.05.png",
+      "detections": []
+    },
+    {
+      "timestamp": 1.4,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-05-1.40.png",
+      "detections": []
+    },
+    {
+      "timestamp": 1.6,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-06-1.60.png",
+      "detections": [
+        {
+          "text": "dws",
+          "confidence": 54.14,
+          "bbox": {
+            "x": 17,
+            "y": 15,
+            "width": 101,
+            "height": 42
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.729,
+                "match_method": "crop_similarity",
+                "score": 0.729,
+                "matched_font_size": 51
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.703,
+                "match_method": "crop_similarity",
+                "score": 0.703,
+                "matched_font_size": 37
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.7,
+                "match_method": "crop_similarity",
+                "score": 0.7,
+                "matched_font_size": 51
+              }
+            ]
+          }
+        },
+        {
+          "text": "209177812",
+          "confidence": 96.37,
+          "bbox": {
+            "x": 84,
+            "y": 71,
+            "width": 93,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.805,
+                "match_method": "crop_similarity",
+                "score": 0.805,
+                "matched_font_size": 19
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.726,
+                "match_method": "crop_similarity",
+                "score": 0.726,
+                "matched_font_size": 22
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.719,
+                "match_method": "crop_similarity",
+                "score": 0.719,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        },
+        {
+          "text": "March",
+          "confidence": 96.15,
+          "bbox": {
+            "x": 72,
+            "y": 259,
+            "width": 56,
+            "height": 16
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.792,
+                "match_method": "crop_similarity",
+                "score": 0.792,
+                "matched_font_size": 21
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.791,
+                "match_method": "crop_similarity",
+                "score": 0.791,
+                "matched_font_size": 17
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.755,
+                "match_method": "crop_similarity",
+                "score": 0.755,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        },
+        {
+          "text": "tour",
+          "confidence": 96.78,
+          "bbox": {
+            "x": 853,
+            "y": 262,
+            "width": 39,
+            "height": 13
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-04.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.871,
+                "match_method": "crop_similarity",
+                "score": 0.871,
+                "matched_font_size": 21
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.782,
+                "match_method": "crop_similarity",
+                "score": 0.782,
+                "matched_font_size": 24
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 1.8,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-07-1.80.png",
+      "detections": [
+        {
+          "text": "209177812",
+          "confidence": 95.29,
+          "bbox": {
+            "x": 84,
+            "y": 71,
+            "width": 93,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.80-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.807,
+                "match_method": "crop_similarity",
+                "score": 0.807,
+                "matched_font_size": 19
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.729,
+                "match_method": "crop_similarity",
+                "score": 0.729,
+                "matched_font_size": 22
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.722,
+                "match_method": "crop_similarity",
+                "score": 0.722,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        },
+        {
+          "text": "March",
+          "confidence": 84.87,
+          "bbox": {
+            "x": 72,
+            "y": 259,
+            "width": 56,
+            "height": 16
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.80-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.808,
+                "match_method": "crop_similarity",
+                "score": 0.808,
+                "matched_font_size": 21
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.78,
+                "match_method": "crop_similarity",
+                "score": 0.78,
+                "matched_font_size": 17
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.771,
+                "match_method": "crop_similarity",
+                "score": 0.771,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        },
+        {
+          "text": "tour",
+          "confidence": 91.72,
+          "bbox": {
+            "x": 853,
+            "y": 262,
+            "width": 39,
+            "height": 13
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.80-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.871,
+                "match_method": "crop_similarity",
+                "score": 0.871,
+                "matched_font_size": 21
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.78,
+                "match_method": "crop_similarity",
+                "score": 0.78,
+                "matched_font_size": 24
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 2.3,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-08-2.30.png",
+      "detections": [
+        {
+          "text": "#85: 209177812",
+          "confidence": 81.72,
+          "bbox": {
+            "x": 14,
+            "y": 69,
+            "width": 163,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.715,
+                "match_method": "crop_similarity",
+                "score": 0.715,
+                "matched_font_size": 22
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.708,
+                "match_method": "crop_similarity",
+                "score": 0.708,
+                "matched_font_size": 19
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.697,
+                "match_method": "crop_similarity",
+                "score": 0.697,
+                "matched_font_size": 22
+              }
+            ]
+          }
+        },
+        {
+          "text": "March",
+          "confidence": 96.45,
+          "bbox": {
+            "x": 72,
+            "y": 259,
+            "width": 56,
+            "height": 16
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.818,
+                "match_method": "crop_similarity",
+                "score": 0.818,
+                "matched_font_size": 21
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 17
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.757,
+                "match_method": "crop_similarity",
+                "score": 0.757,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        },
+        {
+          "text": "tour",
+          "confidence": 96.72,
+          "bbox": {
+            "x": 853,
+            "y": 262,
+            "width": 39,
+            "height": 13
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.872,
+                "match_method": "crop_similarity",
+                "score": 0.872,
+                "matched_font_size": 21
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.784,
+                "match_method": "crop_similarity",
+                "score": 0.784,
+                "matched_font_size": 24
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 15
+              }
+            ]
+          }
+        },
+        {
+          "text": "vid",
+          "confidence": 58.53,
+          "bbox": {
+            "x": 588,
+            "y": 374,
+            "width": 42,
+            "height": 30
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-04.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.816,
+                "match_method": "crop_similarity",
+                "score": 0.816,
+                "matched_font_size": 28
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 28
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.669,
+                "match_method": "crop_similarity",
+                "score": 0.669,
+                "matched_font_size": 28
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 2.73,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-09-2.73.png",
+      "detections": [
+        {
+          "text": "小 羊 炖",
+          "confidence": 85.04,
+          "bbox": {
+            "x": 41,
+            "y": 98,
+            "width": 57,
+            "height": 33
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.52,
+                "match_method": "crop_similarity",
+                "score": 0.52,
+                "matched_font_size": 47
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.501,
+                "match_method": "crop_similarity",
+                "score": 0.501,
+                "matched_font_size": 30
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.448,
+                "match_method": "crop_similarity",
+                "score": 0.448,
+                "matched_font_size": 47
+              }
+            ]
+          }
+        },
+        {
+          "text": "Xiamen",
+          "confidence": 45.99,
+          "bbox": {
+            "x": 412,
+            "y": 248,
+            "width": 141,
+            "height": 51
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.782,
+                "match_method": "crop_similarity",
+                "score": 0.782,
+                "matched_font_size": 43
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.764,
+                "match_method": "crop_similarity",
+                "score": 0.764,
+                "matched_font_size": 43
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.607,
+                "match_method": "crop_similarity",
+                "score": 0.607,
+                "matched_font_size": 43
+              }
+            ]
+          }
+        },
+        {
+          "text": "tour",
+          "confidence": 96.68,
+          "bbox": {
+            "x": 852,
+            "y": 261,
+            "width": 41,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.895,
+                "match_method": "crop_similarity",
+                "score": 0.895,
+                "matched_font_size": 20
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.812,
+                "match_method": "crop_similarity",
+                "score": 0.812,
+                "matched_font_size": 20
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.802,
+                "match_method": "crop_similarity",
+                "score": 0.802,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 3.0,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-10-3.00.png",
+      "detections": [
+        {
+          "text": "tour",
+          "confidence": 96.84,
+          "bbox": {
+            "x": 852,
+            "y": 261,
+            "width": 41,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-3.00-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.896,
+                "match_method": "crop_similarity",
+                "score": 0.896,
+                "matched_font_size": 20
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.813,
+                "match_method": "crop_similarity",
+                "score": 0.813,
+                "matched_font_size": 20
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.801,
+                "match_method": "crop_similarity",
+                "score": 0.801,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 5.7,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-11-5.70.png",
+      "detections": [
+        {
+          "text": "AHS",
+          "confidence": 61.96,
+          "bbox": {
+            "x": 888,
+            "y": 426,
+            "width": 56,
+            "height": 25
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.589,
+                "match_method": "crop_similarity",
+                "score": 0.589,
+                "matched_font_size": 38
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.542,
+                "match_method": "crop_similarity",
+                "score": 0.542,
+                "matched_font_size": 24
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.534,
+                "match_method": "crop_similarity",
+                "score": 0.534,
+                "matched_font_size": 29
+              }
+            ]
+          }
+        },
+        {
+          "text": "209177812",
+          "confidence": 77.19,
+          "bbox": {
+            "x": 852,
+            "y": 473,
+            "width": 93,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.426,
+                "match_method": "crop_similarity",
+                "score": 0.426,
+                "matched_font_size": 25
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.425,
+                "match_method": "crop_similarity",
+                "score": 0.425,
+                "matched_font_size": 22
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.416,
+                "match_method": "crop_similarity",
+                "score": 0.416,
+                "matched_font_size": 25
+              }
+            ]
+          }
+        },
+        {
+          "text": "Q 小 羊 炖",
+          "confidence": 88.05,
+          "bbox": {
+            "x": 824,
+            "y": 500,
+            "width": 121,
+            "height": 33
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.277,
+                "match_method": "crop_similarity",
+                "score": 0.277,
+                "matched_font_size": 41
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.194,
+                "matched_font_size": 41
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.098,
+                "matched_font_size": 47
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 9.17,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-12-9.17.png",
+      "detections": []
+    },
+    {
+      "timestamp": 12.3,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-13-12.30.png",
+      "detections": [
+        {
+          "text": "age:",
+          "confidence": 55.91,
+          "bbox": {
+            "x": 295,
+            "y": 97,
+            "width": 123,
+            "height": 56
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.799,
+                "match_method": "crop_similarity",
+                "score": 0.799,
+                "matched_font_size": 47
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.77,
+                "match_method": "crop_similarity",
+                "score": 0.77,
+                "matched_font_size": 47
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.638,
+                "match_method": "crop_similarity",
+                "score": 0.638,
+                "matched_font_size": 47
+              }
+            ]
+          }
+        },
+        {
+          "text": "rye",
+          "confidence": 47.06,
+          "bbox": {
+            "x": 717,
+            "y": 254,
+            "width": 22,
+            "height": 21
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.758,
+                "match_method": "crop_similarity",
+                "score": 0.758,
+                "matched_font_size": 21
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.739,
+                "match_method": "crop_similarity",
+                "score": 0.739,
+                "matched_font_size": 21
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.594,
+                "match_method": "crop_similarity",
+                "score": 0.594,
+                "matched_font_size": 21
+              }
+            ]
+          }
+        },
+        {
+          "text": "Peri",
+          "confidence": 46.55,
+          "bbox": {
+            "x": 30,
+            "y": 454,
+            "width": 140,
+            "height": 75
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.412,
+                "match_method": "crop_similarity",
+                "score": 0.412,
+                "matched_font_size": 96
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.273,
+                "match_method": "crop_similarity",
+                "score": 0.273,
+                "matched_font_size": 96
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.259,
+                "match_method": "crop_similarity",
+                "score": 0.259,
+                "matched_font_size": 96
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 16.77,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-14-16.77.png",
+      "detections": [
+        {
+          "text": "tour",
+          "confidence": 96.7,
+          "bbox": {
+            "x": 852,
+            "y": 261,
+            "width": 40,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.125,
+                "matched_font_size": 26
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.01,
+                "matched_font_size": 26
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        },
+        {
+          "text": "— Shakespeare",
+          "confidence": 93.9,
+          "bbox": {
+            "x": 314,
+            "y": 359,
+            "width": 191,
+            "height": 41
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.801,
+                "match_method": "crop_similarity",
+                "score": 0.801,
+                "matched_font_size": 36
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.798,
+                "match_method": "crop_similarity",
+                "score": 0.798,
+                "matched_font_size": 36
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.725,
+                "match_method": "crop_similarity",
+                "score": 0.725,
+                "matched_font_size": 36
+              }
+            ]
+          }
+        },
+        {
+          "text": "209177812",
+          "confidence": 96.51,
+          "bbox": {
+            "x": 852,
+            "y": 473,
+            "width": 93,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.126,
+                "matched_font_size": 26
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.126,
+                "matched_font_size": 26
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.106,
+                "matched_font_size": 23
+              }
+            ]
+          }
+        },
+        {
+          "text": "Q 小 羊 炖",
+          "confidence": 87.28,
+          "bbox": {
+            "x": 823,
+            "y": 500,
+            "width": 122,
+            "height": 33
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-04.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.177,
+                "matched_font_size": 41
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.026,
+                "matched_font_size": 41
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 21.07,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-15-21.07.png",
+      "detections": [
+        {
+          "text": "#85: 209177812",
+          "confidence": 79.88,
+          "bbox": {
+            "x": 782,
+            "y": 471,
+            "width": 163,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-21.07-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.111,
+                "matched_font_size": 30
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.026,
+                "matched_font_size": 30
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 27.77,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-16-27.77.png",
+      "detections": [
+        {
+          "text": "口才 这 家 糖水 铺 有 1",
+          "confidence": 77.13,
+          "bbox": {
+            "x": 354,
+            "y": 365,
+            "width": 314,
+            "height": 48
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-27.77-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.333,
+                "match_method": "crop_similarity",
+                "score": 0.333,
+                "matched_font_size": 57
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 32.17,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-17-32.17.png",
+      "detections": []
+    },
+    {
+      "timestamp": 36.87,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-18-36.87.png",
+      "detections": [
+        {
+          "text": "竺 在 这 里 发 果 孝 好 幸福",
+          "confidence": 81.9,
+          "bbox": {
+            "x": 28,
+            "y": 488,
+            "width": 187,
+            "height": 34
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-36.87-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.316,
+                "match_method": "crop_similarity",
+                "score": 0.316,
+                "matched_font_size": 42
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 44.0,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-19-44.00.png",
+      "detections": [
+        {
+          "text": "SON WILD",
+          "confidence": 80.47,
+          "bbox": {
+            "x": 0,
+            "y": 121,
+            "width": 68,
+            "height": 28
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-44.00-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.689,
+                "match_method": "crop_similarity",
+                "score": 0.689,
+                "matched_font_size": 41
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.631,
+                "match_method": "crop_similarity",
+                "score": 0.631,
+                "matched_font_size": 41
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.566,
+                "match_method": "crop_similarity",
+                "score": 0.566,
+                "matched_font_size": 26
+              }
+            ]
+          }
+        },
+        {
+          "text": "淡水",
+          "confidence": 92.91,
+          "bbox": {
+            "x": 261,
+            "y": 143,
+            "width": 89,
+            "height": 42
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-44.00-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.769,
+                "match_method": "crop_similarity",
+                "score": 0.769,
+                "matched_font_size": 37
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.719,
+                "match_method": "crop_similarity",
+                "score": 0.719,
+                "matched_font_size": 37
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.385,
+                "match_method": "crop_similarity",
+                "score": 0.385,
+                "matched_font_size": 37
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 48.39,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-20-48.39.png",
+      "detections": []
+    },
+    {
+      "timestamp": 54.93,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-21-54.93.png",
+      "detections": [
+        {
+          "text": "20917",
+          "confidence": 93.56,
+          "bbox": {
+            "x": 852,
+            "y": 473,
+            "width": 52,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-54.93-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.818,
+                "match_method": "crop_similarity",
+                "score": 0.818,
+                "matched_font_size": 19
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.735,
+                "match_method": "crop_similarity",
+                "score": 0.735,
+                "matched_font_size": 19
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.701,
+                "match_method": "crop_similarity",
+                "score": 0.701,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        },
+        {
+          "text": "山芋",
+          "confidence": 58.01,
+          "bbox": {
+            "x": 909,
+            "y": 504,
+            "width": 36,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-54.93-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.822,
+                "match_method": "crop_similarity",
+                "score": 0.822,
+                "matched_font_size": 19
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.703,
+                "match_method": "crop_similarity",
+                "score": 0.703,
+                "matched_font_size": 19
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.371,
+                "match_method": "crop_similarity",
+                "score": 0.371,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timestamp": 58.07,
+      "frame": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_scan_frames/v0200fg10000d7pb427og65uol65vbu0-1788501726/frame-22-58.07.png",
+      "detections": [
+        {
+          "text": "#85: 209177812",
+          "confidence": 81.8,
+          "bbox": {
+            "x": 782,
+            "y": 471,
+            "width": 163,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-58.07-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.399,
+                "match_method": "crop_similarity",
+                "score": 0.399,
+                "matched_font_size": 30
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.379,
+                "match_method": "crop_similarity",
+                "score": 0.379,
+                "matched_font_size": 26
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.343,
+                "match_method": "crop_similarity",
+                "score": 0.343,
+                "matched_font_size": 30
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "text_layers": [
+    {
+      "id": "ocr_01",
+      "text": "一 一",
+      "start": 0.0,
+      "end": 0.45,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 23,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.92,
+            "match_method": "crop_similarity",
+            "score": 0.968,
+            "matched_font_size": 16
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.902,
+            "match_method": "crop_similarity",
+            "score": 0.902,
+            "matched_font_size": 16
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.8,
+            "match_method": "crop_similarity",
+            "score": 0.8,
+            "matched_font_size": 16
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-0.00-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.968
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 840,
+          "y": 64
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 0.0,
+          "text": "一 一",
+          "confidence": 73.97,
+          "bbox": {
+            "x": 630,
+            "y": 48,
+            "width": 123,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-0.00-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.92,
+                "match_method": "crop_similarity",
+                "score": 0.968,
+                "matched_font_size": 16
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.902,
+                "match_method": "crop_similarity",
+                "score": 0.902,
+                "matched_font_size": 16
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.8,
+                "match_method": "crop_similarity",
+                "score": 0.8,
+                "matched_font_size": 16
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 73.97
+    },
+    {
+      "id": "ocr_02",
+      "text": "March",
+      "start": 0.62,
+      "end": 2.75,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 30,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.379,
+            "match_method": "crop_similarity",
+            "score": 0.379,
+            "matched_font_size": 30
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.251,
+            "match_method": "crop_similarity",
+            "score": 0.251,
+            "matched_font_size": 30
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.183,
+            "matched_font_size": 30
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-0.70-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.379
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 96,
+          "y": 344
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 0.7,
+          "text": "March",
+          "confidence": 95.81,
+          "bbox": {
+            "x": 72,
+            "y": 258,
+            "width": 56,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-0.70-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.379,
+                "match_method": "crop_similarity",
+                "score": 0.379,
+                "matched_font_size": 30
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.251,
+                "match_method": "crop_similarity",
+                "score": 0.251,
+                "matched_font_size": 30
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.183,
+                "matched_font_size": 30
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 1.6,
+          "text": "March",
+          "confidence": 96.15,
+          "bbox": {
+            "x": 72,
+            "y": 259,
+            "width": 56,
+            "height": 16
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.792,
+                "match_method": "crop_similarity",
+                "score": 0.792,
+                "matched_font_size": 21
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.791,
+                "match_method": "crop_similarity",
+                "score": 0.791,
+                "matched_font_size": 17
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.755,
+                "match_method": "crop_similarity",
+                "score": 0.755,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 1.8,
+          "text": "March",
+          "confidence": 84.87,
+          "bbox": {
+            "x": 72,
+            "y": 259,
+            "width": 56,
+            "height": 16
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.80-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.808,
+                "match_method": "crop_similarity",
+                "score": 0.808,
+                "matched_font_size": 21
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.78,
+                "match_method": "crop_similarity",
+                "score": 0.78,
+                "matched_font_size": 17
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.771,
+                "match_method": "crop_similarity",
+                "score": 0.771,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 2.3,
+          "text": "March",
+          "confidence": 96.45,
+          "bbox": {
+            "x": 72,
+            "y": 259,
+            "width": 56,
+            "height": 16
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.818,
+                "match_method": "crop_similarity",
+                "score": 0.818,
+                "matched_font_size": 21
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 17
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.757,
+                "match_method": "crop_similarity",
+                "score": 0.757,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 93.32
+    },
+    {
+      "id": "ocr_04",
+      "text": "209177812",
+      "start": 1.52,
+      "end": 17.22,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 23,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.805,
+            "match_method": "crop_similarity",
+            "score": 0.805,
+            "matched_font_size": 19
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.726,
+            "match_method": "crop_similarity",
+            "score": 0.726,
+            "matched_font_size": 22
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.719,
+            "match_method": "crop_similarity",
+            "score": 0.719,
+            "matched_font_size": 19
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.805
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 112,
+          "y": 94
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 1.6,
+          "text": "209177812",
+          "confidence": 96.37,
+          "bbox": {
+            "x": 84,
+            "y": 71,
+            "width": 93,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.805,
+                "match_method": "crop_similarity",
+                "score": 0.805,
+                "matched_font_size": 19
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.726,
+                "match_method": "crop_similarity",
+                "score": 0.726,
+                "matched_font_size": 22
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.719,
+                "match_method": "crop_similarity",
+                "score": 0.719,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 1.8,
+          "text": "209177812",
+          "confidence": 95.29,
+          "bbox": {
+            "x": 84,
+            "y": 71,
+            "width": 93,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.80-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.807,
+                "match_method": "crop_similarity",
+                "score": 0.807,
+                "matched_font_size": 19
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.729,
+                "match_method": "crop_similarity",
+                "score": 0.729,
+                "matched_font_size": 22
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.722,
+                "match_method": "crop_similarity",
+                "score": 0.722,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 5.7,
+          "text": "209177812",
+          "confidence": 77.19,
+          "bbox": {
+            "x": 852,
+            "y": 473,
+            "width": 93,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.426,
+                "match_method": "crop_similarity",
+                "score": 0.426,
+                "matched_font_size": 25
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.425,
+                "match_method": "crop_similarity",
+                "score": 0.425,
+                "matched_font_size": 22
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.416,
+                "match_method": "crop_similarity",
+                "score": 0.416,
+                "matched_font_size": 25
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 16.77,
+          "text": "209177812",
+          "confidence": 96.51,
+          "bbox": {
+            "x": 852,
+            "y": 473,
+            "width": 93,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.126,
+                "matched_font_size": 26
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.126,
+                "matched_font_size": 26
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.106,
+                "matched_font_size": 23
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 91.34
+    },
+    {
+      "id": "ocr_03",
+      "text": "dws",
+      "start": 1.52,
+      "end": 2.05,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 70,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.729,
+            "match_method": "crop_similarity",
+            "score": 0.729,
+            "matched_font_size": 51
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.703,
+            "match_method": "crop_similarity",
+            "score": 0.703,
+            "matched_font_size": 37
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.7,
+            "match_method": "crop_similarity",
+            "score": 0.7,
+            "matched_font_size": 51
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.729
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 22,
+          "y": 20
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 1.6,
+          "text": "dws",
+          "confidence": 54.14,
+          "bbox": {
+            "x": 17,
+            "y": 15,
+            "width": 101,
+            "height": 42
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.729,
+                "match_method": "crop_similarity",
+                "score": 0.729,
+                "matched_font_size": 51
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.703,
+                "match_method": "crop_similarity",
+                "score": 0.703,
+                "matched_font_size": 37
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.7,
+                "match_method": "crop_similarity",
+                "score": 0.7,
+                "matched_font_size": 51
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 54.14
+    },
+    {
+      "id": "ocr_05",
+      "text": "tour",
+      "start": 1.52,
+      "end": 17.22,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 21,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.871,
+            "match_method": "crop_similarity",
+            "score": 0.871,
+            "matched_font_size": 21
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.782,
+            "match_method": "crop_similarity",
+            "score": 0.782,
+            "matched_font_size": 24
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.779,
+            "match_method": "crop_similarity",
+            "score": 0.779,
+            "matched_font_size": 15
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-04.png",
+          "match_method": "crop_similarity",
+          "score": 0.871
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 1137,
+          "y": 349
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 1.6,
+          "text": "tour",
+          "confidence": 96.78,
+          "bbox": {
+            "x": 853,
+            "y": 262,
+            "width": 39,
+            "height": 13
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.60-04.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.871,
+                "match_method": "crop_similarity",
+                "score": 0.871,
+                "matched_font_size": 21
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.782,
+                "match_method": "crop_similarity",
+                "score": 0.782,
+                "matched_font_size": 24
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 15
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 1.8,
+          "text": "tour",
+          "confidence": 91.72,
+          "bbox": {
+            "x": 853,
+            "y": 262,
+            "width": 39,
+            "height": 13
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-1.80-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.871,
+                "match_method": "crop_similarity",
+                "score": 0.871,
+                "matched_font_size": 21
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.78,
+                "match_method": "crop_similarity",
+                "score": 0.78,
+                "matched_font_size": 24
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 15
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 2.3,
+          "text": "tour",
+          "confidence": 96.72,
+          "bbox": {
+            "x": 853,
+            "y": 262,
+            "width": 39,
+            "height": 13
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.872,
+                "match_method": "crop_similarity",
+                "score": 0.872,
+                "matched_font_size": 21
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.784,
+                "match_method": "crop_similarity",
+                "score": 0.784,
+                "matched_font_size": 24
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 15
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 2.73,
+          "text": "tour",
+          "confidence": 96.68,
+          "bbox": {
+            "x": 852,
+            "y": 261,
+            "width": 41,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.895,
+                "match_method": "crop_similarity",
+                "score": 0.895,
+                "matched_font_size": 20
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.812,
+                "match_method": "crop_similarity",
+                "score": 0.812,
+                "matched_font_size": 20
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.802,
+                "match_method": "crop_similarity",
+                "score": 0.802,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 3.0,
+          "text": "tour",
+          "confidence": 96.84,
+          "bbox": {
+            "x": 852,
+            "y": 261,
+            "width": 41,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-3.00-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.896,
+                "match_method": "crop_similarity",
+                "score": 0.896,
+                "matched_font_size": 20
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.813,
+                "match_method": "crop_similarity",
+                "score": 0.813,
+                "matched_font_size": 20
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.801,
+                "match_method": "crop_similarity",
+                "score": 0.801,
+                "matched_font_size": 17
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 16.77,
+          "text": "tour",
+          "confidence": 96.7,
+          "bbox": {
+            "x": 852,
+            "y": 261,
+            "width": 40,
+            "height": 15
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.125,
+                "matched_font_size": 26
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.01,
+                "matched_font_size": 26
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 95.91
+    },
+    {
+      "id": "ocr_06",
+      "text": "#85: 209177812",
+      "start": 2.22,
+      "end": 58.52,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 30,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.715,
+            "match_method": "crop_similarity",
+            "score": 0.715,
+            "matched_font_size": 22
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.708,
+            "match_method": "crop_similarity",
+            "score": 0.708,
+            "matched_font_size": 19
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.697,
+            "match_method": "crop_similarity",
+            "score": 0.697,
+            "matched_font_size": 22
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.715
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 18,
+          "y": 92
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 2.3,
+          "text": "#85: 209177812",
+          "confidence": 81.72,
+          "bbox": {
+            "x": 14,
+            "y": 69,
+            "width": 163,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.715,
+                "match_method": "crop_similarity",
+                "score": 0.715,
+                "matched_font_size": 22
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.708,
+                "match_method": "crop_similarity",
+                "score": 0.708,
+                "matched_font_size": 19
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.697,
+                "match_method": "crop_similarity",
+                "score": 0.697,
+                "matched_font_size": 22
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 21.07,
+          "text": "#85: 209177812",
+          "confidence": 79.88,
+          "bbox": {
+            "x": 782,
+            "y": 471,
+            "width": 163,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-21.07-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.111,
+                "matched_font_size": 30
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.026,
+                "matched_font_size": 30
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 58.07,
+          "text": "#85: 209177812",
+          "confidence": 81.8,
+          "bbox": {
+            "x": 782,
+            "y": 471,
+            "width": 163,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-58.07-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.399,
+                "match_method": "crop_similarity",
+                "score": 0.399,
+                "matched_font_size": 30
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.379,
+                "match_method": "crop_similarity",
+                "score": 0.379,
+                "matched_font_size": 26
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.343,
+                "match_method": "crop_similarity",
+                "score": 0.343,
+                "matched_font_size": 30
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 81.13
+    },
+    {
+      "id": "ocr_07",
+      "text": "vid",
+      "start": 2.22,
+      "end": 2.75,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 50,
+        "font_family": "condensed_impact_title",
+        "font_candidates": [
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.816,
+            "match_method": "crop_similarity",
+            "score": 0.816,
+            "matched_font_size": 28
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.779,
+            "match_method": "crop_similarity",
+            "score": 0.779,
+            "matched_font_size": 28
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.669,
+            "match_method": "crop_similarity",
+            "score": 0.669,
+            "matched_font_size": 28
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-04.png",
+          "match_method": "crop_similarity",
+          "score": 0.816
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 784,
+          "y": 498
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 2.3,
+          "text": "vid",
+          "confidence": 58.53,
+          "bbox": {
+            "x": 588,
+            "y": 374,
+            "width": 42,
+            "height": 30
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.30-04.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.816,
+                "match_method": "crop_similarity",
+                "score": 0.816,
+                "matched_font_size": 28
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.779,
+                "match_method": "crop_similarity",
+                "score": 0.779,
+                "matched_font_size": 28
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.669,
+                "match_method": "crop_similarity",
+                "score": 0.669,
+                "matched_font_size": 28
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 58.53
+    },
+    {
+      "id": "ocr_09",
+      "text": "Xiamen",
+      "start": 2.65,
+      "end": 3.18,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 85,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.782,
+            "match_method": "crop_similarity",
+            "score": 0.782,
+            "matched_font_size": 43
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.764,
+            "match_method": "crop_similarity",
+            "score": 0.764,
+            "matched_font_size": 43
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.607,
+            "match_method": "crop_similarity",
+            "score": 0.607,
+            "matched_font_size": 43
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.782
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 549,
+          "y": 330
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 2.73,
+          "text": "Xiamen",
+          "confidence": 45.99,
+          "bbox": {
+            "x": 412,
+            "y": 248,
+            "width": 141,
+            "height": 51
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.782,
+                "match_method": "crop_similarity",
+                "score": 0.782,
+                "matched_font_size": 43
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.764,
+                "match_method": "crop_similarity",
+                "score": 0.764,
+                "matched_font_size": 43
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.607,
+                "match_method": "crop_similarity",
+                "score": 0.607,
+                "matched_font_size": 43
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 45.99
+    },
+    {
+      "id": "ocr_08",
+      "text": "小 羊 炖",
+      "start": 2.65,
+      "end": 3.18,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 55,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.52,
+            "match_method": "crop_similarity",
+            "score": 0.52,
+            "matched_font_size": 47
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.501,
+            "match_method": "crop_similarity",
+            "score": 0.501,
+            "matched_font_size": 30
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.448,
+            "match_method": "crop_similarity",
+            "score": 0.448,
+            "matched_font_size": 47
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.52
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 54,
+          "y": 130
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 2.73,
+          "text": "小 羊 炖",
+          "confidence": 85.04,
+          "bbox": {
+            "x": 41,
+            "y": 98,
+            "width": 57,
+            "height": 33
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-2.73-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.52,
+                "match_method": "crop_similarity",
+                "score": 0.52,
+                "matched_font_size": 47
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.501,
+                "match_method": "crop_similarity",
+                "score": 0.501,
+                "matched_font_size": 30
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.448,
+                "match_method": "crop_similarity",
+                "score": 0.448,
+                "matched_font_size": 47
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 85.04
+    },
+    {
+      "id": "ocr_10",
+      "text": "AHS",
+      "start": 5.62,
+      "end": 6.15,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 41,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.589,
+            "match_method": "crop_similarity",
+            "score": 0.589,
+            "matched_font_size": 38
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.542,
+            "match_method": "crop_similarity",
+            "score": 0.542,
+            "matched_font_size": 24
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.534,
+            "match_method": "crop_similarity",
+            "score": 0.534,
+            "matched_font_size": 29
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.589
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 1184,
+          "y": 568
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 5.7,
+          "text": "AHS",
+          "confidence": 61.96,
+          "bbox": {
+            "x": 888,
+            "y": 426,
+            "width": 56,
+            "height": 25
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.589,
+                "match_method": "crop_similarity",
+                "score": 0.589,
+                "matched_font_size": 38
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.542,
+                "match_method": "crop_similarity",
+                "score": 0.542,
+                "matched_font_size": 24
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.534,
+                "match_method": "crop_similarity",
+                "score": 0.534,
+                "matched_font_size": 29
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 61.96
+    },
+    {
+      "id": "ocr_11",
+      "text": "Q 小 羊 炖",
+      "start": 5.62,
+      "end": 17.22,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 55,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.277,
+            "match_method": "crop_similarity",
+            "score": 0.277,
+            "matched_font_size": 41
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.194,
+            "matched_font_size": 41
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.098,
+            "matched_font_size": 47
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-03.png",
+          "match_method": "crop_similarity",
+          "score": 0.277
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 1098,
+          "y": 666
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 5.7,
+          "text": "Q 小 羊 炖",
+          "confidence": 88.05,
+          "bbox": {
+            "x": 824,
+            "y": 500,
+            "width": 121,
+            "height": 33
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-5.70-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.277,
+                "match_method": "crop_similarity",
+                "score": 0.277,
+                "matched_font_size": 41
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.194,
+                "matched_font_size": 41
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.098,
+                "matched_font_size": 47
+              }
+            ]
+          }
+        },
+        {
+          "timestamp": 16.77,
+          "text": "Q 小 羊 炖",
+          "confidence": 87.28,
+          "bbox": {
+            "x": 823,
+            "y": 500,
+            "width": 122,
+            "height": 33
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-04.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.177,
+                "matched_font_size": 41
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.026,
+                "matched_font_size": 41
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 87.66
+    },
+    {
+      "id": "ocr_14",
+      "text": "Peri",
+      "start": 12.22,
+      "end": 12.75,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 125,
+        "font_family": "rounded_soft_sans",
+        "font_candidates": [
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.412,
+            "match_method": "crop_similarity",
+            "score": 0.412,
+            "matched_font_size": 96
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.273,
+            "match_method": "crop_similarity",
+            "score": 0.273,
+            "matched_font_size": 96
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.259,
+            "match_method": "crop_similarity",
+            "score": 0.259,
+            "matched_font_size": 96
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-03.png",
+          "match_method": "crop_similarity",
+          "score": 0.412
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 40,
+          "y": 605
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 12.3,
+          "text": "Peri",
+          "confidence": 46.55,
+          "bbox": {
+            "x": 30,
+            "y": 454,
+            "width": 140,
+            "height": 75
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-03.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.412,
+                "match_method": "crop_similarity",
+                "score": 0.412,
+                "matched_font_size": 96
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.273,
+                "match_method": "crop_similarity",
+                "score": 0.273,
+                "matched_font_size": 96
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.259,
+                "match_method": "crop_similarity",
+                "score": 0.259,
+                "matched_font_size": 96
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 46.55
+    },
+    {
+      "id": "ocr_12",
+      "text": "age:",
+      "start": 12.22,
+      "end": 12.75,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 93,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.799,
+            "match_method": "crop_similarity",
+            "score": 0.799,
+            "matched_font_size": 47
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.77,
+            "match_method": "crop_similarity",
+            "score": 0.77,
+            "matched_font_size": 47
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.638,
+            "match_method": "crop_similarity",
+            "score": 0.638,
+            "matched_font_size": 47
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.799
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 393,
+          "y": 129
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 12.3,
+          "text": "age:",
+          "confidence": 55.91,
+          "bbox": {
+            "x": 295,
+            "y": 97,
+            "width": 123,
+            "height": 56
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.799,
+                "match_method": "crop_similarity",
+                "score": 0.799,
+                "matched_font_size": 47
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.77,
+                "match_method": "crop_similarity",
+                "score": 0.77,
+                "matched_font_size": 47
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.638,
+                "match_method": "crop_similarity",
+                "score": 0.638,
+                "matched_font_size": 47
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 55.91
+    },
+    {
+      "id": "ocr_13",
+      "text": "rye",
+      "start": 12.22,
+      "end": 12.75,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 35,
+        "font_family": "condensed_impact_title",
+        "font_candidates": [
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.758,
+            "match_method": "crop_similarity",
+            "score": 0.758,
+            "matched_font_size": 21
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.739,
+            "match_method": "crop_similarity",
+            "score": 0.739,
+            "matched_font_size": 21
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.594,
+            "match_method": "crop_similarity",
+            "score": 0.594,
+            "matched_font_size": 21
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.758
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 956,
+          "y": 338
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 12.3,
+          "text": "rye",
+          "confidence": 47.06,
+          "bbox": {
+            "x": 717,
+            "y": 254,
+            "width": 22,
+            "height": 21
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-12.30-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.758,
+                "match_method": "crop_similarity",
+                "score": 0.758,
+                "matched_font_size": 21
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.739,
+                "match_method": "crop_similarity",
+                "score": 0.739,
+                "matched_font_size": 21
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.594,
+                "match_method": "crop_similarity",
+                "score": 0.594,
+                "matched_font_size": 21
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 47.06
+    },
+    {
+      "id": "ocr_15",
+      "text": "— Shakespeare",
+      "start": 16.69,
+      "end": 17.22,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 68,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.801,
+            "match_method": "crop_similarity",
+            "score": 0.801,
+            "matched_font_size": 36
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.798,
+            "match_method": "crop_similarity",
+            "score": 0.798,
+            "matched_font_size": 36
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.725,
+            "match_method": "crop_similarity",
+            "score": 0.725,
+            "matched_font_size": 36
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.801
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 418,
+          "y": 478
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 16.77,
+          "text": "— Shakespeare",
+          "confidence": 93.9,
+          "bbox": {
+            "x": 314,
+            "y": 359,
+            "width": 191,
+            "height": 41
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-16.77-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.801,
+                "match_method": "crop_similarity",
+                "score": 0.801,
+                "matched_font_size": 36
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.798,
+                "match_method": "crop_similarity",
+                "score": 0.798,
+                "matched_font_size": 36
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.725,
+                "match_method": "crop_similarity",
+                "score": 0.725,
+                "matched_font_size": 36
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 93.9
+    },
+    {
+      "id": "ocr_16",
+      "text": "口才 这 家 糖水 铺 有 1",
+      "start": 27.69,
+      "end": 28.22,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 80,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.333,
+            "match_method": "crop_similarity",
+            "score": 0.333,
+            "matched_font_size": 57
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-27.77-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.333
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 472,
+          "y": 486
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 27.77,
+          "text": "口才 这 家 糖水 铺 有 1",
+          "confidence": 77.13,
+          "bbox": {
+            "x": 354,
+            "y": 365,
+            "width": 314,
+            "height": 48
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-27.77-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.333,
+                "match_method": "crop_similarity",
+                "score": 0.333,
+                "matched_font_size": 57
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 77.13
+    },
+    {
+      "id": "ocr_17",
+      "text": "竺 在 这 里 发 果 孝 好 幸福",
+      "start": 36.79,
+      "end": 37.32,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 56,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.316,
+            "match_method": "crop_similarity",
+            "score": 0.316,
+            "matched_font_size": 42
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.2,
+            "match_method": "crop_similarity",
+            "score": 0.0,
+            "matched_font_size": null
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-36.87-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.316
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 37,
+          "y": 650
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 36.87,
+          "text": "竺 在 这 里 发 果 孝 好 幸福",
+          "confidence": 81.9,
+          "bbox": {
+            "x": 28,
+            "y": 488,
+            "width": 187,
+            "height": 34
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-36.87-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.316,
+                "match_method": "crop_similarity",
+                "score": 0.316,
+                "matched_font_size": 42
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.2,
+                "match_method": "crop_similarity",
+                "score": 0.0,
+                "matched_font_size": null
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 81.9
+    },
+    {
+      "id": "ocr_18",
+      "text": "SON WILD",
+      "start": 43.92,
+      "end": 44.45,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 46,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.689,
+            "match_method": "crop_similarity",
+            "score": 0.689,
+            "matched_font_size": 41
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.631,
+            "match_method": "crop_similarity",
+            "score": 0.631,
+            "matched_font_size": 41
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.566,
+            "match_method": "crop_similarity",
+            "score": 0.566,
+            "matched_font_size": 26
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-44.00-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.689
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 0,
+          "y": 161
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 44.0,
+          "text": "SON WILD",
+          "confidence": 80.47,
+          "bbox": {
+            "x": 0,
+            "y": 121,
+            "width": 68,
+            "height": 28
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-44.00-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.689,
+                "match_method": "crop_similarity",
+                "score": 0.689,
+                "matched_font_size": 41
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.631,
+                "match_method": "crop_similarity",
+                "score": 0.631,
+                "matched_font_size": 41
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.566,
+                "match_method": "crop_similarity",
+                "score": 0.566,
+                "matched_font_size": 26
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 80.47
+    },
+    {
+      "id": "ocr_19",
+      "text": "淡水",
+      "start": 43.92,
+      "end": 44.45,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 70,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.769,
+            "match_method": "crop_similarity",
+            "score": 0.769,
+            "matched_font_size": 37
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.719,
+            "match_method": "crop_similarity",
+            "score": 0.719,
+            "matched_font_size": 37
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.385,
+            "match_method": "crop_similarity",
+            "score": 0.385,
+            "matched_font_size": 37
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-44.00-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.769
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 348,
+          "y": 190
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 44.0,
+          "text": "淡水",
+          "confidence": 92.91,
+          "bbox": {
+            "x": 261,
+            "y": 143,
+            "width": 89,
+            "height": 42
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-44.00-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.769,
+                "match_method": "crop_similarity",
+                "score": 0.769,
+                "matched_font_size": 37
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.719,
+                "match_method": "crop_similarity",
+                "score": 0.719,
+                "matched_font_size": 37
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.385,
+                "match_method": "crop_similarity",
+                "score": 0.385,
+                "matched_font_size": 37
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 92.91
+    },
+    {
+      "id": "ocr_20",
+      "text": "20917",
+      "start": 54.85,
+      "end": 55.38,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 23,
+        "font_family": "ios_clean_sans",
+        "font_candidates": [
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.818,
+            "match_method": "crop_similarity",
+            "score": 0.818,
+            "matched_font_size": 19
+          },
+          {
+            "id": "condensed_impact_title",
+            "label": "Condensed impact title",
+            "category": "impact_title",
+            "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+            "confidence": 0.735,
+            "match_method": "crop_similarity",
+            "score": 0.735,
+            "matched_font_size": 19
+          },
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.701,
+            "match_method": "crop_similarity",
+            "score": 0.701,
+            "matched_font_size": 19
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-54.93-01.png",
+          "match_method": "crop_similarity",
+          "score": 0.818
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 1136,
+          "y": 630
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 54.93,
+          "text": "20917",
+          "confidence": 93.56,
+          "bbox": {
+            "x": 852,
+            "y": 473,
+            "width": 52,
+            "height": 14
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-54.93-01.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.818,
+                "match_method": "crop_similarity",
+                "score": 0.818,
+                "matched_font_size": 19
+              },
+              {
+                "id": "condensed_impact_title",
+                "label": "Condensed impact title",
+                "category": "impact_title",
+                "font_path": "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf",
+                "confidence": 0.735,
+                "match_method": "crop_similarity",
+                "score": 0.735,
+                "matched_font_size": 19
+              },
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.701,
+                "match_method": "crop_similarity",
+                "score": 0.701,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 93.56
+    },
+    {
+      "id": "ocr_21",
+      "text": "山芋",
+      "start": 54.85,
+      "end": 55.38,
+      "replaceable": true,
+      "effect_ref": "text_static",
+      "animation": {
+        "type": "static"
+      },
+      "style": {
+        "font_size": 30,
+        "font_family": "douyin_bold_sans",
+        "font_candidates": [
+          {
+            "id": "douyin_bold_sans",
+            "label": "Douyin bold sans",
+            "category": "bold_caption",
+            "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+            "confidence": 0.822,
+            "match_method": "crop_similarity",
+            "score": 0.822,
+            "matched_font_size": 19
+          },
+          {
+            "id": "rounded_soft_sans",
+            "label": "Rounded soft sans",
+            "category": "vlog_caption",
+            "font_path": "/System/Library/Fonts/SFCompact.ttf",
+            "confidence": 0.703,
+            "match_method": "crop_similarity",
+            "score": 0.703,
+            "matched_font_size": 19
+          },
+          {
+            "id": "ios_clean_sans",
+            "label": "iOS clean sans",
+            "category": "system_ui",
+            "font_path": "/System/Library/Fonts/SFNS.ttf",
+            "confidence": 0.371,
+            "match_method": "crop_similarity",
+            "score": 0.371,
+            "matched_font_size": 19
+          }
+        ],
+        "font_match": {
+          "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-54.93-02.png",
+          "match_method": "crop_similarity",
+          "score": 0.822
+        },
+        "color": "#ffffff",
+        "position": {
+          "x": 1212,
+          "y": 672
+        },
+        "shadow": true
+      },
+      "detections": [
+        {
+          "timestamp": 54.93,
+          "text": "山芋",
+          "confidence": 58.01,
+          "bbox": {
+            "x": 909,
+            "y": 504,
+            "width": 36,
+            "height": 18
+          },
+          "font_match": {
+            "crop_path": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/text_crops/v0200fg10000d7pb427og65uol65vbu0-1788501726/text-54.93-02.png",
+            "match_method": "crop_similarity",
+            "candidates": [
+              {
+                "id": "douyin_bold_sans",
+                "label": "Douyin bold sans",
+                "category": "bold_caption",
+                "font_path": "/System/Library/Fonts/STHeiti Medium.ttc",
+                "confidence": 0.822,
+                "match_method": "crop_similarity",
+                "score": 0.822,
+                "matched_font_size": 19
+              },
+              {
+                "id": "rounded_soft_sans",
+                "label": "Rounded soft sans",
+                "category": "vlog_caption",
+                "font_path": "/System/Library/Fonts/SFCompact.ttf",
+                "confidence": 0.703,
+                "match_method": "crop_similarity",
+                "score": 0.703,
+                "matched_font_size": 19
+              },
+              {
+                "id": "ios_clean_sans",
+                "label": "iOS clean sans",
+                "category": "system_ui",
+                "font_path": "/System/Library/Fonts/SFNS.ttf",
+                "confidence": 0.371,
+                "match_method": "crop_similarity",
+                "score": 0.371,
+                "matched_font_size": 19
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 58.01
+    }
+  ],
+  "notes": [
+    "OCR produced draft replaceable text layers with font preset candidates. Exact font matching still needs crop-based scoring."
+  ]
+}

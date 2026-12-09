@@ -1,0 +1,66 @@
+{
+  "name": "reference-1781910704-1781910717-1788499216",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/reference-1781910704-1781910717-1788499216/reference-1781910704-1781910717.mp4",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "cuts": [
+    3.4,
+    3.93,
+    6.53,
+    6.63,
+    8.0,
+    9.4,
+    9.43
+  ],
+  "transitions": [
+    {
+      "at": 3.4,
+      "type": "cross_dissolve",
+      "confidence": 0.92,
+      "direction": "none",
+      "duration_estimate": 0.22
+    },
+    {
+      "at": 3.93,
+      "type": "hard_cut",
+      "confidence": 0.98,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 6.53,
+      "type": "cross_dissolve",
+      "confidence": 0.95,
+      "direction": "none",
+      "duration_estimate": 0.18
+    },
+    {
+      "at": 6.63,
+      "type": "hard_cut",
+      "confidence": 0.97,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 8.0,
+      "type": "hard_cut",
+      "confidence": 0.98,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 9.4,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 9.43,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    }
+  ]
+}

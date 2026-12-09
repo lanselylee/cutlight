@@ -1,0 +1,168 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788492203",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788492203/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "metadata": {
+    "duration": 67.74668,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scene_cuts": [
+    1.6,
+    2.733333,
+    5.7,
+    6.6,
+    8.4,
+    9.166667,
+    10.466667,
+    11.233333,
+    12.3,
+    14.033333,
+    15.433333,
+    16.766667,
+    18.166667,
+    21.05,
+    21.066667,
+    23.4,
+    26.333333,
+    27.766667,
+    29.333333,
+    30.566667,
+    32.166667,
+    33.066667,
+    34.733333,
+    36.866667,
+    39.566667,
+    42.7,
+    44.0,
+    46.333333,
+    47.7,
+    49.5,
+    51.133333,
+    53.866667,
+    54.933333,
+    55.766667,
+    57.966667,
+    60.6,
+    61.966667,
+    64.8
+  ],
+  "sampled_timestamps": [
+    0,
+    0.35,
+    0.7,
+    1.05,
+    1.4,
+    1.6,
+    1.8,
+    2.3,
+    2.73,
+    3.0,
+    5.7,
+    16.77,
+    32.17,
+    48.39
+  ],
+  "inspection": {
+    "summary": "The reference video features a multi-clip montage with creative text overlays, some sticker/graphic overlays, and transitions consistent with short-form vlog styles. There is some visual evidence suggesting sliding/transitional opening effects and multiple overlay materials. However, with available frames, some inferences are required about the presence and motion of the sliding effect; direct confirmation of animation for every overlay is limited.",
+    "opening_effect": {
+      "detected": true,
+      "time_window": "0s - 1.8s",
+      "description": "The video begins with a side-by-side split view of two different scenes. From frame-to-frame, the text overlays ('March', 'tour', 'Xiamen') appear and fade in. Side-by-side composition with possible wipe or slide-in between the two scenes, although motion cannot be directly confirmed from the frames alone.",
+      "implementation_guess": "Split-screen using timeline or overlay composer, with superimposed text fading in. Simulate slide or wipe by animating an expanding reveal mask from one side. Text overlays likely keyframed opacity.",
+      "confidence": 0.7
+    },
+    "text_and_image_materials": [
+      {
+        "time_window": "0s - 5.7s",
+        "material_type": "Text overlay",
+        "description": "Persistent corner/side text overlays: 'March', 'tour', 'Xiamen'. Evidence of staged fade/appear effects, such as 'Xiamen' text emerging in frame 2-3 and staying until at least 10s. Position is consistent, suggesting timeline-based text layers.",
+        "motion": "Fade-in and fade-out; possibly sliding based on text emergence in sequence.",
+        "implementation_guess": "Keyframed opacity/position of text overlays with overlay tools or FFmpeg/CSS transitions.",
+        "confidence": 0.8
+      },
+      {
+        "time_window": "1.6s - 2.73s",
+        "material_type": "Image/sticker overlay",
+        "description": "A new image layer appears: a cutout rectangle featuring a woman's face overlaid on a blurred beach background, with flower emoji/clip art added lower right.",
+        "motion": "The layered image appears abruptly without obvious entrance animation, but the overlay is prominent.",
+        "implementation_guess": "Overlay with hard cut-in or possible quick fade. Positioned with padding from video edge.",
+        "confidence": 0.8
+      },
+      {
+        "time_window": "0s - 48s+",
+        "material_type": "Watermark/text overlay",
+        "description": "Top-left Douyin watermark with account number and Chinese text, persistent throughout samples.",
+        "motion": "Static.",
+        "implementation_guess": "Permanent text watermark/bug, as typical on social platforms.",
+        "confidence": 1
+      },
+      {
+        "time_window": "Various frames (notably 2.3s, 2.73s, 3.0s)",
+        "material_type": "Text/emoji composite",
+        "description": "Text such as '*welcome to my vlog*' with foot emoji, plus flower graphics. Appear/disappear in sync with clip content, suggesting manual timeline keyframing.",
+        "motion": "Likely fade or cut in and out.",
+        "implementation_guess": "Layered vector or raster overlays with opacity keyframes.",
+        "confidence": 0.7
+      }
+    ],
+    "transitions": [
+      {
+        "time_window": "1.6s",
+        "transition_type": "Scene cut / hard cut",
+        "description": "Transition from split-scene with shells/hand to the image overlay of a woman in a car. No dissolve or slide apparent in sampled frames.",
+        "implementation_guess": "Timeline hard cut or quick fade (<2 frames).",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "2.73s",
+        "transition_type": "Overlay animation out",
+        "description": "White rectangle overlay (car shot) disappears, revealing previous underlying beach. Possibly an immediate cut, or quick opacity fade.",
+        "implementation_guess": "Opacity animated out or instant layer deactivation.",
+        "confidence": 0.7
+      },
+      {
+        "time_window": "5.7s",
+        "transition_type": "Scene cut",
+        "description": "New interview shot (woman in restaurant), all overlays continue. No clear animated transition from available frames.",
+        "implementation_guess": "Hard cut.",
+        "confidence": 1
+      },
+      {
+        "time_window": "16.77s, 32.17s, 48.39s",
+        "transition_type": "Hard cut",
+        "description": "Abrupt scene changes to new locations/shots. Overlays may persist or change.",
+        "implementation_guess": "Timeline cuts.",
+        "confidence": 1
+      }
+    ],
+    "style_rules": [
+      "Persistent upper-left watermark typical to Douyin/TikTok.",
+      "Use of light, centered cursive or handwritten-style title text ('Xiamen') for stylistic branding.",
+      "Persistent timeline text overlays at borders ('March', 'tour').",
+      "Use of emoji and flower graphics for a playful, 'vlog' feel.",
+      "Frequent scene changes, suggestive of jump-cut, vlog-editing style.",
+      "Text overlays typically white or pastel, with shadow/glow for visibility."
+    ],
+    "ffmpeg_or_editor_steps": [
+      "To replicate split-screen: Use FFmpeg filter_complex with [0][1]hstack or overlay with crop/position.",
+      "Text overlays: Use overlay filter with drawtext, setting enable=between(t,start,end) for in/out timing.",
+      "Fade in/out: Use fade filter (e.g., fade=t=in:st=0:d=0.5) for overlays or video streams.",
+      "Stickers/emoji: Overlay with PNG or raster graphics, use alpha channel, and animate with overlay=x=, y=, and enable flags.",
+      "Hard cuts: Use timeline or ffmpeg concat demuxer to join segments at cut points.",
+      "Persistent watermark: Overlay with setpts=PTS-STARTPTS to persist through edits."
+    ],
+    "limitations": [
+      "Sampled frames do not directly visualize the actual sliding movement; inference relies on overlays' sequential appearance and clip compositions.",
+      "Cannot confirm with certainty whether split-screen is animated in (slide) or statically cut in—motion blur or streaking would confirm.",
+      "For transitions, only presence/absence of overlays is visible; speed or style of entrance/exit is mostly inferred.",
+      "Temporal precision for timing overlay entrances/exits is limited to frame granularity (approx. 0.3s between samples at start).",
+      "Cannot confirm if additional sound effects or audio cues are synchronized with visuals without video playback."
+    ]
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788492203",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788492203/v0200fg10000d7pb427og65uol65vbu0.mov",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "cuts": [
+    1.6,
+    2.73,
+    5.7,
+    6.6,
+    8.4,
+    9.17,
+    10.47,
+    11.23,
+    12.3,
+    14.03,
+    15.43,
+    16.77,
+    18.17,
+    21.05,
+    21.07,
+    23.4,
+    26.33,
+    27.77,
+    29.33,
+    30.57,
+    32.17,
+    33.07,
+    34.73,
+    36.87,
+    39.57,
+    42.7,
+    44.0,
+    46.33,
+    47.7,
+    49.5,
+    51.13,
+    53.87,
+    54.93,
+    55.77,
+    57.97,
+    60.6,
+    61.97,
+    64.8
+  ],
+  "transitions": [
+    {
+      "at": 1.6,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 2.73,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 5.7,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 6.6,
+      "type": "circle_open",
+      "confidence": 0.95,
+      "direction": "center outward",
+      "duration_estimate": 0.3
+    },
+    {
+      "at": 8.4,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 9.17,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 10.47,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 11.23,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 12.3,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 14.03,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 15.43,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 16.77,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 18.17,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 21.05,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 21.07,
+      "type": "fade_through_white",
+      "confidence": 0.96,
+      "direction": "none",
+      "duration_estimate": 0.18
+    },
+    {
+      "at": 23.4,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 26.33,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 27.77,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 29.33,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 30.57,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 32.17,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 33.07,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 34.73,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 36.87,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 39.57,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 42.7,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 44.0,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 46.33,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 47.7,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 49.5,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 51.13,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 53.87,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 54.93,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 55.77,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 57.97,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 60.6,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 61.97,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    },
+    {
+      "at": 64.8,
+      "type": "hard_cut",
+      "confidence": 0.99,
+      "direction": "none",
+      "duration_estimate": 0.04
+    }
+  ]
+}

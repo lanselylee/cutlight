@@ -1,0 +1,99 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-2-1788568343-opening",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-2-1788568343/v0200fg10000d7pb427og65uol65vbu0-2.MOV",
+  "provider": "gemini",
+  "model": "gemini-flash-latest",
+  "metadata": {
+    "duration": 20.835026,
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "1280:720",
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "start_time": 0,
+  "end_time": 1.6,
+  "step": 0.2,
+  "sampled_timestamps": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6
+  ],
+  "inspection": {
+    "summary": "Split-screen layout featuring a storefront on the left and a hand holding shells at the beach on the right, accompanied by a text overlay fade-in, terminating in a hard cut to a framed inset clip.",
+    "time_range": "0s to 1.6s",
+    "dominant_motion": {
+      "motion_type": "hard cut",
+      "direction": "none",
+      "speed_curve": "instant",
+      "perspective_or_transform": "2D layer replacement",
+      "confidence": 0.95
+    },
+    "segments": [
+      {
+        "time_window": "0.0s - 0.4s",
+        "visual_state": "Two-panel split screen with storefront on the left and hand with shells over waves on the right.",
+        "motion": "Text overlay 'March', 'Xiamen', and 'tour' fades in smoothly across the middle horizontal axis.",
+        "overlays": [
+          "Watermark UI top-left",
+          "March Xiamen tour title text"
+        ],
+        "recreate_notes": "Animate text layer opacity from 0% to 100% over ~0.4s.",
+        "confidence": 0.9
+      },
+      {
+        "time_window": "0.4s - 1.4s",
+        "visual_state": "Stable split screen with visible middle title text overlay and natural ocean wave motion.",
+        "motion": "Static graphic layout with continuous underlying live-action motion (water waves).",
+        "overlays": [
+          "March Xiamen tour title text",
+          "Watermark UI"
+        ],
+        "recreate_notes": "Hold split composition and typography static.",
+        "confidence": 0.95
+      },
+      {
+        "time_window": "1.4s - 1.6s",
+        "visual_state": "New layout with a centered 16:9 inset video of a person inside a car surrounded by a beach-themed background.",
+        "motion": "Hard cut transition from the split screen to the windowed card view.",
+        "overlays": [
+          "March and tour side labels",
+          "welcome to my vlog text and icons",
+          "Flower sticker bottom right"
+        ],
+        "recreate_notes": "Instant cut to the new composition with scaled central video layer and graphic stickers.",
+        "confidence": 0.95
+      }
+    ],
+    "recreate_parameters": {
+      "canvas_aspect": "16:9",
+      "source_layer": "Dual split-screen video tracks placed side-by-side (50% width each)",
+      "start_transform": "Opacity: 0% for text; Scale: 100%, Position: center for video panels",
+      "end_transform": "Hard cut to centered picture-in-picture card (~65% scale) at 1.5s",
+      "recommended_duration": 1.6,
+      "easing": "Linear for opacity fade; Step for cut",
+      "overlay_layers": [
+        "March Xiamen tour text layer",
+        "welcome to my vlog text with flip-flop icons",
+        "Flower graphic sticker"
+      ]
+    },
+    "implementation_plan": [
+      "Place two video sources side by side with a 50/50 vertical crop split on tracks 1 and 2.",
+      "Add 'March', 'Xiamen', and 'tour' text horizontally across the middle and keyframe opacity from 0% at 0.0s to 100% at 0.4s.",
+      "At approximately 1.5s, slice all layers and execute a hard cut to the next composition.",
+      "In the new scene, scale the new video down into a central window and layer background and decorative graphic elements."
+    ],
+    "limitations": [
+      "Exact cut point falls between sample frames 1.4s and 1.6s.",
+      "Subtle hand movement in the live video is organic camera sway rather than timeline transformation."
+    ]
+  }
+}

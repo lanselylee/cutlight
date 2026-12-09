@@ -1,0 +1,28 @@
+{
+  "sample_pixel_count": 368640,
+  "l_mean": 54.1582750713342,
+  "l_std": 25.84933264023324,
+  "a_mean": 2.441517487219985,
+  "a_std": 8.808499301854779,
+  "b_mean": 4.3505606613165675,
+  "b_std": 11.422272235093033,
+  "bands": {
+    "shadow": {
+      "center_l": 16.5,
+      "mean_a": 6.168016862472944,
+      "mean_b": 1.4117267807537166
+    },
+    "midtone": {
+      "center_l": 50.0,
+      "mean_a": 2.1884798963200796,
+      "mean_b": 6.164830752579835
+    },
+    "highlight": {
+      "center_l": 83.5,
+      "mean_a": 0.06430327025325315,
+      "mean_b": 4.356384207324961
+    }
+  },
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788492203",
+  "reference_video": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-1788492203/v0200fg10000d7pb427og65uol65vbu0.mov"
+}

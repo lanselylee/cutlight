@@ -1,0 +1,58 @@
+{
+  "name": "v0200fg10000d7pb427og65uol65vbu0-1788492203-api-assets",
+  "assets_dir": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788492203/1788492621",
+  "order_mode": "filename",
+  "asset_count": 5,
+  "assets": [
+    {
+      "slot": 1,
+      "path": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788492203/1788492621/01_IMG_0681.MOV",
+      "filename": "01_IMG_0681.MOV",
+      "duration": 2.501667,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 2,
+      "path": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788492203/1788492621/02_IMG_6821.MOV",
+      "filename": "02_IMG_6821.MOV",
+      "duration": 24.838333,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 3,
+      "path": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788492203/1788492621/03_IMG_6819.MOV",
+      "filename": "03_IMG_6819.MOV",
+      "duration": 15.965,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    },
+    {
+      "slot": 4,
+      "path": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788492203/1788492621/04_IMG_6820.MOV",
+      "filename": "04_IMG_6820.MOV",
+      "duration": 93.188333,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "1080:1920",
+      "has_audio": true
+    },
+    {
+      "slot": 5,
+      "path": "/Users/xiaomengli/Desktop/workspace/ai-video-editor-mvp/tmp/api/assets/v0200fg10000d7pb427og65uol65vbu0-1788492203/1788492621/05_IMG_6827.MOV",
+      "filename": "05_IMG_6827.MOV",
+      "duration": 4.7,
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "1920:1080",
+      "has_audio": true
+    }
+  ]
+}

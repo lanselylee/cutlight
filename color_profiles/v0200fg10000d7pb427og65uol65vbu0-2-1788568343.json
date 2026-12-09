@@ -1,0 +1,28 @@
+{
+  "sample_pixel_count": 368640,
+  "l_mean": 58.966606825809876,
+  "l_std": 20.957494177458234,
+  "a_mean": -0.5076692778071124,
+  "a_std": 8.521685419987127,
+  "b_mean": 4.669023468718764,
+  "b_std": 9.298037227924143,
+  "bands": {
+    "shadow": {
+      "center_l": 16.5,
+      "mean_a": 0.36993081660768246,
+      "mean_b": 3.989860912072148
+    },
+    "midtone": {
+      "center_l": 50.0,
+      "mean_a": -0.9226350564931753,
+      "mean_b": 4.83486402628094
+    },
+    "highlight": {
+      "center_l": 83.5,
+      "mean_a": -0.3807980286405685,
+      "mean_b": 4.755943283660064
+    }
+  },
+  "name": "v0200fg10000d7pb427og65uol65vbu0-2-1788568343",
+  "reference_video": "/Users/xiaomengli/Desktop/桌面 - Xiaomeng的笔记本电脑/workspace/ai-video-editor-mvp/tmp/api/uploads/v0200fg10000d7pb427og65uol65vbu0-2-1788568343/v0200fg10000d7pb427og65uol65vbu0-2.MOV"
+}
