@@ -17,7 +17,7 @@ export async function readFilm(project: string): Promise<string> {
   return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/film`, {cache: "no-store"}))).text();
 }
 
-export async function saveFilm(project: string, html: string): Promise<{backup: string}> {
+export async function saveFilm(project: string, html: string): Promise<{backup: string; stamp: number}> {
   return (
     await ok(
       await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/film`, {
@@ -26,6 +26,21 @@ export async function saveFilm(project: string, html: string): Promise<{backup: 
         body: html,
       }),
     )
+  ).json();
+}
+
+/** When film.html, its pages and the style settings last changed on disk (ns): edits from an agent or a script. */
+export type Stamp = {film: number; pages: Record<string, number>; style: number};
+
+export async function filmStamp(project: string): Promise<Stamp> {
+  return (await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/stamp`, {cache: "no-store"}))).json();
+}
+
+/** The person's own track, copied into the project's assets/music/. */
+export async function musicUpload(project: string, file: File): Promise<{src: string; duration: number}> {
+  const q = new URLSearchParams({filename: file.name});
+  return (
+    await ok(await fetch(`${EDITOR_API}/${encodeURIComponent(project)}/music/upload?${q}`, {method: "POST", headers: {"Content-Type": "application/octet-stream"}, body: file}))
   ).json();
 }
 

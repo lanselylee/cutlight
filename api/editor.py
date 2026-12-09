@@ -78,7 +78,26 @@ def write_film(name: str, html: str = Body(..., media_type="text/html")) -> dict
     tmp = film.with_suffix(".html.tmp")
     tmp.write_text(html, encoding="utf-8")
     os.replace(tmp, film)
-    return {"saved": True, "backup": f"{HISTORY_DIR}/{stamp}.html"}
+    return {"saved": True, "backup": f"{HISTORY_DIR}/{stamp}.html", "stamp": film.stat().st_mtime_ns}
+
+
+SKIP_DIRS = {".film", "_aicut", "exports", "node_modules"}
+
+
+@router.get("/{name}/stamp")
+def film_stamp(name: str) -> dict:
+    """When film.html, its pages and the style settings last changed, so the editor can pick up edits made by an
+    agent or a script (anything that writes the files) without being reloaded. Cheap: only stat calls."""
+    p = project_dir(name)
+    pages: dict[str, int] = {}
+    for f in p.rglob("*.html"):
+        rel = f.relative_to(p)
+        if rel.parts[0] in SKIP_DIRS or rel.name == "film.html":
+            continue
+        pages[rel.as_posix()] = f.stat().st_mtime_ns
+    style = p / ".film" / "aicut-style.json"
+    return {"film": (p / "film.html").stat().st_mtime_ns, "pages": pages,
+            "style": style.stat().st_mtime_ns if style.is_file() else 0}
 
 
 @router.get("/{name}/files/{path:path}")
@@ -780,6 +799,37 @@ def style_music(name: str, req: dict = Body(...)) -> dict:
     except FileNotFoundError as e:
         raise HTTPException(404, str(e))
     return {"src": src, "duration": SR.duration_of(p / src), "credit": SR.credit_of(str(req["track"]))}
+
+
+# ---------------------------------------------------------------- the person's own music
+
+AUDIO_EXT = {".mp3", ".m4a", ".wav", ".aac", ".flac", ".ogg"}
+
+
+@router.post("/{name}/music/upload")
+async def music_upload(name: str, request: Request, filename: str) -> dict:
+    """A track the person brings (the body, streamed), copied to assets/music/; answers with its path and length.
+    They are responsible for having the right to use it."""
+    p = project_dir(name)
+    ext = Path(filename).suffix.lower()
+    if ext not in AUDIO_EXT:
+        raise HTTPException(400, "只支持 MP3 / M4A / WAV / AAC / FLAC / OGG")
+    stem = re.sub(r"[^\w\-. ]+", "_", Path(filename).stem).strip(" .") or "music"
+    folder = p / "assets" / "music"
+    folder.mkdir(parents=True, exist_ok=True)
+    out, i = folder / f"{stem}{ext}", 2
+    while out.exists():
+        out, i = folder / f"{stem}-{i}{ext}", i + 1
+    tmp = out.with_name(out.name + ".part")
+    with tmp.open("wb") as fh:
+        async for chunk in request.stream():
+            fh.write(chunk)
+    duration = SR.duration_of(tmp)
+    if duration <= 0:
+        tmp.unlink(missing_ok=True)
+        raise HTTPException(400, "读不出这个音频文件")
+    os.replace(tmp, out)
+    return {"src": out.relative_to(p).as_posix(), "duration": round(duration, 3)}
 
 
 app = FastAPI(title="AICUT editor API")

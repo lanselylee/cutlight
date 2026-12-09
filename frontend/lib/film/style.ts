@@ -40,6 +40,23 @@ export const styleMusicSrc = (f: Film) => {
   return ti >= 0 ? clips(f.tracks[ti])[0]?.src ?? null : null;
 };
 
+/** The background track's level (0–1.5), or null when there is none. */
+export const styleMusicVolume = (f: Film): number | null => {
+  const ti = styleMusicTrack(f);
+  const c = ti >= 0 ? clips(f.tracks[ti])[0] : undefined;
+  return c ? Number(get(c.attrs, "volume") ?? 1) : null;
+};
+
+export function setStyleMusicVolume(f: Film, volume: number): Film {
+  const ti = styleMusicTrack(f);
+  if (ti < 0) return f;
+  const v = String(Math.round(volume * 100) / 100);
+  const tracks = f.tracks.map((t, i) =>
+    i !== ti ? t : {...t, items: t.items.map((c) => (c.kind === "clip" ? {...c, attrs: [...c.attrs.filter(([k]) => k !== "volume"), ["volume", v] as [string, string]]} : c))},
+  );
+  return {...f, tracks};
+}
+
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 
 /**

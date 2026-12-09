@@ -1,7 +1,8 @@
 "use client";
 import {CleanMode, SeparateState} from "@/lib/film/api";
 import {tx} from "@/lib/i18n";
-import {LoaderCircle, RotateCcw} from "lucide-react";
+import {useRef} from "react";
+import {LoaderCircle, Music, RotateCcw, Trash2, Upload} from "lucide-react";
 import {Button, ErrorText, Hint, Progress, Section, Segmented, Slider} from "./ui";
 
 export const MODES: [CleanMode, string, string][] = [
@@ -25,12 +26,54 @@ type Props = {
   onRestore: (all: boolean) => void;
   onSeparate: () => void;
   onVolume: (kind: "voice" | "music", v: number) => void;
+  bg: {name: string; volume: number} | null; // the background track under the whole film
+  bgBusy: boolean;
+  onBgFile: (f: File) => void;
+  onBgVolume: (v: number) => void;
+  onBgRemove: () => void;
 };
 
 export function SoundPanel(p: Props) {
   const job = p.sep?.job;
+  const pick = useRef<HTMLInputElement>(null);
   return (
     <>
+      <Section
+        title={tx("背景音乐")}
+        right={
+          <Button size="xs" icon={p.bgBusy ? LoaderCircle : Upload} disabled={p.bgBusy} onClick={() => pick.current?.click()}>
+            {tx(p.bg ? "换一首" : "上传曲子")}
+          </Button>
+        }
+      >
+        <input
+          ref={pick}
+          type="file"
+          accept=".mp3,.m4a,.wav,.aac,.flac,.ogg,audio/*"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) p.onBgFile(f);
+          }}
+        />
+        {p.bg ? (
+          <>
+            <div className="flex items-center gap-2 rounded-md bg-ed-raised px-2.5 py-1.5 text-[12px]">
+              <Music size={13} className="shrink-0 text-monet-water" />
+              <span className="min-w-0 flex-1 truncate text-ed-text" title={p.bg.name}>
+                {p.bg.name}
+              </span>
+              <Button size="xs" variant="ghost" icon={Trash2} tip={tx("去掉背景音乐")} onClick={p.onBgRemove} />
+            </div>
+            <Slider label={tx("音量")} value={Math.round(p.bg.volume * 100)} min={0} max={150} step={5} onChange={(x) => p.onBgVolume(x / 100)} format={(x) => `${x}%`} tint="#6f9fc0" />
+          </>
+        ) : (
+          <Hint>{tx("铺在整条片子下面，开头淡入、结尾淡出。风格参考里选的曲子也放在这里。")}</Hint>
+        )}
+        <Hint>{tx("自己上传的曲子，请确认你有使用权（自己做的、买了授权的，或免版税曲库）。")}</Hint>
+      </Section>
+
       <Section title={tx("降噪")}>
         <Segmented options={MODES.map(([m, label, hint]) => [m, tx(label), tx(hint)])} value={p.mode} onChange={p.onMode} />
         <Hint>{tx(MODES.find(([m]) => m === p.mode)?.[2] ?? "")}</Hint>

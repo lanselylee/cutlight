@@ -451,4 +451,21 @@ export const EN: Record<string, string> = {
   "可爱卡通": "a cartoon font",
   "没有 GEMINI_API_KEY，读不了字幕样式": "No GEMINI_API_KEY, so the caption style can't be read",
   "字幕样式没读出来": "The caption style couldn't be read",
+
+  // ---------------------------------------------------------------- 背景音乐, edits from outside
+  "背景音乐": "Background music",
+  "换一首": "Change track",
+  "上传曲子": "Upload a track",
+  "去掉背景音乐": "Remove the background music",
+  "音量": "Volume",
+  "铺在整条片子下面，开头淡入、结尾淡出。风格参考里选的曲子也放在这里。": "Plays under the whole film, fading in and out. The track picked in Style reference goes here too.",
+  "自己上传的曲子，请确认你有使用权（自己做的、买了授权的，或免版税曲库）。": "For a track you upload, make sure you may use it (your own, licensed, or from a royalty-free library).",
+  "已铺上背景音乐：{name}（记得保存）": "Background music added: {name} (remember to save)",
+  "曲子没传上：{e}": "The track didn't upload: {e}",
+  "film.html 在外部被改过，已载入（可以撤销）": "film.html was changed outside the editor and has been loaded (you can undo)",
+  "film.html 在外部被改过，你这里也有没保存的修改": "film.html was changed outside the editor, and you have unsaved edits here",
+  "已载入外部的修改（可以撤销）": "Loaded the outside changes (you can undo)",
+  "载入外部的": "Load theirs",
+  "保留我的": "Keep mine",
+  "保存时会覆盖外部的修改": "Saving will overwrite the outside changes",
 };

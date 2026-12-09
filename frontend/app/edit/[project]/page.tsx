@@ -10,7 +10,7 @@ import {MODES, SoundPanel} from "@/components/editor/Sound";
 import {kindVolume, replaceSound, restoreSound, setKindVolume, soundClips, soundOf} from "@/lib/film/audio";
 import {Timeline} from "@/components/editor/Timeline";
 import {FilmComposition, FilmProps} from "@/lib/film/FilmComposition";
-import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, readNotes, saveFilm, saveNotes, exportFilm, ExportJob, reveal, cleanAudio, CleanMode, separate, SeparateState, StyleState, styleState, styleUpload, styleUse, styleDelete, styleGrade, styleMusic, captionsPages} from "@/lib/film/api";
+import {analysis, AnalysisState, cutmap, CutMap, fileUrl, habits as loadHabits, logEdit, measure, proxies, ProxyState, readFilm, readLog, readNotes, saveFilm, saveNotes, exportFilm, ExportJob, reveal, cleanAudio, CleanMode, separate, SeparateState, StyleState, styleState, styleUpload, styleUse, styleDelete, styleGrade, styleMusic, captionsPages, filmStamp, musicUpload, Stamp} from "@/lib/film/api";
 import {Note, anchorAt, moveNote, newNote, timeOf} from "@/lib/film/notes";
 import {Habits, Suggestion, learned, speechOn, suggest} from "@/lib/film/suggest";
 import {Durations, Film, clips, filmLength, findClip, length, mainTrack, parseFilm, serializeFilm} from "@/lib/film/model";
@@ -19,7 +19,7 @@ import {StageSelect} from "@/components/editor/StageSelect";
 import {LangSwitch, tx, useLang} from "@/lib/i18n";
 import {SuggestionPanel} from "@/components/editor/Suggestions";
 import {StyleApply, StylePanel} from "@/components/editor/Style";
-import {paceSuggestions, setStyleMusic, styleMusicSrc} from "@/lib/film/style";
+import {paceSuggestions, setStyleMusic, setStyleMusicVolume, styleMusicSrc, styleMusicVolume} from "@/lib/film/style";
 import {Badge, Button, Empty, Section} from "@/components/editor/ui";
 import {Brand} from "@/components/editor/Logo";
 import {ThemeSwitch, useTheme} from "@/lib/theme";
@@ -97,13 +97,17 @@ export default function EditorPage({params}: {params: {project: string}}) {
   };
 
   // ---------------------------------------------------------------- load
+  const loadFilm = useCallback(async () => {
+    const f0 = parseFilm(await readFilm(project));
+    const open = [...new Set(f0.tracks.flatMap(clips).filter((c) => c.out === null).map((c) => c.src))];
+    const d = await measure(project, open);
+    return {film: linkLayers(f0, d), durations: d};
+  }, [project]);
   useEffect(() => {
     (async () => {
-      const f0 = parseFilm(await readFilm(project));
-      const open = [...new Set(f0.tracks.flatMap(clips).filter((c) => c.out === null).map((c) => c.src))];
-      const d = await measure(project, open);
-      setDurations(d);
-      setFilm(linkLayers(f0, d));
+      const l = await loadFilm();
+      setDurations(l.durations);
+      setFilm(l.film);
       setNotes(await readNotes(project).catch(() => []));
       setProxy(await proxies(project));
       setFacts(await analysis(project));
@@ -113,7 +117,52 @@ export default function EditorPage({params}: {params: {project: string}}) {
       setIgnored(new Set(log.filter((e) => e.op === "suggestion").map((e) => String(e.key))));
       setStatus("");
     })().catch((e) => setStatus(tx("打不开：{e}", {e: String(e)})));
-  }, [project]);
+  }, [project, loadFilm]);
+
+  // ---------------------------------------------------------------- edits made outside (an agent, a script)
+  // film.html, its pages and the style settings are watched; a change on disk is loaded as one undoable step.
+  // With unsaved edits here nothing is overwritten: the person chooses.
+  const seen = useRef<Stamp | null>(null);
+  const live = useRef({film, dirty});
+  live.current = {film, dirty};
+  const [outside, setOutside] = useState(false);
+  const takeOutside = useCallback(async () => {
+    const l = await loadFilm();
+    const cur = live.current.film;
+    setOutside(false);
+    if (cur && serializeFilm(cur) === serializeFilm(l.film)) return false;
+    setDurations((d) => ({...d, ...l.durations}));
+    if (cur) {
+      setPast((p) => [...p.slice(-200), cur]);
+      setFuture([]);
+    }
+    setFilm(l.film);
+    setDirty(false);
+    return true;
+  }, [loadFilm]);
+  useEffect(() => {
+    let stop = false;
+    const tick = async () => {
+      if (document.hidden || !live.current.film) return;
+      const s = await filmStamp(project).catch(() => null);
+      const old = seen.current;
+      if (!s || stop) return;
+      seen.current = s;
+      if (!old) return;
+      const pages = Object.keys(s.pages).filter((k) => old.pages[k] !== undefined && old.pages[k] !== s.pages[k]);
+      if (pages.length) setPageVer((m) => ({...m, ...Object.fromEntries(pages.map((k) => [k, s.pages[k]]))}));
+      if (s.style !== old.style) styleState(project).then(setStyleSt, () => null);
+      if (s.film !== old.film) {
+        if (live.current.dirty) setOutside(true);
+        else if (await takeOutside()) setStatus(tx("film.html 在外部被改过，已载入（可以撤销）"));
+      }
+    };
+    const id = setInterval(tick, 1500);
+    return () => {
+      stop = true;
+      clearInterval(id);
+    };
+  }, [project, takeOutside]);
 
   // export: pick up a running one after a reload, and poll while it runs
   useEffect(() => {
@@ -250,6 +299,8 @@ export default function EditorPage({params}: {params: {project: string}}) {
     if (!film) return;
     setStatus(tx("保存中…"));
     const r = await saveFilm(project, serializeFilm(film));
+    if (seen.current) seen.current = {...seen.current, film: r.stamp};
+    setOutside(false);
     setDirty(false);
     setStatus(tx("已保存（旧版本在 {backup}）", {backup: r.backup}));
   };
@@ -470,6 +521,23 @@ export default function EditorPage({params}: {params: {project: string}}) {
       setStatus(tx("应用失败：{e}", {e: String(e)}));
     }
   };
+  const [bgBusy, setBgBusy] = useState(false);
+  const uploadMusic = async (file: File) => {
+    if (!film) return;
+    setBgBusy(true);
+    try {
+      const m = await musicUpload(project, file);
+      apply(setStyleMusic(film, durations, m.src, m.duration, styleMusicVolume(film) ?? 0.3), {op: "music-upload", src: m.src});
+      setCredit(null);
+      setStatus(tx("已铺上背景音乐：{name}（记得保存）", {name: file.name}));
+    } catch (e) {
+      setStatus(tx("曲子没传上：{e}", {e: String(e)}));
+    } finally {
+      setBgBusy(false);
+    }
+  };
+  const bgSrc = film ? styleMusicSrc(film) : null;
+
   const undoStyle = async (k: keyof StyleApply) => {
     if (k === "pace") setPaceOn(false);
     if (k === "grade") setStyleSt(await styleGrade(project, 0));
@@ -513,6 +581,15 @@ export default function EditorPage({params}: {params: {project: string}}) {
         onRestore={restore}
         onSeparate={startSeparate}
         onVolume={(k, v) => film && apply(setKindVolume(film, k, v), {op: "volume", kind: k, volume: v})}
+        bg={film && bgSrc ? {name: bgSrc.split("/").pop() ?? bgSrc, volume: styleMusicVolume(film) ?? 1} : null}
+        bgBusy={bgBusy}
+        onBgFile={uploadMusic}
+        onBgVolume={(v) => film && apply(setStyleMusicVolume(film, v), {op: "music-volume", volume: v})}
+        onBgRemove={() => {
+          if (!film) return;
+          apply(setStyleMusic(film, durations, null), {op: "style-music-off"});
+          setCredit(null);
+        }}
       />
     ),
     captions: (
@@ -614,7 +691,20 @@ export default function EditorPage({params}: {params: {project: string}}) {
             {tx("已保存")}
           </span>
         ) : null}
-        {status && <span className="min-w-0 truncate text-[12px] text-ed-mute">{status}</span>}
+        {outside ? (
+          <span className="flex min-w-0 items-center gap-2 rounded-md bg-monet-sun/10 px-2 py-0.5 text-[12px] text-monet-sun">
+            <AlertCircle size={13} className="shrink-0" />
+            <span className="truncate">{tx("film.html 在外部被改过，你这里也有没保存的修改")}</span>
+            <Button size="xs" variant="soft" onClick={() => takeOutside().then(() => setStatus(tx("已载入外部的修改（可以撤销）")))}>
+              {tx("载入外部的")}
+            </Button>
+            <Button size="xs" variant="ghost" onClick={() => setOutside(false)} tip={tx("保存时会覆盖外部的修改")}>
+              {tx("保留我的")}
+            </Button>
+          </span>
+        ) : (
+          status && <span className="min-w-0 truncate text-[12px] text-ed-mute">{status}</span>
+        )}
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           {videosMissing > 0 && !proxy?.job?.running && (
